@@ -53,8 +53,13 @@ class GetInventoryItemData:
 
 
 
+class GetInventoryItemDataDependencies:
+    """Application-owned dependencies, populated by the registered maker."""
+
+
 async def make_get_inventory_item_data(
-    ctx: Context, environment: ServiceEnvironment
+    ctx: Context, environment: ServiceEnvironment,
+    dependencies: GetInventoryItemDataDependencies | None,
 ) -> GetInventoryItemData:
     del ctx, environment
     return GetInventoryItemData()

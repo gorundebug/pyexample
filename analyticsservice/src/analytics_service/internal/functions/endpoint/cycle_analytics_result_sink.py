@@ -44,9 +44,14 @@ class CycleAnalyticsResultSink:
         del ctx, stream, err, handler_state
 
 
+class CycleAnalyticsResultSinkDependencies:
+    """Application-owned dependencies, populated by the registered maker."""
+
+
 async def make_cycle_analytics_result_sink(
     ctx: Context,
     environment: ServiceEnvironment,
+    dependencies: CycleAnalyticsResultSinkDependencies | None,
 ) -> CycleAnalyticsResultSink:
     """Construct CycleAnalyticsResultSink asynchronously while the graph is initialized."""
     del ctx, environment

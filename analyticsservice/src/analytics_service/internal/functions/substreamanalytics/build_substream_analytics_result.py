@@ -23,9 +23,14 @@ class BuildSubstreamAnalyticsResult:
         ))
 
 
+class BuildSubstreamAnalyticsResultDependencies:
+    """Application-owned dependencies, populated by the registered maker."""
+
+
 async def make_build_substream_analytics_result(
     ctx: Context,
     environment: ServiceEnvironment,
+    dependencies: BuildSubstreamAnalyticsResultDependencies | None,
 ) -> BuildSubstreamAnalyticsResult:
     """Construct BuildSubstreamAnalyticsResult asynchronously while the graph is initialized."""
     del ctx, environment

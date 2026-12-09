@@ -17,9 +17,14 @@ class LocalScheduleSource:
         await out.out(f"local:{trigger.schedule_id}:{trigger.trigger_id}")
 
 
+class LocalScheduleSourceDependencies:
+    """Application-owned dependencies, populated by the registered maker."""
+
+
 async def make_local_schedule_source(
     ctx: Context,
     environment: ServiceEnvironment,
+    dependencies: LocalScheduleSourceDependencies | None,
 ) -> LocalScheduleSource:
     """Construct LocalScheduleSource for the configured service graph."""
     del ctx, environment

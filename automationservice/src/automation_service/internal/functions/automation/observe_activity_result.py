@@ -18,9 +18,14 @@ class ObserveActivityResult:
         await out.out(value)
 
 
+class ObserveActivityResultDependencies:
+    """Application-owned dependencies, populated by the registered maker."""
+
+
 async def make_observe_activity_result(
     ctx: Context,
     environment: ServiceEnvironment,
+    dependencies: ObserveActivityResultDependencies | None,
 ) -> ObserveActivityResult:
     """Construct ObserveActivityResult for the configured service graph."""
     del ctx, environment

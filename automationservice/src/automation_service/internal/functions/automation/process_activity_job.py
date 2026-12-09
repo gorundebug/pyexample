@@ -20,9 +20,14 @@ class ProcessActivityJob:
         await out.out(f"activity:processed:{value}")
 
 
+class ProcessActivityJobDependencies:
+    """Application-owned dependencies, populated by the registered maker."""
+
+
 async def make_process_activity_job(
     ctx: Context,
     environment: ServiceEnvironment,
+    dependencies: ProcessActivityJobDependencies | None,
 ) -> ProcessActivityJob:
     """Construct ProcessActivityJob for the configured service graph."""
     del ctx, environment

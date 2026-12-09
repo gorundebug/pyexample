@@ -22,34 +22,42 @@ from pyservicelib_gorundebug.datasource.http import aiohttpds as http_source
 
 from ..functions import (
     OrderProcessedEndpointSink,
+    OrderProcessedEndpointSinkDependencies,
     make_order_processed_endpoint_sink,
     ProcessOrderItemSink,
+    ProcessOrderItemSinkDependencies,
     make_process_order_item_sink,
     ProcessOrderSource,
+    ProcessOrderSourceDependencies,
     make_process_order_source,
     MapOrderItemResultToOrderState,
+    MapOrderItemResultToOrderStateDependencies,
     make_map_order_item_result_to_order_state,
     MapToOrderProcessed,
+    MapToOrderProcessedDependencies,
     make_map_to_order_processed,
     MapToOrderState,
+    MapToOrderStateDependencies,
     make_map_to_order_state,
     ProcessOrderItems,
+    ProcessOrderItemsDependencies,
     make_process_order_items,
     SoftDeadline,
+    SoftDeadlineDependencies,
     make_soft_deadline,
 )
 
 
 @dataclass
 class ServiceMakers:
-    order_processed_endpoint_sink: Callable[[Context, ServiceEnvironment], Awaitable[OrderProcessedEndpointSink]] = make_order_processed_endpoint_sink
-    process_order_item_sink: Callable[[Context, ServiceEnvironment], Awaitable[ProcessOrderItemSink]] = make_process_order_item_sink
-    process_order_source: Callable[[Context, ServiceEnvironment], Awaitable[ProcessOrderSource]] = make_process_order_source
-    map_order_item_result_to_order_state: Callable[[Context, ServiceEnvironment], Awaitable[MapOrderItemResultToOrderState]] = make_map_order_item_result_to_order_state
-    map_to_order_processed: Callable[[Context, ServiceEnvironment], Awaitable[MapToOrderProcessed]] = make_map_to_order_processed
-    map_to_order_state: Callable[[Context, ServiceEnvironment], Awaitable[MapToOrderState]] = make_map_to_order_state
-    process_order_items: Callable[[Context, ServiceEnvironment], Awaitable[ProcessOrderItems]] = make_process_order_items
-    soft_deadline: Callable[[Context, ServiceEnvironment], Awaitable[SoftDeadline]] = make_soft_deadline
+    order_processed_endpoint_sink: Callable[[Context, ServiceEnvironment], Awaitable[OrderProcessedEndpointSink]] = lambda ctx, environment: make_order_processed_endpoint_sink(ctx, environment, None)
+    process_order_item_sink: Callable[[Context, ServiceEnvironment], Awaitable[ProcessOrderItemSink]] = lambda ctx, environment: make_process_order_item_sink(ctx, environment, None)
+    process_order_source: Callable[[Context, ServiceEnvironment], Awaitable[ProcessOrderSource]] = lambda ctx, environment: make_process_order_source(ctx, environment, None)
+    map_order_item_result_to_order_state: Callable[[Context, ServiceEnvironment], Awaitable[MapOrderItemResultToOrderState]] = lambda ctx, environment: make_map_order_item_result_to_order_state(ctx, environment, None)
+    map_to_order_processed: Callable[[Context, ServiceEnvironment], Awaitable[MapToOrderProcessed]] = lambda ctx, environment: make_map_to_order_processed(ctx, environment, None)
+    map_to_order_state: Callable[[Context, ServiceEnvironment], Awaitable[MapToOrderState]] = lambda ctx, environment: make_map_to_order_state(ctx, environment, None)
+    process_order_items: Callable[[Context, ServiceEnvironment], Awaitable[ProcessOrderItems]] = lambda ctx, environment: make_process_order_items(ctx, environment, None)
+    soft_deadline: Callable[[Context, ServiceEnvironment], Awaitable[SoftDeadline]] = lambda ctx, environment: make_soft_deadline(ctx, environment, None)
     # Infrastructure makers receive their own configuration. Business makers do not.
     http_application: Callable[[Context, ServiceEnvironment, ServiceConfig], Awaitable[web.Application]] = (
         lambda _ctx, _environment, _config: _make_http_application()

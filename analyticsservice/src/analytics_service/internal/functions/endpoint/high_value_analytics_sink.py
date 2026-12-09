@@ -44,9 +44,14 @@ class HighValueAnalyticsSink:
         del ctx, stream, err, handler_state
 
 
+class HighValueAnalyticsSinkDependencies:
+    """Application-owned dependencies, populated by the registered maker."""
+
+
 async def make_high_value_analytics_sink(
     ctx: Context,
     environment: ServiceEnvironment,
+    dependencies: HighValueAnalyticsSinkDependencies | None,
 ) -> HighValueAnalyticsSink:
     """Construct HighValueAnalyticsSink asynchronously while the graph is initialized."""
     del ctx, environment

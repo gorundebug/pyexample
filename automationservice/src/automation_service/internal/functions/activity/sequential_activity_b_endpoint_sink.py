@@ -7,9 +7,14 @@ class SequentialActivityBEndpointSink:
     """Implement SequentialActivityBEndpointSink."""
 
 
+class SequentialActivityBEndpointSinkDependencies:
+    """Application-owned dependencies, populated by the registered maker."""
+
+
 async def make_sequential_activity_b_endpoint_sink(
     ctx: Context,
     environment: ServiceEnvironment,
+    dependencies: SequentialActivityBEndpointSinkDependencies | None,
 ) -> SequentialActivityBEndpointSink:
     """Construct SequentialActivityBEndpointSink for the configured service graph."""
     del ctx, environment

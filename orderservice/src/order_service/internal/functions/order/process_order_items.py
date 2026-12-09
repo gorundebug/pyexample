@@ -27,8 +27,13 @@ class ProcessOrderItems:
             await out.out(replace(item, order_id=value.id))
 
 
+class ProcessOrderItemsDependencies:
+    """Application-owned dependencies, populated by the registered maker."""
+
+
 async def make_process_order_items(
-    ctx: Context, environment: ServiceEnvironment
+    ctx: Context, environment: ServiceEnvironment,
+    dependencies: ProcessOrderItemsDependencies | None,
 ) -> ProcessOrderItems:
     del ctx, environment
     return ProcessOrderItems()

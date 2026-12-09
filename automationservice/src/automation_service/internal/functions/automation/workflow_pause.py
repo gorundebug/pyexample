@@ -25,9 +25,14 @@ class WorkflowPause:
         del stream, value, error, out
 
 
+class WorkflowPauseDependencies:
+    """Application-owned dependencies, populated by the registered maker."""
+
+
 async def make_workflow_pause(
     ctx: Context,
     environment: ServiceEnvironment,
+    dependencies: WorkflowPauseDependencies | None,
 ) -> WorkflowPause:
     """Construct WorkflowPause for the configured service graph."""
     del ctx, environment

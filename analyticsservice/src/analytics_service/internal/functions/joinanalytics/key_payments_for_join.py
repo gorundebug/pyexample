@@ -21,9 +21,14 @@ class KeyPaymentsForJoin:
         await out.out(KeyValue(value.key, value))
 
 
+class KeyPaymentsForJoinDependencies:
+    """Application-owned dependencies, populated by the registered maker."""
+
+
 async def make_key_payments_for_join(
     ctx: Context,
     environment: ServiceEnvironment,
+    dependencies: KeyPaymentsForJoinDependencies | None,
 ) -> KeyPaymentsForJoin:
     """Construct KeyPaymentsForJoin asynchronously while the graph is initialized."""
     del ctx, environment

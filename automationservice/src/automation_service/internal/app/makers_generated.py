@@ -18,76 +18,112 @@ from pyservicelib_gorundebug.runtime.config.config import ServiceConfig
 from .temporal_submission_options_generated import TemporalSubmissionOptions
 from ..functions import (
     ActivityJobEndpointSink,
+    ActivityJobEndpointSinkDependencies,
     make_activity_job_endpoint_sink,
     ActivityJobEndpointSource,
+    ActivityJobEndpointSourceDependencies,
     make_activity_job_endpoint_source,
     FanoutActivityAEndpointSink,
+    FanoutActivityAEndpointSinkDependencies,
     make_fanout_activity_a_endpoint_sink,
     FanoutActivityAEndpointSource,
+    FanoutActivityAEndpointSourceDependencies,
     make_fanout_activity_a_endpoint_source,
     FanoutActivityBEndpointSink,
+    FanoutActivityBEndpointSinkDependencies,
     make_fanout_activity_b_endpoint_sink,
     FanoutActivityBEndpointSource,
+    FanoutActivityBEndpointSourceDependencies,
     make_fanout_activity_b_endpoint_source,
     FanoutActivityCEndpointSink,
+    FanoutActivityCEndpointSinkDependencies,
     make_fanout_activity_c_endpoint_sink,
     FanoutActivityCEndpointSource,
+    FanoutActivityCEndpointSourceDependencies,
     make_fanout_activity_c_endpoint_source,
     SequentialActivityAEndpointSink,
+    SequentialActivityAEndpointSinkDependencies,
     make_sequential_activity_a_endpoint_sink,
     SequentialActivityAEndpointSource,
+    SequentialActivityAEndpointSourceDependencies,
     make_sequential_activity_a_endpoint_source,
     SequentialActivityBEndpointSink,
+    SequentialActivityBEndpointSinkDependencies,
     make_sequential_activity_b_endpoint_sink,
     SequentialActivityBEndpointSource,
+    SequentialActivityBEndpointSourceDependencies,
     make_sequential_activity_b_endpoint_source,
     TemporalActivityScheduleSource,
+    TemporalActivityScheduleSourceDependencies,
     make_temporal_activity_schedule_source,
     ActivityPause,
+    ActivityPauseDependencies,
     make_activity_pause,
     ObserveActivityResult,
+    ObserveActivityResultDependencies,
     make_observe_activity_result,
     ObserveFanoutActivityB,
+    ObserveFanoutActivityBDependencies,
     make_observe_fanout_activity_b,
     ObserveFanoutActivityC,
+    ObserveFanoutActivityCDependencies,
     make_observe_fanout_activity_c,
     ObserveWorkflowResult,
+    ObserveWorkflowResultDependencies,
     make_observe_workflow_result,
     ProcessActivityJob,
+    ProcessActivityJobDependencies,
     make_process_activity_job,
     ProcessFanoutActivityA,
+    ProcessFanoutActivityADependencies,
     make_process_fanout_activity_a,
     ProcessFanoutActivityB,
+    ProcessFanoutActivityBDependencies,
     make_process_fanout_activity_b,
     ProcessFanoutActivityC,
+    ProcessFanoutActivityCDependencies,
     make_process_fanout_activity_c,
     ProcessScheduledActivity,
+    ProcessScheduledActivityDependencies,
     make_process_scheduled_activity,
     ProcessScheduledWorkflow,
+    ProcessScheduledWorkflowDependencies,
     make_process_scheduled_workflow,
     ProcessSequentialActivityA,
+    ProcessSequentialActivityADependencies,
     make_process_sequential_activity_a,
     ProcessSequentialActivityB,
+    ProcessSequentialActivityBDependencies,
     make_process_sequential_activity_b,
     ProcessWorkflowJob,
+    ProcessWorkflowJobDependencies,
     make_process_workflow_job,
     ScheduledActivityPause,
+    ScheduledActivityPauseDependencies,
     make_scheduled_activity_pause,
     ScheduledWorkflowPause,
+    ScheduledWorkflowPauseDependencies,
     make_scheduled_workflow_pause,
     WorkflowPause,
+    WorkflowPauseDependencies,
     make_workflow_pause,
     LocalScheduleSource,
+    LocalScheduleSourceDependencies,
     make_local_schedule_source,
     FanoutWorkflowJobEndpointSink,
+    FanoutWorkflowJobEndpointSinkDependencies,
     make_fanout_workflow_job_endpoint_sink,
     FanoutWorkflowJobEndpointSource,
+    FanoutWorkflowJobEndpointSourceDependencies,
     make_fanout_workflow_job_endpoint_source,
     TemporalWorkflowScheduleSource,
+    TemporalWorkflowScheduleSourceDependencies,
     make_temporal_workflow_schedule_source,
     WorkflowJobEndpointSink,
+    WorkflowJobEndpointSinkDependencies,
     make_workflow_job_endpoint_sink,
     WorkflowJobEndpointSource,
+    WorkflowJobEndpointSourceDependencies,
     make_workflow_job_endpoint_source,
 )
 
@@ -95,42 +131,42 @@ from ..functions import (
 @dataclass
 class ServiceMakers:
     temporal_submission_options: TemporalSubmissionOptions = field(default_factory=TemporalSubmissionOptions)
-    activity_job_endpoint_sink: Callable[[Context, ServiceEnvironment], Awaitable[ActivityJobEndpointSink]] = make_activity_job_endpoint_sink
-    activity_job_endpoint_source: Callable[[Context, ServiceEnvironment], Awaitable[ActivityJobEndpointSource]] = make_activity_job_endpoint_source
-    fanout_activity_a_endpoint_sink: Callable[[Context, ServiceEnvironment], Awaitable[FanoutActivityAEndpointSink]] = make_fanout_activity_a_endpoint_sink
-    fanout_activity_a_endpoint_source: Callable[[Context, ServiceEnvironment], Awaitable[FanoutActivityAEndpointSource]] = make_fanout_activity_a_endpoint_source
-    fanout_activity_b_endpoint_sink: Callable[[Context, ServiceEnvironment], Awaitable[FanoutActivityBEndpointSink]] = make_fanout_activity_b_endpoint_sink
-    fanout_activity_b_endpoint_source: Callable[[Context, ServiceEnvironment], Awaitable[FanoutActivityBEndpointSource]] = make_fanout_activity_b_endpoint_source
-    fanout_activity_c_endpoint_sink: Callable[[Context, ServiceEnvironment], Awaitable[FanoutActivityCEndpointSink]] = make_fanout_activity_c_endpoint_sink
-    fanout_activity_c_endpoint_source: Callable[[Context, ServiceEnvironment], Awaitable[FanoutActivityCEndpointSource]] = make_fanout_activity_c_endpoint_source
-    sequential_activity_a_endpoint_sink: Callable[[Context, ServiceEnvironment], Awaitable[SequentialActivityAEndpointSink]] = make_sequential_activity_a_endpoint_sink
-    sequential_activity_a_endpoint_source: Callable[[Context, ServiceEnvironment], Awaitable[SequentialActivityAEndpointSource]] = make_sequential_activity_a_endpoint_source
-    sequential_activity_b_endpoint_sink: Callable[[Context, ServiceEnvironment], Awaitable[SequentialActivityBEndpointSink]] = make_sequential_activity_b_endpoint_sink
-    sequential_activity_b_endpoint_source: Callable[[Context, ServiceEnvironment], Awaitable[SequentialActivityBEndpointSource]] = make_sequential_activity_b_endpoint_source
-    temporal_activity_schedule_source: Callable[[Context, ServiceEnvironment], Awaitable[TemporalActivityScheduleSource]] = make_temporal_activity_schedule_source
-    activity_pause: Callable[[Context, ServiceEnvironment], Awaitable[ActivityPause]] = make_activity_pause
-    observe_activity_result: Callable[[Context, ServiceEnvironment], Awaitable[ObserveActivityResult]] = make_observe_activity_result
-    observe_fanout_activity_b: Callable[[Context, ServiceEnvironment], Awaitable[ObserveFanoutActivityB]] = make_observe_fanout_activity_b
-    observe_fanout_activity_c: Callable[[Context, ServiceEnvironment], Awaitable[ObserveFanoutActivityC]] = make_observe_fanout_activity_c
-    observe_workflow_result: Callable[[Context, ServiceEnvironment], Awaitable[ObserveWorkflowResult]] = make_observe_workflow_result
-    process_activity_job: Callable[[Context, ServiceEnvironment], Awaitable[ProcessActivityJob]] = make_process_activity_job
-    process_fanout_activity_a: Callable[[Context, ServiceEnvironment], Awaitable[ProcessFanoutActivityA]] = make_process_fanout_activity_a
-    process_fanout_activity_b: Callable[[Context, ServiceEnvironment], Awaitable[ProcessFanoutActivityB]] = make_process_fanout_activity_b
-    process_fanout_activity_c: Callable[[Context, ServiceEnvironment], Awaitable[ProcessFanoutActivityC]] = make_process_fanout_activity_c
-    process_scheduled_activity: Callable[[Context, ServiceEnvironment], Awaitable[ProcessScheduledActivity]] = make_process_scheduled_activity
-    process_scheduled_workflow: Callable[[Context, ServiceEnvironment], Awaitable[ProcessScheduledWorkflow]] = make_process_scheduled_workflow
-    process_sequential_activity_a: Callable[[Context, ServiceEnvironment], Awaitable[ProcessSequentialActivityA]] = make_process_sequential_activity_a
-    process_sequential_activity_b: Callable[[Context, ServiceEnvironment], Awaitable[ProcessSequentialActivityB]] = make_process_sequential_activity_b
-    process_workflow_job: Callable[[Context, ServiceEnvironment], Awaitable[ProcessWorkflowJob]] = make_process_workflow_job
-    scheduled_activity_pause: Callable[[Context, ServiceEnvironment], Awaitable[ScheduledActivityPause]] = make_scheduled_activity_pause
-    scheduled_workflow_pause: Callable[[Context, ServiceEnvironment], Awaitable[ScheduledWorkflowPause]] = make_scheduled_workflow_pause
-    workflow_pause: Callable[[Context, ServiceEnvironment], Awaitable[WorkflowPause]] = make_workflow_pause
-    local_schedule_source: Callable[[Context, ServiceEnvironment], Awaitable[LocalScheduleSource]] = make_local_schedule_source
-    fanout_workflow_job_endpoint_sink: Callable[[Context, ServiceEnvironment], Awaitable[FanoutWorkflowJobEndpointSink]] = make_fanout_workflow_job_endpoint_sink
-    fanout_workflow_job_endpoint_source: Callable[[Context, ServiceEnvironment], Awaitable[FanoutWorkflowJobEndpointSource]] = make_fanout_workflow_job_endpoint_source
-    temporal_workflow_schedule_source: Callable[[Context, ServiceEnvironment], Awaitable[TemporalWorkflowScheduleSource]] = make_temporal_workflow_schedule_source
-    workflow_job_endpoint_sink: Callable[[Context, ServiceEnvironment], Awaitable[WorkflowJobEndpointSink]] = make_workflow_job_endpoint_sink
-    workflow_job_endpoint_source: Callable[[Context, ServiceEnvironment], Awaitable[WorkflowJobEndpointSource]] = make_workflow_job_endpoint_source
+    activity_job_endpoint_sink: Callable[[Context, ServiceEnvironment], Awaitable[ActivityJobEndpointSink]] = lambda ctx, environment: make_activity_job_endpoint_sink(ctx, environment, None)
+    activity_job_endpoint_source: Callable[[Context, ServiceEnvironment], Awaitable[ActivityJobEndpointSource]] = lambda ctx, environment: make_activity_job_endpoint_source(ctx, environment, None)
+    fanout_activity_a_endpoint_sink: Callable[[Context, ServiceEnvironment], Awaitable[FanoutActivityAEndpointSink]] = lambda ctx, environment: make_fanout_activity_a_endpoint_sink(ctx, environment, None)
+    fanout_activity_a_endpoint_source: Callable[[Context, ServiceEnvironment], Awaitable[FanoutActivityAEndpointSource]] = lambda ctx, environment: make_fanout_activity_a_endpoint_source(ctx, environment, None)
+    fanout_activity_b_endpoint_sink: Callable[[Context, ServiceEnvironment], Awaitable[FanoutActivityBEndpointSink]] = lambda ctx, environment: make_fanout_activity_b_endpoint_sink(ctx, environment, None)
+    fanout_activity_b_endpoint_source: Callable[[Context, ServiceEnvironment], Awaitable[FanoutActivityBEndpointSource]] = lambda ctx, environment: make_fanout_activity_b_endpoint_source(ctx, environment, None)
+    fanout_activity_c_endpoint_sink: Callable[[Context, ServiceEnvironment], Awaitable[FanoutActivityCEndpointSink]] = lambda ctx, environment: make_fanout_activity_c_endpoint_sink(ctx, environment, None)
+    fanout_activity_c_endpoint_source: Callable[[Context, ServiceEnvironment], Awaitable[FanoutActivityCEndpointSource]] = lambda ctx, environment: make_fanout_activity_c_endpoint_source(ctx, environment, None)
+    sequential_activity_a_endpoint_sink: Callable[[Context, ServiceEnvironment], Awaitable[SequentialActivityAEndpointSink]] = lambda ctx, environment: make_sequential_activity_a_endpoint_sink(ctx, environment, None)
+    sequential_activity_a_endpoint_source: Callable[[Context, ServiceEnvironment], Awaitable[SequentialActivityAEndpointSource]] = lambda ctx, environment: make_sequential_activity_a_endpoint_source(ctx, environment, None)
+    sequential_activity_b_endpoint_sink: Callable[[Context, ServiceEnvironment], Awaitable[SequentialActivityBEndpointSink]] = lambda ctx, environment: make_sequential_activity_b_endpoint_sink(ctx, environment, None)
+    sequential_activity_b_endpoint_source: Callable[[Context, ServiceEnvironment], Awaitable[SequentialActivityBEndpointSource]] = lambda ctx, environment: make_sequential_activity_b_endpoint_source(ctx, environment, None)
+    temporal_activity_schedule_source: Callable[[Context, ServiceEnvironment], Awaitable[TemporalActivityScheduleSource]] = lambda ctx, environment: make_temporal_activity_schedule_source(ctx, environment, None)
+    activity_pause: Callable[[Context, ServiceEnvironment], Awaitable[ActivityPause]] = lambda ctx, environment: make_activity_pause(ctx, environment, None)
+    observe_activity_result: Callable[[Context, ServiceEnvironment], Awaitable[ObserveActivityResult]] = lambda ctx, environment: make_observe_activity_result(ctx, environment, None)
+    observe_fanout_activity_b: Callable[[Context, ServiceEnvironment], Awaitable[ObserveFanoutActivityB]] = lambda ctx, environment: make_observe_fanout_activity_b(ctx, environment, None)
+    observe_fanout_activity_c: Callable[[Context, ServiceEnvironment], Awaitable[ObserveFanoutActivityC]] = lambda ctx, environment: make_observe_fanout_activity_c(ctx, environment, None)
+    observe_workflow_result: Callable[[Context, ServiceEnvironment], Awaitable[ObserveWorkflowResult]] = lambda ctx, environment: make_observe_workflow_result(ctx, environment, None)
+    process_activity_job: Callable[[Context, ServiceEnvironment], Awaitable[ProcessActivityJob]] = lambda ctx, environment: make_process_activity_job(ctx, environment, None)
+    process_fanout_activity_a: Callable[[Context, ServiceEnvironment], Awaitable[ProcessFanoutActivityA]] = lambda ctx, environment: make_process_fanout_activity_a(ctx, environment, None)
+    process_fanout_activity_b: Callable[[Context, ServiceEnvironment], Awaitable[ProcessFanoutActivityB]] = lambda ctx, environment: make_process_fanout_activity_b(ctx, environment, None)
+    process_fanout_activity_c: Callable[[Context, ServiceEnvironment], Awaitable[ProcessFanoutActivityC]] = lambda ctx, environment: make_process_fanout_activity_c(ctx, environment, None)
+    process_scheduled_activity: Callable[[Context, ServiceEnvironment], Awaitable[ProcessScheduledActivity]] = lambda ctx, environment: make_process_scheduled_activity(ctx, environment, None)
+    process_scheduled_workflow: Callable[[Context, ServiceEnvironment], Awaitable[ProcessScheduledWorkflow]] = lambda ctx, environment: make_process_scheduled_workflow(ctx, environment, None)
+    process_sequential_activity_a: Callable[[Context, ServiceEnvironment], Awaitable[ProcessSequentialActivityA]] = lambda ctx, environment: make_process_sequential_activity_a(ctx, environment, None)
+    process_sequential_activity_b: Callable[[Context, ServiceEnvironment], Awaitable[ProcessSequentialActivityB]] = lambda ctx, environment: make_process_sequential_activity_b(ctx, environment, None)
+    process_workflow_job: Callable[[Context, ServiceEnvironment], Awaitable[ProcessWorkflowJob]] = lambda ctx, environment: make_process_workflow_job(ctx, environment, None)
+    scheduled_activity_pause: Callable[[Context, ServiceEnvironment], Awaitable[ScheduledActivityPause]] = lambda ctx, environment: make_scheduled_activity_pause(ctx, environment, None)
+    scheduled_workflow_pause: Callable[[Context, ServiceEnvironment], Awaitable[ScheduledWorkflowPause]] = lambda ctx, environment: make_scheduled_workflow_pause(ctx, environment, None)
+    workflow_pause: Callable[[Context, ServiceEnvironment], Awaitable[WorkflowPause]] = lambda ctx, environment: make_workflow_pause(ctx, environment, None)
+    local_schedule_source: Callable[[Context, ServiceEnvironment], Awaitable[LocalScheduleSource]] = lambda ctx, environment: make_local_schedule_source(ctx, environment, None)
+    fanout_workflow_job_endpoint_sink: Callable[[Context, ServiceEnvironment], Awaitable[FanoutWorkflowJobEndpointSink]] = lambda ctx, environment: make_fanout_workflow_job_endpoint_sink(ctx, environment, None)
+    fanout_workflow_job_endpoint_source: Callable[[Context, ServiceEnvironment], Awaitable[FanoutWorkflowJobEndpointSource]] = lambda ctx, environment: make_fanout_workflow_job_endpoint_source(ctx, environment, None)
+    temporal_workflow_schedule_source: Callable[[Context, ServiceEnvironment], Awaitable[TemporalWorkflowScheduleSource]] = lambda ctx, environment: make_temporal_workflow_schedule_source(ctx, environment, None)
+    workflow_job_endpoint_sink: Callable[[Context, ServiceEnvironment], Awaitable[WorkflowJobEndpointSink]] = lambda ctx, environment: make_workflow_job_endpoint_sink(ctx, environment, None)
+    workflow_job_endpoint_source: Callable[[Context, ServiceEnvironment], Awaitable[WorkflowJobEndpointSource]] = lambda ctx, environment: make_workflow_job_endpoint_source(ctx, environment, None)
     # Infrastructure makers receive their own configuration. Business makers do not.
     http_application: Callable[[Context, ServiceEnvironment, ServiceConfig], Awaitable[web.Application]] = (
         lambda _ctx, _environment, _config: _make_http_application()

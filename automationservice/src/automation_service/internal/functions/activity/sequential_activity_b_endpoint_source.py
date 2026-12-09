@@ -30,9 +30,14 @@ class SequentialActivityBEndpointSource:
         del ctx, sc, err, handler_state
 
 
+class SequentialActivityBEndpointSourceDependencies:
+    """Application-owned dependencies, populated by the registered maker."""
+
+
 async def make_sequential_activity_b_endpoint_source(
     ctx: Context,
     environment: ServiceEnvironment,
+    dependencies: SequentialActivityBEndpointSourceDependencies | None,
 ) -> SequentialActivityBEndpointSource:
     """Construct SequentialActivityBEndpointSource for the configured service graph."""
     del ctx, environment

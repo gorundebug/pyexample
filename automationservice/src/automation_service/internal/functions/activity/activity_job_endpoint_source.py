@@ -30,9 +30,14 @@ class ActivityJobEndpointSource:
         del ctx, sc, err, handler_state
 
 
+class ActivityJobEndpointSourceDependencies:
+    """Application-owned dependencies, populated by the registered maker."""
+
+
 async def make_activity_job_endpoint_source(
     ctx: Context,
     environment: ServiceEnvironment,
+    dependencies: ActivityJobEndpointSourceDependencies | None,
 ) -> ActivityJobEndpointSource:
     """Construct ActivityJobEndpointSource for the configured service graph."""
     del ctx, environment

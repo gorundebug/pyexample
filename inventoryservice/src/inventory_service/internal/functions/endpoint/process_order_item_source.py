@@ -89,8 +89,13 @@ class ProcessOrderItemSource:
         del sc, err, handler_state
 
 
+class ProcessOrderItemSourceDependencies:
+    """Application-owned dependencies, populated by the registered maker."""
+
+
 async def make_process_order_item_source(
-    ctx: Context, environment: ServiceEnvironment
+    ctx: Context, environment: ServiceEnvironment,
+    dependencies: ProcessOrderItemSourceDependencies | None,
 ) -> ProcessOrderItemSource:
     del ctx, environment
     return ProcessOrderItemSource()

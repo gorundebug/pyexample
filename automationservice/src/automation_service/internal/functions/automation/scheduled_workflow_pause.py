@@ -25,9 +25,14 @@ class ScheduledWorkflowPause:
         del stream, value, error, out
 
 
+class ScheduledWorkflowPauseDependencies:
+    """Application-owned dependencies, populated by the registered maker."""
+
+
 async def make_scheduled_workflow_pause(
     ctx: Context,
     environment: ServiceEnvironment,
+    dependencies: ScheduledWorkflowPauseDependencies | None,
 ) -> ScheduledWorkflowPause:
     """Construct ScheduledWorkflowPause for the configured service graph."""
     del ctx, environment

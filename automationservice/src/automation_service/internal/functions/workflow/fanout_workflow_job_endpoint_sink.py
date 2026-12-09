@@ -7,9 +7,14 @@ class FanoutWorkflowJobEndpointSink:
     """Implement FanoutWorkflowJobEndpointSink."""
 
 
+class FanoutWorkflowJobEndpointSinkDependencies:
+    """Application-owned dependencies, populated by the registered maker."""
+
+
 async def make_fanout_workflow_job_endpoint_sink(
     ctx: Context,
     environment: ServiceEnvironment,
+    dependencies: FanoutWorkflowJobEndpointSinkDependencies | None,
 ) -> FanoutWorkflowJobEndpointSink:
     """Construct FanoutWorkflowJobEndpointSink for the configured service graph."""
     del ctx, environment

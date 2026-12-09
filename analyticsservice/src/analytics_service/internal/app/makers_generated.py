@@ -17,88 +17,114 @@ from pyservicelib_gorundebug.runtime.config.config import ServiceConfig
 
 from ..functions import (
     CountOrderProcessed,
+    CountOrderProcessedDependencies,
     make_count_order_processed,
     AnalyticsScheduleSource,
+    AnalyticsScheduleSourceDependencies,
     make_analytics_schedule_source,
     AdvanceCycleAnalytics,
+    AdvanceCycleAnalyticsDependencies,
     make_advance_cycle_analytics,
     CompleteCycleAnalytics,
+    CompleteCycleAnalyticsDependencies,
     make_complete_cycle_analytics,
     ContinueCycleAnalytics,
+    ContinueCycleAnalyticsDependencies,
     make_continue_cycle_analytics,
     AnalyticsOrdersSource,
+    AnalyticsOrdersSourceDependencies,
     make_analytics_orders_source,
     AnalyticsPaymentsSource,
+    AnalyticsPaymentsSourceDependencies,
     make_analytics_payments_source,
     AnalyticsShipmentsSource,
+    AnalyticsShipmentsSourceDependencies,
     make_analytics_shipments_source,
     CycleAnalyticsInputSource,
+    CycleAnalyticsInputSourceDependencies,
     make_cycle_analytics_input_source,
     CycleAnalyticsResultSink,
+    CycleAnalyticsResultSinkDependencies,
     make_cycle_analytics_result_sink,
     HighValueAnalyticsSink,
+    HighValueAnalyticsSinkDependencies,
     make_high_value_analytics_sink,
     JoinedAnalyticsSink,
+    JoinedAnalyticsSinkDependencies,
     make_joined_analytics_sink,
     OrderProcessedEndpointSource,
+    OrderProcessedEndpointSourceDependencies,
     make_order_processed_endpoint_source,
     StandardAnalyticsSink,
+    StandardAnalyticsSinkDependencies,
     make_standard_analytics_sink,
     SubstreamAnalyticsInputSource,
+    SubstreamAnalyticsInputSourceDependencies,
     make_substream_analytics_input_source,
     SubstreamAnalyticsResultSink,
+    SubstreamAnalyticsResultSinkDependencies,
     make_substream_analytics_result_sink,
     JoinOrderPaymentAnalytics,
+    JoinOrderPaymentAnalyticsDependencies,
     make_join_order_payment_analytics,
     KeyOrdersForJoin,
+    KeyOrdersForJoinDependencies,
     make_key_orders_for_join,
     KeyPaymentsForJoin,
+    KeyPaymentsForJoinDependencies,
     make_key_payments_for_join,
     KeyOrdersForMultiJoin,
+    KeyOrdersForMultiJoinDependencies,
     make_key_orders_for_multi_join,
     KeyPaymentsForMultiJoin,
+    KeyPaymentsForMultiJoinDependencies,
     make_key_payments_for_multi_join,
     KeyShipmentsForMultiJoin,
+    KeyShipmentsForMultiJoinDependencies,
     make_key_shipments_for_multi_join,
     MultiJoinAnalyticsEvents,
+    MultiJoinAnalyticsEventsDependencies,
     make_multi_join_analytics_events,
     RouteAnalyticsResult,
+    RouteAnalyticsResultDependencies,
     make_route_analytics_result,
     BuildSubstreamAnalyticsResult,
+    BuildSubstreamAnalyticsResultDependencies,
     make_build_substream_analytics_result,
     InvokeAnalyticsSubstream,
+    InvokeAnalyticsSubstreamDependencies,
     make_invoke_analytics_substream,
 )
 
 
 @dataclass
 class ServiceMakers:
-    count_order_processed: Callable[[Context, ServiceEnvironment], Awaitable[CountOrderProcessed]] = make_count_order_processed
-    analytics_schedule_source: Callable[[Context, ServiceEnvironment], Awaitable[AnalyticsScheduleSource]] = make_analytics_schedule_source
-    advance_cycle_analytics: Callable[[Context, ServiceEnvironment], Awaitable[AdvanceCycleAnalytics]] = make_advance_cycle_analytics
-    complete_cycle_analytics: Callable[[Context, ServiceEnvironment], Awaitable[CompleteCycleAnalytics]] = make_complete_cycle_analytics
-    continue_cycle_analytics: Callable[[Context, ServiceEnvironment], Awaitable[ContinueCycleAnalytics]] = make_continue_cycle_analytics
-    analytics_orders_source: Callable[[Context, ServiceEnvironment], Awaitable[AnalyticsOrdersSource]] = make_analytics_orders_source
-    analytics_payments_source: Callable[[Context, ServiceEnvironment], Awaitable[AnalyticsPaymentsSource]] = make_analytics_payments_source
-    analytics_shipments_source: Callable[[Context, ServiceEnvironment], Awaitable[AnalyticsShipmentsSource]] = make_analytics_shipments_source
-    cycle_analytics_input_source: Callable[[Context, ServiceEnvironment], Awaitable[CycleAnalyticsInputSource]] = make_cycle_analytics_input_source
-    cycle_analytics_result_sink: Callable[[Context, ServiceEnvironment], Awaitable[CycleAnalyticsResultSink]] = make_cycle_analytics_result_sink
-    high_value_analytics_sink: Callable[[Context, ServiceEnvironment], Awaitable[HighValueAnalyticsSink]] = make_high_value_analytics_sink
-    joined_analytics_sink: Callable[[Context, ServiceEnvironment], Awaitable[JoinedAnalyticsSink]] = make_joined_analytics_sink
-    order_processed_endpoint_source: Callable[[Context, ServiceEnvironment], Awaitable[OrderProcessedEndpointSource]] = make_order_processed_endpoint_source
-    standard_analytics_sink: Callable[[Context, ServiceEnvironment], Awaitable[StandardAnalyticsSink]] = make_standard_analytics_sink
-    substream_analytics_input_source: Callable[[Context, ServiceEnvironment], Awaitable[SubstreamAnalyticsInputSource]] = make_substream_analytics_input_source
-    substream_analytics_result_sink: Callable[[Context, ServiceEnvironment], Awaitable[SubstreamAnalyticsResultSink]] = make_substream_analytics_result_sink
-    join_order_payment_analytics: Callable[[Context, ServiceEnvironment], Awaitable[JoinOrderPaymentAnalytics]] = make_join_order_payment_analytics
-    key_orders_for_join: Callable[[Context, ServiceEnvironment], Awaitable[KeyOrdersForJoin]] = make_key_orders_for_join
-    key_payments_for_join: Callable[[Context, ServiceEnvironment], Awaitable[KeyPaymentsForJoin]] = make_key_payments_for_join
-    key_orders_for_multi_join: Callable[[Context, ServiceEnvironment], Awaitable[KeyOrdersForMultiJoin]] = make_key_orders_for_multi_join
-    key_payments_for_multi_join: Callable[[Context, ServiceEnvironment], Awaitable[KeyPaymentsForMultiJoin]] = make_key_payments_for_multi_join
-    key_shipments_for_multi_join: Callable[[Context, ServiceEnvironment], Awaitable[KeyShipmentsForMultiJoin]] = make_key_shipments_for_multi_join
-    multi_join_analytics_events: Callable[[Context, ServiceEnvironment], Awaitable[MultiJoinAnalyticsEvents]] = make_multi_join_analytics_events
-    route_analytics_result: Callable[[Context, ServiceEnvironment], Awaitable[RouteAnalyticsResult]] = make_route_analytics_result
-    build_substream_analytics_result: Callable[[Context, ServiceEnvironment], Awaitable[BuildSubstreamAnalyticsResult]] = make_build_substream_analytics_result
-    invoke_analytics_substream: Callable[[Context, ServiceEnvironment], Awaitable[InvokeAnalyticsSubstream]] = make_invoke_analytics_substream
+    count_order_processed: Callable[[Context, ServiceEnvironment], Awaitable[CountOrderProcessed]] = lambda ctx, environment: make_count_order_processed(ctx, environment, None)
+    analytics_schedule_source: Callable[[Context, ServiceEnvironment], Awaitable[AnalyticsScheduleSource]] = lambda ctx, environment: make_analytics_schedule_source(ctx, environment, None)
+    advance_cycle_analytics: Callable[[Context, ServiceEnvironment], Awaitable[AdvanceCycleAnalytics]] = lambda ctx, environment: make_advance_cycle_analytics(ctx, environment, None)
+    complete_cycle_analytics: Callable[[Context, ServiceEnvironment], Awaitable[CompleteCycleAnalytics]] = lambda ctx, environment: make_complete_cycle_analytics(ctx, environment, None)
+    continue_cycle_analytics: Callable[[Context, ServiceEnvironment], Awaitable[ContinueCycleAnalytics]] = lambda ctx, environment: make_continue_cycle_analytics(ctx, environment, None)
+    analytics_orders_source: Callable[[Context, ServiceEnvironment], Awaitable[AnalyticsOrdersSource]] = lambda ctx, environment: make_analytics_orders_source(ctx, environment, None)
+    analytics_payments_source: Callable[[Context, ServiceEnvironment], Awaitable[AnalyticsPaymentsSource]] = lambda ctx, environment: make_analytics_payments_source(ctx, environment, None)
+    analytics_shipments_source: Callable[[Context, ServiceEnvironment], Awaitable[AnalyticsShipmentsSource]] = lambda ctx, environment: make_analytics_shipments_source(ctx, environment, None)
+    cycle_analytics_input_source: Callable[[Context, ServiceEnvironment], Awaitable[CycleAnalyticsInputSource]] = lambda ctx, environment: make_cycle_analytics_input_source(ctx, environment, None)
+    cycle_analytics_result_sink: Callable[[Context, ServiceEnvironment], Awaitable[CycleAnalyticsResultSink]] = lambda ctx, environment: make_cycle_analytics_result_sink(ctx, environment, None)
+    high_value_analytics_sink: Callable[[Context, ServiceEnvironment], Awaitable[HighValueAnalyticsSink]] = lambda ctx, environment: make_high_value_analytics_sink(ctx, environment, None)
+    joined_analytics_sink: Callable[[Context, ServiceEnvironment], Awaitable[JoinedAnalyticsSink]] = lambda ctx, environment: make_joined_analytics_sink(ctx, environment, None)
+    order_processed_endpoint_source: Callable[[Context, ServiceEnvironment], Awaitable[OrderProcessedEndpointSource]] = lambda ctx, environment: make_order_processed_endpoint_source(ctx, environment, None)
+    standard_analytics_sink: Callable[[Context, ServiceEnvironment], Awaitable[StandardAnalyticsSink]] = lambda ctx, environment: make_standard_analytics_sink(ctx, environment, None)
+    substream_analytics_input_source: Callable[[Context, ServiceEnvironment], Awaitable[SubstreamAnalyticsInputSource]] = lambda ctx, environment: make_substream_analytics_input_source(ctx, environment, None)
+    substream_analytics_result_sink: Callable[[Context, ServiceEnvironment], Awaitable[SubstreamAnalyticsResultSink]] = lambda ctx, environment: make_substream_analytics_result_sink(ctx, environment, None)
+    join_order_payment_analytics: Callable[[Context, ServiceEnvironment], Awaitable[JoinOrderPaymentAnalytics]] = lambda ctx, environment: make_join_order_payment_analytics(ctx, environment, None)
+    key_orders_for_join: Callable[[Context, ServiceEnvironment], Awaitable[KeyOrdersForJoin]] = lambda ctx, environment: make_key_orders_for_join(ctx, environment, None)
+    key_payments_for_join: Callable[[Context, ServiceEnvironment], Awaitable[KeyPaymentsForJoin]] = lambda ctx, environment: make_key_payments_for_join(ctx, environment, None)
+    key_orders_for_multi_join: Callable[[Context, ServiceEnvironment], Awaitable[KeyOrdersForMultiJoin]] = lambda ctx, environment: make_key_orders_for_multi_join(ctx, environment, None)
+    key_payments_for_multi_join: Callable[[Context, ServiceEnvironment], Awaitable[KeyPaymentsForMultiJoin]] = lambda ctx, environment: make_key_payments_for_multi_join(ctx, environment, None)
+    key_shipments_for_multi_join: Callable[[Context, ServiceEnvironment], Awaitable[KeyShipmentsForMultiJoin]] = lambda ctx, environment: make_key_shipments_for_multi_join(ctx, environment, None)
+    multi_join_analytics_events: Callable[[Context, ServiceEnvironment], Awaitable[MultiJoinAnalyticsEvents]] = lambda ctx, environment: make_multi_join_analytics_events(ctx, environment, None)
+    route_analytics_result: Callable[[Context, ServiceEnvironment], Awaitable[RouteAnalyticsResult]] = lambda ctx, environment: make_route_analytics_result(ctx, environment, None)
+    build_substream_analytics_result: Callable[[Context, ServiceEnvironment], Awaitable[BuildSubstreamAnalyticsResult]] = lambda ctx, environment: make_build_substream_analytics_result(ctx, environment, None)
+    invoke_analytics_substream: Callable[[Context, ServiceEnvironment], Awaitable[InvokeAnalyticsSubstream]] = lambda ctx, environment: make_invoke_analytics_substream(ctx, environment, None)
     # Infrastructure makers receive their own configuration. Business makers do not.
     http_application: Callable[[Context, ServiceEnvironment, ServiceConfig], Awaitable[web.Application]] = (
         lambda _ctx, _environment, _config: _make_http_application()

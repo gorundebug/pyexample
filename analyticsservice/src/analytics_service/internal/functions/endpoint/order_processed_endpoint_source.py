@@ -97,8 +97,13 @@ class OrderProcessedEndpointSource:
         del sc, err, handler_state
 
 
+class OrderProcessedEndpointSourceDependencies:
+    """Application-owned dependencies, populated by the registered maker."""
+
+
 async def make_order_processed_endpoint_source(
-    ctx: Context, environment: ServiceEnvironment
+    ctx: Context, environment: ServiceEnvironment,
+    dependencies: OrderProcessedEndpointSourceDependencies | None,
 ) -> OrderProcessedEndpointSource:
     del ctx, environment
     return OrderProcessedEndpointSource()

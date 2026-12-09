@@ -36,9 +36,14 @@ class MultiJoinAnalyticsEvents:
         return True
 
 
+class MultiJoinAnalyticsEventsDependencies:
+    """Application-owned dependencies, populated by the registered maker."""
+
+
 async def make_multi_join_analytics_events(
     ctx: Context,
     environment: ServiceEnvironment,
+    dependencies: MultiJoinAnalyticsEventsDependencies | None,
 ) -> MultiJoinAnalyticsEvents:
     """Construct MultiJoinAnalyticsEvents asynchronously while the graph is initialized."""
     del ctx, environment

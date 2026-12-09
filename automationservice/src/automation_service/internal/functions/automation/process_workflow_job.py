@@ -22,9 +22,14 @@ class ProcessWorkflowJob:
         await out.out(f"workflow:processed:{value.replace(continued_prefix, '', 1)}")
 
 
+class ProcessWorkflowJobDependencies:
+    """Application-owned dependencies, populated by the registered maker."""
+
+
 async def make_process_workflow_job(
     ctx: Context,
     environment: ServiceEnvironment,
+    dependencies: ProcessWorkflowJobDependencies | None,
 ) -> ProcessWorkflowJob:
     """Construct ProcessWorkflowJob for the configured service graph."""
     del ctx, environment

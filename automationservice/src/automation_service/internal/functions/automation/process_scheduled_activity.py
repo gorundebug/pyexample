@@ -20,9 +20,14 @@ class ProcessScheduledActivity:
         await out.out(f"activity:processed:{value}")
 
 
+class ProcessScheduledActivityDependencies:
+    """Application-owned dependencies, populated by the registered maker."""
+
+
 async def make_process_scheduled_activity(
     ctx: Context,
     environment: ServiceEnvironment,
+    dependencies: ProcessScheduledActivityDependencies | None,
 ) -> ProcessScheduledActivity:
     """Construct ProcessScheduledActivity for the configured service graph."""
     del ctx, environment

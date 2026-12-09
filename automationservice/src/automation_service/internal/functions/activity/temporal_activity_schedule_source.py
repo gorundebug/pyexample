@@ -19,9 +19,14 @@ class TemporalActivityScheduleSource:
         await out.out(f"scheduled-activity:{trigger.schedule_id}:{trigger.trigger_id}")
 
 
+class TemporalActivityScheduleSourceDependencies:
+    """Application-owned dependencies, populated by the registered maker."""
+
+
 async def make_temporal_activity_schedule_source(
     ctx: Context,
     environment: ServiceEnvironment,
+    dependencies: TemporalActivityScheduleSourceDependencies | None,
 ) -> TemporalActivityScheduleSource:
     """Construct TemporalActivityScheduleSource for the configured service graph."""
     del ctx, environment

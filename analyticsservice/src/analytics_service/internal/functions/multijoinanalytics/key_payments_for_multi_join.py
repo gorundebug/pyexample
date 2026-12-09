@@ -21,9 +21,14 @@ class KeyPaymentsForMultiJoin:
         await out.out(KeyValue(value.key, value))
 
 
+class KeyPaymentsForMultiJoinDependencies:
+    """Application-owned dependencies, populated by the registered maker."""
+
+
 async def make_key_payments_for_multi_join(
     ctx: Context,
     environment: ServiceEnvironment,
+    dependencies: KeyPaymentsForMultiJoinDependencies | None,
 ) -> KeyPaymentsForMultiJoin:
     """Construct KeyPaymentsForMultiJoin asynchronously while the graph is initialized."""
     del ctx, environment

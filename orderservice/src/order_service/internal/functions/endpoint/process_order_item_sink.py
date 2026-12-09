@@ -101,8 +101,13 @@ class ProcessOrderItemSink:
         )
 
 
+class ProcessOrderItemSinkDependencies:
+    """Application-owned dependencies, populated by the registered maker."""
+
+
 async def make_process_order_item_sink(
-    ctx: Context, environment: ServiceEnvironment
+    ctx: Context, environment: ServiceEnvironment,
+    dependencies: ProcessOrderItemSinkDependencies | None,
 ) -> ProcessOrderItemSink:
     del ctx, environment
     return ProcessOrderItemSink()

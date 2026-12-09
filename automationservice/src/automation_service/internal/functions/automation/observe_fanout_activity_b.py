@@ -18,9 +18,14 @@ class ObserveFanoutActivityB:
         await out.out(value)
 
 
+class ObserveFanoutActivityBDependencies:
+    """Application-owned dependencies, populated by the registered maker."""
+
+
 async def make_observe_fanout_activity_b(
     ctx: Context,
     environment: ServiceEnvironment,
+    dependencies: ObserveFanoutActivityBDependencies | None,
 ) -> ObserveFanoutActivityB:
     """Construct ObserveFanoutActivityB for the configured service graph."""
     del ctx, environment

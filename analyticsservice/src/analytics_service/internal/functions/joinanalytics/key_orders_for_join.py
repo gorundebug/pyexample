@@ -21,9 +21,14 @@ class KeyOrdersForJoin:
         await out.out(KeyValue(value.key, value))
 
 
+class KeyOrdersForJoinDependencies:
+    """Application-owned dependencies, populated by the registered maker."""
+
+
 async def make_key_orders_for_join(
     ctx: Context,
     environment: ServiceEnvironment,
+    dependencies: KeyOrdersForJoinDependencies | None,
 ) -> KeyOrdersForJoin:
     """Construct KeyOrdersForJoin asynchronously while the graph is initialized."""
     del ctx, environment

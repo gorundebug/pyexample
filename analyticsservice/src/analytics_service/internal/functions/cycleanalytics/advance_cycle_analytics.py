@@ -20,9 +20,14 @@ class AdvanceCycleAnalytics:
         await out.out(AnalyticsEvent(key=value.key, value=value.value + 1, kind=value.kind))
 
 
+class AdvanceCycleAnalyticsDependencies:
+    """Application-owned dependencies, populated by the registered maker."""
+
+
 async def make_advance_cycle_analytics(
     ctx: Context,
     environment: ServiceEnvironment,
+    dependencies: AdvanceCycleAnalyticsDependencies | None,
 ) -> AdvanceCycleAnalytics:
     """Construct AdvanceCycleAnalytics asynchronously while the graph is initialized."""
     del ctx, environment

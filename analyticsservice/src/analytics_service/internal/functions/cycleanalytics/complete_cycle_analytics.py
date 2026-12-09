@@ -15,9 +15,14 @@ class CompleteCycleAnalytics:
         return value.value >= 3
 
 
+class CompleteCycleAnalyticsDependencies:
+    """Application-owned dependencies, populated by the registered maker."""
+
+
 async def make_complete_cycle_analytics(
     ctx: Context,
     environment: ServiceEnvironment,
+    dependencies: CompleteCycleAnalyticsDependencies | None,
 ) -> CompleteCycleAnalytics:
     """Construct CompleteCycleAnalytics asynchronously while the graph is initialized."""
     del ctx, environment

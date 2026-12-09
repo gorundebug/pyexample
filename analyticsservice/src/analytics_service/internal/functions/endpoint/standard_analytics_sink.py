@@ -44,9 +44,14 @@ class StandardAnalyticsSink:
         del ctx, stream, err, handler_state
 
 
+class StandardAnalyticsSinkDependencies:
+    """Application-owned dependencies, populated by the registered maker."""
+
+
 async def make_standard_analytics_sink(
     ctx: Context,
     environment: ServiceEnvironment,
+    dependencies: StandardAnalyticsSinkDependencies | None,
 ) -> StandardAnalyticsSink:
     """Construct StandardAnalyticsSink asynchronously while the graph is initialized."""
     del ctx, environment

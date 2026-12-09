@@ -21,9 +21,14 @@ class KeyOrdersForMultiJoin:
         await out.out(KeyValue(value.key, value))
 
 
+class KeyOrdersForMultiJoinDependencies:
+    """Application-owned dependencies, populated by the registered maker."""
+
+
 async def make_key_orders_for_multi_join(
     ctx: Context,
     environment: ServiceEnvironment,
+    dependencies: KeyOrdersForMultiJoinDependencies | None,
 ) -> KeyOrdersForMultiJoin:
     """Construct KeyOrdersForMultiJoin asynchronously while the graph is initialized."""
     del ctx, environment

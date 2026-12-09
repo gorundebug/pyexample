@@ -203,8 +203,13 @@ def _field(
     raise web.HTTPBadRequest(text=f"missing field: {names[0]}")
 
 
+class ProcessOrderSourceDependencies:
+    """Application-owned dependencies, populated by the registered maker."""
+
+
 async def make_process_order_source(
-    ctx: Context, environment: ServiceEnvironment
+    ctx: Context, environment: ServiceEnvironment,
+    dependencies: ProcessOrderSourceDependencies | None,
 ) -> ProcessOrderSource:
     del ctx, environment
     return ProcessOrderSource(timeout=timedelta(seconds=5))

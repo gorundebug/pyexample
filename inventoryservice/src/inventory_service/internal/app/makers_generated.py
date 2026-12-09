@@ -19,19 +19,22 @@ from pyservicelib_gorundebug.runtime.config.config import ServiceConfig
 from .grpc_service_generated import GrpcHandlers, GrpcServer
 from ..functions import (
     ProcessOrderItemSource,
+    ProcessOrderItemSourceDependencies,
     make_process_order_item_source,
     GetInventoryItemData,
+    GetInventoryItemDataDependencies,
     make_get_inventory_item_data,
     GetInventoryItemError,
+    GetInventoryItemErrorDependencies,
     make_get_inventory_item_error,
 )
 
 
 @dataclass
 class ServiceMakers:
-    process_order_item_source: Callable[[Context, ServiceEnvironment], Awaitable[ProcessOrderItemSource]] = make_process_order_item_source
-    get_inventory_item_data: Callable[[Context, ServiceEnvironment], Awaitable[GetInventoryItemData]] = make_get_inventory_item_data
-    get_inventory_item_error: Callable[[Context, ServiceEnvironment], Awaitable[GetInventoryItemError]] = make_get_inventory_item_error
+    process_order_item_source: Callable[[Context, ServiceEnvironment], Awaitable[ProcessOrderItemSource]] = lambda ctx, environment: make_process_order_item_source(ctx, environment, None)
+    get_inventory_item_data: Callable[[Context, ServiceEnvironment], Awaitable[GetInventoryItemData]] = lambda ctx, environment: make_get_inventory_item_data(ctx, environment, None)
+    get_inventory_item_error: Callable[[Context, ServiceEnvironment], Awaitable[GetInventoryItemError]] = lambda ctx, environment: make_get_inventory_item_error(ctx, environment, None)
     # Infrastructure makers receive their own configuration. Business makers do not.
     http_application: Callable[[Context, ServiceEnvironment, ServiceConfig], Awaitable[web.Application]] = (
         lambda _ctx, _environment, _config: _make_http_application()

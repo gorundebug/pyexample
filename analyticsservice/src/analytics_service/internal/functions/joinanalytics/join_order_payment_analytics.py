@@ -32,9 +32,14 @@ class JoinOrderPaymentAnalytics:
         return True
 
 
+class JoinOrderPaymentAnalyticsDependencies:
+    """Application-owned dependencies, populated by the registered maker."""
+
+
 async def make_join_order_payment_analytics(
     ctx: Context,
     environment: ServiceEnvironment,
+    dependencies: JoinOrderPaymentAnalyticsDependencies | None,
 ) -> JoinOrderPaymentAnalytics:
     """Construct JoinOrderPaymentAnalytics asynchronously while the graph is initialized."""
     del ctx, environment

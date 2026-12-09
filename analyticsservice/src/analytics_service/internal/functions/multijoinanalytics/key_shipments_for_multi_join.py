@@ -21,9 +21,14 @@ class KeyShipmentsForMultiJoin:
         await out.out(KeyValue(value.key, value))
 
 
+class KeyShipmentsForMultiJoinDependencies:
+    """Application-owned dependencies, populated by the registered maker."""
+
+
 async def make_key_shipments_for_multi_join(
     ctx: Context,
     environment: ServiceEnvironment,
+    dependencies: KeyShipmentsForMultiJoinDependencies | None,
 ) -> KeyShipmentsForMultiJoin:
     """Construct KeyShipmentsForMultiJoin asynchronously while the graph is initialized."""
     del ctx, environment

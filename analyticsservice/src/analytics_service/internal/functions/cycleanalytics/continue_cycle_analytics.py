@@ -15,9 +15,14 @@ class ContinueCycleAnalytics:
         return value.value < 3
 
 
+class ContinueCycleAnalyticsDependencies:
+    """Application-owned dependencies, populated by the registered maker."""
+
+
 async def make_continue_cycle_analytics(
     ctx: Context,
     environment: ServiceEnvironment,
+    dependencies: ContinueCycleAnalyticsDependencies | None,
 ) -> ContinueCycleAnalytics:
     """Construct ContinueCycleAnalytics asynchronously while the graph is initialized."""
     del ctx, environment

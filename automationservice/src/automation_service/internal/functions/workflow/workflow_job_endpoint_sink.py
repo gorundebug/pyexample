@@ -7,9 +7,14 @@ class WorkflowJobEndpointSink:
     """Implement WorkflowJobEndpointSink."""
 
 
+class WorkflowJobEndpointSinkDependencies:
+    """Application-owned dependencies, populated by the registered maker."""
+
+
 async def make_workflow_job_endpoint_sink(
     ctx: Context,
     environment: ServiceEnvironment,
+    dependencies: WorkflowJobEndpointSinkDependencies | None,
 ) -> WorkflowJobEndpointSink:
     """Construct WorkflowJobEndpointSink for the configured service graph."""
     del ctx, environment

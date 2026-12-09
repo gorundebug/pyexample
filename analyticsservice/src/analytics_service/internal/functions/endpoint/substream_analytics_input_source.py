@@ -69,9 +69,14 @@ class SubstreamAnalyticsInputSource:
         del ctx, sc, err, handler_state
 
 
+class SubstreamAnalyticsInputSourceDependencies:
+    """Application-owned dependencies, populated by the registered maker."""
+
+
 async def make_substream_analytics_input_source(
     ctx: Context,
     environment: ServiceEnvironment,
+    dependencies: SubstreamAnalyticsInputSourceDependencies | None,
 ) -> SubstreamAnalyticsInputSource:
     """Construct SubstreamAnalyticsInputSource asynchronously while the graph is initialized."""
     del ctx, environment

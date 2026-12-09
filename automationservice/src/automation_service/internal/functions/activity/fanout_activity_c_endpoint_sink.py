@@ -7,9 +7,14 @@ class FanoutActivityCEndpointSink:
     """Implement FanoutActivityCEndpointSink."""
 
 
+class FanoutActivityCEndpointSinkDependencies:
+    """Application-owned dependencies, populated by the registered maker."""
+
+
 async def make_fanout_activity_c_endpoint_sink(
     ctx: Context,
     environment: ServiceEnvironment,
+    dependencies: FanoutActivityCEndpointSinkDependencies | None,
 ) -> FanoutActivityCEndpointSink:
     """Construct FanoutActivityCEndpointSink for the configured service graph."""
     del ctx, environment

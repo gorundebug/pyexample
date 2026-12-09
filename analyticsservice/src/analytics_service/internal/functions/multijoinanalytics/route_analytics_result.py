@@ -26,9 +26,14 @@ class RouteAnalyticsResult:
         return lambda value: 0 if value.total >= 50 else 1
 
 
+class RouteAnalyticsResultDependencies:
+    """Application-owned dependencies, populated by the registered maker."""
+
+
 async def make_route_analytics_result(
     ctx: Context,
     environment: ServiceEnvironment,
+    dependencies: RouteAnalyticsResultDependencies | None,
 ) -> RouteAnalyticsResult:
     """Construct RouteAnalyticsResult asynchronously while the graph is initialized."""
     del ctx, environment

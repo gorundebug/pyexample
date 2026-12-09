@@ -70,9 +70,14 @@ class AnalyticsShipmentsSource:
         del ctx, sc, err, handler_state
 
 
+class AnalyticsShipmentsSourceDependencies:
+    """Application-owned dependencies, populated by the registered maker."""
+
+
 async def make_analytics_shipments_source(
     ctx: Context,
     environment: ServiceEnvironment,
+    dependencies: AnalyticsShipmentsSourceDependencies | None,
 ) -> AnalyticsShipmentsSource:
     """Construct AnalyticsShipmentsSource asynchronously while the graph is initialized."""
     del ctx, environment

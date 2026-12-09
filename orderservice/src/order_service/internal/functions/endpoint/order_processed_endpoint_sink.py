@@ -48,8 +48,13 @@ class OrderProcessedEndpointSink:
         del stream, err, handler_state
 
 
+class OrderProcessedEndpointSinkDependencies:
+    """Application-owned dependencies, populated by the registered maker."""
+
+
 async def make_order_processed_endpoint_sink(
-    ctx: Context, environment: ServiceEnvironment
+    ctx: Context, environment: ServiceEnvironment,
+    dependencies: OrderProcessedEndpointSinkDependencies | None,
 ) -> OrderProcessedEndpointSink:
     del ctx, environment
     return OrderProcessedEndpointSink()

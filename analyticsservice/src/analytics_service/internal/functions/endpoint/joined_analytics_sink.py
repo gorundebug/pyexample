@@ -45,9 +45,14 @@ class JoinedAnalyticsSink:
         del ctx, stream, err, handler_state
 
 
+class JoinedAnalyticsSinkDependencies:
+    """Application-owned dependencies, populated by the registered maker."""
+
+
 async def make_joined_analytics_sink(
     ctx: Context,
     environment: ServiceEnvironment,
+    dependencies: JoinedAnalyticsSinkDependencies | None,
 ) -> JoinedAnalyticsSink:
     """Construct JoinedAnalyticsSink asynchronously while the graph is initialized."""
     del ctx, environment

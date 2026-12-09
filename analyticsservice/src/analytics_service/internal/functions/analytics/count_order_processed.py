@@ -30,8 +30,13 @@ class CountOrderProcessed:
         self.unsuccessful = 0
 
 
+class CountOrderProcessedDependencies:
+    """Application-owned dependencies, populated by the registered maker."""
+
+
 async def make_count_order_processed(
-    ctx: Context, environment: ServiceEnvironment
+    ctx: Context, environment: ServiceEnvironment,
+    dependencies: CountOrderProcessedDependencies | None,
 ) -> CountOrderProcessed:
     del ctx, environment
     return CountOrderProcessed()

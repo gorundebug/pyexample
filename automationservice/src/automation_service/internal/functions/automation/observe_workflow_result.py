@@ -18,9 +18,14 @@ class ObserveWorkflowResult:
         await out.out(value)
 
 
+class ObserveWorkflowResultDependencies:
+    """Application-owned dependencies, populated by the registered maker."""
+
+
 async def make_observe_workflow_result(
     ctx: Context,
     environment: ServiceEnvironment,
+    dependencies: ObserveWorkflowResultDependencies | None,
 ) -> ObserveWorkflowResult:
     """Construct ObserveWorkflowResult for the configured service graph."""
     del ctx, environment

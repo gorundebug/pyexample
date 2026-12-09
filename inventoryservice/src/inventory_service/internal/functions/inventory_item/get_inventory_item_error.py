@@ -32,9 +32,14 @@ Preserve the order and item identity and requested quantity, and record the fail
         ))
 
 
+class GetInventoryItemErrorDependencies:
+    """Application-owned dependencies, populated by the registered maker."""
+
+
 async def make_get_inventory_item_error(
     ctx: Context,
     environment: ServiceEnvironment,
+    dependencies: GetInventoryItemErrorDependencies | None,
 ) -> GetInventoryItemError:
     """Construct GetInventoryItemError asynchronously while the graph is initialized."""
     del ctx, environment

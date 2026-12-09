@@ -30,9 +30,14 @@ class WorkflowJobEndpointSource:
         del ctx, sc, err, handler_state
 
 
+class WorkflowJobEndpointSourceDependencies:
+    """Application-owned dependencies, populated by the registered maker."""
+
+
 async def make_workflow_job_endpoint_source(
     ctx: Context,
     environment: ServiceEnvironment,
+    dependencies: WorkflowJobEndpointSourceDependencies | None,
 ) -> WorkflowJobEndpointSource:
     """Construct WorkflowJobEndpointSource for the configured service graph."""
     del ctx, environment

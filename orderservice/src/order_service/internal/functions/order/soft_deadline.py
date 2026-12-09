@@ -36,8 +36,13 @@ class SoftDeadline:
         del stream, value, error, out
 
 
+class SoftDeadlineDependencies:
+    """Application-owned dependencies, populated by the registered maker."""
+
+
 async def make_soft_deadline(
-    ctx: Context, environment: ServiceEnvironment
+    ctx: Context, environment: ServiceEnvironment,
+    dependencies: SoftDeadlineDependencies | None,
 ) -> SoftDeadline:
     del ctx, environment
     return SoftDeadline()

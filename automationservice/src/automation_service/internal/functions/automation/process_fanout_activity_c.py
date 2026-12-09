@@ -18,9 +18,14 @@ class ProcessFanoutActivityC:
         await out.out("fanout:c:" + value)
 
 
+class ProcessFanoutActivityCDependencies:
+    """Application-owned dependencies, populated by the registered maker."""
+
+
 async def make_process_fanout_activity_c(
     ctx: Context,
     environment: ServiceEnvironment,
+    dependencies: ProcessFanoutActivityCDependencies | None,
 ) -> ProcessFanoutActivityC:
     """Construct ProcessFanoutActivityC for the configured service graph."""
     del ctx, environment

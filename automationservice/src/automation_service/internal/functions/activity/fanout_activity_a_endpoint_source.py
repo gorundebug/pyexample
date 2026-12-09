@@ -30,9 +30,14 @@ class FanoutActivityAEndpointSource:
         del ctx, sc, err, handler_state
 
 
+class FanoutActivityAEndpointSourceDependencies:
+    """Application-owned dependencies, populated by the registered maker."""
+
+
 async def make_fanout_activity_a_endpoint_source(
     ctx: Context,
     environment: ServiceEnvironment,
+    dependencies: FanoutActivityAEndpointSourceDependencies | None,
 ) -> FanoutActivityAEndpointSource:
     """Construct FanoutActivityAEndpointSource for the configured service graph."""
     del ctx, environment

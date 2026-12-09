@@ -25,9 +25,14 @@ class ScheduledActivityPause:
         del stream, value, error, out
 
 
+class ScheduledActivityPauseDependencies:
+    """Application-owned dependencies, populated by the registered maker."""
+
+
 async def make_scheduled_activity_pause(
     ctx: Context,
     environment: ServiceEnvironment,
+    dependencies: ScheduledActivityPauseDependencies | None,
 ) -> ScheduledActivityPause:
     """Construct ScheduledActivityPause for the configured service graph."""
     del ctx, environment

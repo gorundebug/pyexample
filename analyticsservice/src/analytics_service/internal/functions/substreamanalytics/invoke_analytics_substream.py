@@ -32,9 +32,14 @@ class InvokeAnalyticsSubstream:
         await self._substream.consume(value, SubStreamCollectorFunc(collect))
 
 
+class InvokeAnalyticsSubstreamDependencies:
+    """Application-owned dependencies, populated by the registered maker."""
+
+
 async def make_invoke_analytics_substream(
     ctx: Context,
     environment: ServiceEnvironment,
+    dependencies: InvokeAnalyticsSubstreamDependencies | None,
 ) -> InvokeAnalyticsSubstream:
     """Construct InvokeAnalyticsSubstream asynchronously while the graph is initialized."""
     del ctx, environment

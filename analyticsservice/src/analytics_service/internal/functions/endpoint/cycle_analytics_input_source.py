@@ -71,9 +71,14 @@ class CycleAnalyticsInputSource:
         del ctx, sc, err, handler_state
 
 
+class CycleAnalyticsInputSourceDependencies:
+    """Application-owned dependencies, populated by the registered maker."""
+
+
 async def make_cycle_analytics_input_source(
     ctx: Context,
     environment: ServiceEnvironment,
+    dependencies: CycleAnalyticsInputSourceDependencies | None,
 ) -> CycleAnalyticsInputSource:
     """Construct CycleAnalyticsInputSource asynchronously while the graph is initialized."""
     del ctx, environment

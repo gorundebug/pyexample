@@ -18,9 +18,14 @@ class ProcessSequentialActivityA:
         await out.out("sequential:a:" + value)
 
 
+class ProcessSequentialActivityADependencies:
+    """Application-owned dependencies, populated by the registered maker."""
+
+
 async def make_process_sequential_activity_a(
     ctx: Context,
     environment: ServiceEnvironment,
+    dependencies: ProcessSequentialActivityADependencies | None,
 ) -> ProcessSequentialActivityA:
     """Construct ProcessSequentialActivityA for the configured service graph."""
     del ctx, environment

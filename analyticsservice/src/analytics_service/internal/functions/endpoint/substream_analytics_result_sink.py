@@ -43,9 +43,14 @@ class SubstreamAnalyticsResultSink:
         del ctx, stream, err, handler_state
 
 
+class SubstreamAnalyticsResultSinkDependencies:
+    """Application-owned dependencies, populated by the registered maker."""
+
+
 async def make_substream_analytics_result_sink(
     ctx: Context,
     environment: ServiceEnvironment,
+    dependencies: SubstreamAnalyticsResultSinkDependencies | None,
 ) -> SubstreamAnalyticsResultSink:
     """Construct SubstreamAnalyticsResultSink asynchronously while the graph is initialized."""
     del ctx, environment

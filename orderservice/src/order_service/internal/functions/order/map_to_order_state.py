@@ -29,8 +29,13 @@ class MapToOrderState:
         )
 
 
+class MapToOrderStateDependencies:
+    """Application-owned dependencies, populated by the registered maker."""
+
+
 async def make_map_to_order_state(
-    ctx: Context, environment: ServiceEnvironment
+    ctx: Context, environment: ServiceEnvironment,
+    dependencies: MapToOrderStateDependencies | None,
 ) -> MapToOrderState:
     del ctx, environment
     return MapToOrderState()

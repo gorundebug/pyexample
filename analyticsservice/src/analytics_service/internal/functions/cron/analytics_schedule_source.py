@@ -15,9 +15,14 @@ class AnalyticsScheduleSource:
         await out.out(f"analytics:{trigger.schedule_id}:{trigger.trigger_id}")
 
 
+class AnalyticsScheduleSourceDependencies:
+    """Application-owned dependencies, populated by the registered maker."""
+
+
 async def make_analytics_schedule_source(
     ctx: Context,
     environment: ServiceEnvironment,
+    dependencies: AnalyticsScheduleSourceDependencies | None,
 ) -> AnalyticsScheduleSource:
     """Construct AnalyticsScheduleSource for the configured service graph."""
     del ctx, environment

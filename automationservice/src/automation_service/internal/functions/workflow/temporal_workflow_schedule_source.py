@@ -17,9 +17,14 @@ class TemporalWorkflowScheduleSource:
         await out.out(f"scheduled-workflow:{trigger.schedule_id}:{trigger.trigger_id}")
 
 
+class TemporalWorkflowScheduleSourceDependencies:
+    """Application-owned dependencies, populated by the registered maker."""
+
+
 async def make_temporal_workflow_schedule_source(
     ctx: Context,
     environment: ServiceEnvironment,
+    dependencies: TemporalWorkflowScheduleSourceDependencies | None,
 ) -> TemporalWorkflowScheduleSource:
     """Construct TemporalWorkflowScheduleSource for the configured service graph."""
     del ctx, environment

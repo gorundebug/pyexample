@@ -36,9 +36,14 @@ class MapToOrderProcessed:
         )
 
 
+class MapToOrderProcessedDependencies:
+    """Application-owned dependencies, populated by the registered maker."""
+
+
 async def make_map_to_order_processed(
     ctx: Context,
     environment: ServiceEnvironment,
+    dependencies: MapToOrderProcessedDependencies | None,
 ) -> MapToOrderProcessed:
     """Construct MapToOrderProcessed for the configured service graph."""
     del ctx, environment
