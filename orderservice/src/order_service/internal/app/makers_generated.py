@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import asyncio
 from collections.abc import Awaitable, Callable
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, fields, is_dataclass
 from threading import Lock
-from typing import Any
+from typing import Any, TypeVar
 
 import aiohttp
 from aiohttp import web
@@ -48,16 +48,79 @@ from ..functions import (
 )
 
 
+_MakerResult = TypeVar("_MakerResult")
+
+
+def _declares_dependencies(declaration: type) -> bool:
+    """Report whether the application declared any dependency on this maker."""
+    if is_dataclass(declaration):
+        return bool(fields(declaration))
+    if getattr(declaration, "__annotations__", {}):
+        return True
+    return bool(getattr(declaration, "__slots__", ()))
+
+
+def _default_maker(
+    declaration: type,
+    maker: Callable[[Context, ServiceEnvironment, Any], Awaitable[_MakerResult]],
+    refusal: str,
+) -> Callable[[Context, ServiceEnvironment], Awaitable[_MakerResult]]:
+    """A generated default injects no dependencies, so it refuses declared ones.
+
+    Only application wiring can supply them, and building a silently incomplete
+    function is worse than refusing to build it at all.
+    """
+
+    async def build(ctx: Context, environment: ServiceEnvironment) -> _MakerResult:
+        if _declares_dependencies(declaration):
+            raise RuntimeError(refusal)
+        return await maker(ctx, environment, None)
+
+    return build
+
+
 @dataclass
 class ServiceMakers:
-    order_processed_endpoint_sink: Callable[[Context, ServiceEnvironment], Awaitable[OrderProcessedEndpointSink]] = lambda ctx, environment: make_order_processed_endpoint_sink(ctx, environment, None)
-    process_order_item_sink: Callable[[Context, ServiceEnvironment], Awaitable[ProcessOrderItemSink]] = lambda ctx, environment: make_process_order_item_sink(ctx, environment, None)
-    process_order_source: Callable[[Context, ServiceEnvironment], Awaitable[ProcessOrderSource]] = lambda ctx, environment: make_process_order_source(ctx, environment, None)
-    map_order_item_result_to_order_state: Callable[[Context, ServiceEnvironment], Awaitable[MapOrderItemResultToOrderState]] = lambda ctx, environment: make_map_order_item_result_to_order_state(ctx, environment, None)
-    map_to_order_processed: Callable[[Context, ServiceEnvironment], Awaitable[MapToOrderProcessed]] = lambda ctx, environment: make_map_to_order_processed(ctx, environment, None)
-    map_to_order_state: Callable[[Context, ServiceEnvironment], Awaitable[MapToOrderState]] = lambda ctx, environment: make_map_to_order_state(ctx, environment, None)
-    process_order_items: Callable[[Context, ServiceEnvironment], Awaitable[ProcessOrderItems]] = lambda ctx, environment: make_process_order_items(ctx, environment, None)
-    soft_deadline: Callable[[Context, ServiceEnvironment], Awaitable[SoftDeadline]] = lambda ctx, environment: make_soft_deadline(ctx, environment, None)
+    order_processed_endpoint_sink: Callable[[Context, ServiceEnvironment], Awaitable[OrderProcessedEndpointSink]] = _default_maker(
+        OrderProcessedEndpointSinkDependencies,
+        make_order_processed_endpoint_sink,
+        "order_processed_endpoint_sink uses the generated default, but OrderProcessedEndpointSinkDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+    )
+    process_order_item_sink: Callable[[Context, ServiceEnvironment], Awaitable[ProcessOrderItemSink]] = _default_maker(
+        ProcessOrderItemSinkDependencies,
+        make_process_order_item_sink,
+        "process_order_item_sink uses the generated default, but ProcessOrderItemSinkDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+    )
+    process_order_source: Callable[[Context, ServiceEnvironment], Awaitable[ProcessOrderSource]] = _default_maker(
+        ProcessOrderSourceDependencies,
+        make_process_order_source,
+        "process_order_source uses the generated default, but ProcessOrderSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+    )
+    map_order_item_result_to_order_state: Callable[[Context, ServiceEnvironment], Awaitable[MapOrderItemResultToOrderState]] = _default_maker(
+        MapOrderItemResultToOrderStateDependencies,
+        make_map_order_item_result_to_order_state,
+        "map_order_item_result_to_order_state uses the generated default, but MapOrderItemResultToOrderStateDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+    )
+    map_to_order_processed: Callable[[Context, ServiceEnvironment], Awaitable[MapToOrderProcessed]] = _default_maker(
+        MapToOrderProcessedDependencies,
+        make_map_to_order_processed,
+        "map_to_order_processed uses the generated default, but MapToOrderProcessedDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+    )
+    map_to_order_state: Callable[[Context, ServiceEnvironment], Awaitable[MapToOrderState]] = _default_maker(
+        MapToOrderStateDependencies,
+        make_map_to_order_state,
+        "map_to_order_state uses the generated default, but MapToOrderStateDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+    )
+    process_order_items: Callable[[Context, ServiceEnvironment], Awaitable[ProcessOrderItems]] = _default_maker(
+        ProcessOrderItemsDependencies,
+        make_process_order_items,
+        "process_order_items uses the generated default, but ProcessOrderItemsDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+    )
+    soft_deadline: Callable[[Context, ServiceEnvironment], Awaitable[SoftDeadline]] = _default_maker(
+        SoftDeadlineDependencies,
+        make_soft_deadline,
+        "soft_deadline uses the generated default, but SoftDeadlineDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+    )
     # Infrastructure makers receive their own configuration. Business makers do not.
     http_application: Callable[[Context, ServiceEnvironment, ServiceConfig], Awaitable[web.Application]] = (
         lambda _ctx, _environment, _config: _make_http_application()

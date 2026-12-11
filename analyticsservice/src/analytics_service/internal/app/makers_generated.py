@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import asyncio
 from collections.abc import Awaitable, Callable
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, fields, is_dataclass
 from threading import Lock
-from typing import Any
+from typing import Any, TypeVar
 
 import aiohttp
 from aiohttp import web
@@ -97,34 +97,169 @@ from ..functions import (
 )
 
 
+_MakerResult = TypeVar("_MakerResult")
+
+
+def _declares_dependencies(declaration: type) -> bool:
+    """Report whether the application declared any dependency on this maker."""
+    if is_dataclass(declaration):
+        return bool(fields(declaration))
+    if getattr(declaration, "__annotations__", {}):
+        return True
+    return bool(getattr(declaration, "__slots__", ()))
+
+
+def _default_maker(
+    declaration: type,
+    maker: Callable[[Context, ServiceEnvironment, Any], Awaitable[_MakerResult]],
+    refusal: str,
+) -> Callable[[Context, ServiceEnvironment], Awaitable[_MakerResult]]:
+    """A generated default injects no dependencies, so it refuses declared ones.
+
+    Only application wiring can supply them, and building a silently incomplete
+    function is worse than refusing to build it at all.
+    """
+
+    async def build(ctx: Context, environment: ServiceEnvironment) -> _MakerResult:
+        if _declares_dependencies(declaration):
+            raise RuntimeError(refusal)
+        return await maker(ctx, environment, None)
+
+    return build
+
+
 @dataclass
 class ServiceMakers:
-    count_order_processed: Callable[[Context, ServiceEnvironment], Awaitable[CountOrderProcessed]] = lambda ctx, environment: make_count_order_processed(ctx, environment, None)
-    analytics_schedule_source: Callable[[Context, ServiceEnvironment], Awaitable[AnalyticsScheduleSource]] = lambda ctx, environment: make_analytics_schedule_source(ctx, environment, None)
-    advance_cycle_analytics: Callable[[Context, ServiceEnvironment], Awaitable[AdvanceCycleAnalytics]] = lambda ctx, environment: make_advance_cycle_analytics(ctx, environment, None)
-    complete_cycle_analytics: Callable[[Context, ServiceEnvironment], Awaitable[CompleteCycleAnalytics]] = lambda ctx, environment: make_complete_cycle_analytics(ctx, environment, None)
-    continue_cycle_analytics: Callable[[Context, ServiceEnvironment], Awaitable[ContinueCycleAnalytics]] = lambda ctx, environment: make_continue_cycle_analytics(ctx, environment, None)
-    analytics_orders_source: Callable[[Context, ServiceEnvironment], Awaitable[AnalyticsOrdersSource]] = lambda ctx, environment: make_analytics_orders_source(ctx, environment, None)
-    analytics_payments_source: Callable[[Context, ServiceEnvironment], Awaitable[AnalyticsPaymentsSource]] = lambda ctx, environment: make_analytics_payments_source(ctx, environment, None)
-    analytics_shipments_source: Callable[[Context, ServiceEnvironment], Awaitable[AnalyticsShipmentsSource]] = lambda ctx, environment: make_analytics_shipments_source(ctx, environment, None)
-    cycle_analytics_input_source: Callable[[Context, ServiceEnvironment], Awaitable[CycleAnalyticsInputSource]] = lambda ctx, environment: make_cycle_analytics_input_source(ctx, environment, None)
-    cycle_analytics_result_sink: Callable[[Context, ServiceEnvironment], Awaitable[CycleAnalyticsResultSink]] = lambda ctx, environment: make_cycle_analytics_result_sink(ctx, environment, None)
-    high_value_analytics_sink: Callable[[Context, ServiceEnvironment], Awaitable[HighValueAnalyticsSink]] = lambda ctx, environment: make_high_value_analytics_sink(ctx, environment, None)
-    joined_analytics_sink: Callable[[Context, ServiceEnvironment], Awaitable[JoinedAnalyticsSink]] = lambda ctx, environment: make_joined_analytics_sink(ctx, environment, None)
-    order_processed_endpoint_source: Callable[[Context, ServiceEnvironment], Awaitable[OrderProcessedEndpointSource]] = lambda ctx, environment: make_order_processed_endpoint_source(ctx, environment, None)
-    standard_analytics_sink: Callable[[Context, ServiceEnvironment], Awaitable[StandardAnalyticsSink]] = lambda ctx, environment: make_standard_analytics_sink(ctx, environment, None)
-    substream_analytics_input_source: Callable[[Context, ServiceEnvironment], Awaitable[SubstreamAnalyticsInputSource]] = lambda ctx, environment: make_substream_analytics_input_source(ctx, environment, None)
-    substream_analytics_result_sink: Callable[[Context, ServiceEnvironment], Awaitable[SubstreamAnalyticsResultSink]] = lambda ctx, environment: make_substream_analytics_result_sink(ctx, environment, None)
-    join_order_payment_analytics: Callable[[Context, ServiceEnvironment], Awaitable[JoinOrderPaymentAnalytics]] = lambda ctx, environment: make_join_order_payment_analytics(ctx, environment, None)
-    key_orders_for_join: Callable[[Context, ServiceEnvironment], Awaitable[KeyOrdersForJoin]] = lambda ctx, environment: make_key_orders_for_join(ctx, environment, None)
-    key_payments_for_join: Callable[[Context, ServiceEnvironment], Awaitable[KeyPaymentsForJoin]] = lambda ctx, environment: make_key_payments_for_join(ctx, environment, None)
-    key_orders_for_multi_join: Callable[[Context, ServiceEnvironment], Awaitable[KeyOrdersForMultiJoin]] = lambda ctx, environment: make_key_orders_for_multi_join(ctx, environment, None)
-    key_payments_for_multi_join: Callable[[Context, ServiceEnvironment], Awaitable[KeyPaymentsForMultiJoin]] = lambda ctx, environment: make_key_payments_for_multi_join(ctx, environment, None)
-    key_shipments_for_multi_join: Callable[[Context, ServiceEnvironment], Awaitable[KeyShipmentsForMultiJoin]] = lambda ctx, environment: make_key_shipments_for_multi_join(ctx, environment, None)
-    multi_join_analytics_events: Callable[[Context, ServiceEnvironment], Awaitable[MultiJoinAnalyticsEvents]] = lambda ctx, environment: make_multi_join_analytics_events(ctx, environment, None)
-    route_analytics_result: Callable[[Context, ServiceEnvironment], Awaitable[RouteAnalyticsResult]] = lambda ctx, environment: make_route_analytics_result(ctx, environment, None)
-    build_substream_analytics_result: Callable[[Context, ServiceEnvironment], Awaitable[BuildSubstreamAnalyticsResult]] = lambda ctx, environment: make_build_substream_analytics_result(ctx, environment, None)
-    invoke_analytics_substream: Callable[[Context, ServiceEnvironment], Awaitable[InvokeAnalyticsSubstream]] = lambda ctx, environment: make_invoke_analytics_substream(ctx, environment, None)
+    count_order_processed: Callable[[Context, ServiceEnvironment], Awaitable[CountOrderProcessed]] = _default_maker(
+        CountOrderProcessedDependencies,
+        make_count_order_processed,
+        "count_order_processed uses the generated default, but CountOrderProcessedDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+    )
+    analytics_schedule_source: Callable[[Context, ServiceEnvironment], Awaitable[AnalyticsScheduleSource]] = _default_maker(
+        AnalyticsScheduleSourceDependencies,
+        make_analytics_schedule_source,
+        "analytics_schedule_source uses the generated default, but AnalyticsScheduleSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+    )
+    advance_cycle_analytics: Callable[[Context, ServiceEnvironment], Awaitable[AdvanceCycleAnalytics]] = _default_maker(
+        AdvanceCycleAnalyticsDependencies,
+        make_advance_cycle_analytics,
+        "advance_cycle_analytics uses the generated default, but AdvanceCycleAnalyticsDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+    )
+    complete_cycle_analytics: Callable[[Context, ServiceEnvironment], Awaitable[CompleteCycleAnalytics]] = _default_maker(
+        CompleteCycleAnalyticsDependencies,
+        make_complete_cycle_analytics,
+        "complete_cycle_analytics uses the generated default, but CompleteCycleAnalyticsDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+    )
+    continue_cycle_analytics: Callable[[Context, ServiceEnvironment], Awaitable[ContinueCycleAnalytics]] = _default_maker(
+        ContinueCycleAnalyticsDependencies,
+        make_continue_cycle_analytics,
+        "continue_cycle_analytics uses the generated default, but ContinueCycleAnalyticsDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+    )
+    analytics_orders_source: Callable[[Context, ServiceEnvironment], Awaitable[AnalyticsOrdersSource]] = _default_maker(
+        AnalyticsOrdersSourceDependencies,
+        make_analytics_orders_source,
+        "analytics_orders_source uses the generated default, but AnalyticsOrdersSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+    )
+    analytics_payments_source: Callable[[Context, ServiceEnvironment], Awaitable[AnalyticsPaymentsSource]] = _default_maker(
+        AnalyticsPaymentsSourceDependencies,
+        make_analytics_payments_source,
+        "analytics_payments_source uses the generated default, but AnalyticsPaymentsSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+    )
+    analytics_shipments_source: Callable[[Context, ServiceEnvironment], Awaitable[AnalyticsShipmentsSource]] = _default_maker(
+        AnalyticsShipmentsSourceDependencies,
+        make_analytics_shipments_source,
+        "analytics_shipments_source uses the generated default, but AnalyticsShipmentsSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+    )
+    cycle_analytics_input_source: Callable[[Context, ServiceEnvironment], Awaitable[CycleAnalyticsInputSource]] = _default_maker(
+        CycleAnalyticsInputSourceDependencies,
+        make_cycle_analytics_input_source,
+        "cycle_analytics_input_source uses the generated default, but CycleAnalyticsInputSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+    )
+    cycle_analytics_result_sink: Callable[[Context, ServiceEnvironment], Awaitable[CycleAnalyticsResultSink]] = _default_maker(
+        CycleAnalyticsResultSinkDependencies,
+        make_cycle_analytics_result_sink,
+        "cycle_analytics_result_sink uses the generated default, but CycleAnalyticsResultSinkDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+    )
+    high_value_analytics_sink: Callable[[Context, ServiceEnvironment], Awaitable[HighValueAnalyticsSink]] = _default_maker(
+        HighValueAnalyticsSinkDependencies,
+        make_high_value_analytics_sink,
+        "high_value_analytics_sink uses the generated default, but HighValueAnalyticsSinkDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+    )
+    joined_analytics_sink: Callable[[Context, ServiceEnvironment], Awaitable[JoinedAnalyticsSink]] = _default_maker(
+        JoinedAnalyticsSinkDependencies,
+        make_joined_analytics_sink,
+        "joined_analytics_sink uses the generated default, but JoinedAnalyticsSinkDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+    )
+    order_processed_endpoint_source: Callable[[Context, ServiceEnvironment], Awaitable[OrderProcessedEndpointSource]] = _default_maker(
+        OrderProcessedEndpointSourceDependencies,
+        make_order_processed_endpoint_source,
+        "order_processed_endpoint_source uses the generated default, but OrderProcessedEndpointSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+    )
+    standard_analytics_sink: Callable[[Context, ServiceEnvironment], Awaitable[StandardAnalyticsSink]] = _default_maker(
+        StandardAnalyticsSinkDependencies,
+        make_standard_analytics_sink,
+        "standard_analytics_sink uses the generated default, but StandardAnalyticsSinkDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+    )
+    substream_analytics_input_source: Callable[[Context, ServiceEnvironment], Awaitable[SubstreamAnalyticsInputSource]] = _default_maker(
+        SubstreamAnalyticsInputSourceDependencies,
+        make_substream_analytics_input_source,
+        "substream_analytics_input_source uses the generated default, but SubstreamAnalyticsInputSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+    )
+    substream_analytics_result_sink: Callable[[Context, ServiceEnvironment], Awaitable[SubstreamAnalyticsResultSink]] = _default_maker(
+        SubstreamAnalyticsResultSinkDependencies,
+        make_substream_analytics_result_sink,
+        "substream_analytics_result_sink uses the generated default, but SubstreamAnalyticsResultSinkDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+    )
+    join_order_payment_analytics: Callable[[Context, ServiceEnvironment], Awaitable[JoinOrderPaymentAnalytics]] = _default_maker(
+        JoinOrderPaymentAnalyticsDependencies,
+        make_join_order_payment_analytics,
+        "join_order_payment_analytics uses the generated default, but JoinOrderPaymentAnalyticsDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+    )
+    key_orders_for_join: Callable[[Context, ServiceEnvironment], Awaitable[KeyOrdersForJoin]] = _default_maker(
+        KeyOrdersForJoinDependencies,
+        make_key_orders_for_join,
+        "key_orders_for_join uses the generated default, but KeyOrdersForJoinDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+    )
+    key_payments_for_join: Callable[[Context, ServiceEnvironment], Awaitable[KeyPaymentsForJoin]] = _default_maker(
+        KeyPaymentsForJoinDependencies,
+        make_key_payments_for_join,
+        "key_payments_for_join uses the generated default, but KeyPaymentsForJoinDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+    )
+    key_orders_for_multi_join: Callable[[Context, ServiceEnvironment], Awaitable[KeyOrdersForMultiJoin]] = _default_maker(
+        KeyOrdersForMultiJoinDependencies,
+        make_key_orders_for_multi_join,
+        "key_orders_for_multi_join uses the generated default, but KeyOrdersForMultiJoinDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+    )
+    key_payments_for_multi_join: Callable[[Context, ServiceEnvironment], Awaitable[KeyPaymentsForMultiJoin]] = _default_maker(
+        KeyPaymentsForMultiJoinDependencies,
+        make_key_payments_for_multi_join,
+        "key_payments_for_multi_join uses the generated default, but KeyPaymentsForMultiJoinDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+    )
+    key_shipments_for_multi_join: Callable[[Context, ServiceEnvironment], Awaitable[KeyShipmentsForMultiJoin]] = _default_maker(
+        KeyShipmentsForMultiJoinDependencies,
+        make_key_shipments_for_multi_join,
+        "key_shipments_for_multi_join uses the generated default, but KeyShipmentsForMultiJoinDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+    )
+    multi_join_analytics_events: Callable[[Context, ServiceEnvironment], Awaitable[MultiJoinAnalyticsEvents]] = _default_maker(
+        MultiJoinAnalyticsEventsDependencies,
+        make_multi_join_analytics_events,
+        "multi_join_analytics_events uses the generated default, but MultiJoinAnalyticsEventsDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+    )
+    route_analytics_result: Callable[[Context, ServiceEnvironment], Awaitable[RouteAnalyticsResult]] = _default_maker(
+        RouteAnalyticsResultDependencies,
+        make_route_analytics_result,
+        "route_analytics_result uses the generated default, but RouteAnalyticsResultDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+    )
+    build_substream_analytics_result: Callable[[Context, ServiceEnvironment], Awaitable[BuildSubstreamAnalyticsResult]] = _default_maker(
+        BuildSubstreamAnalyticsResultDependencies,
+        make_build_substream_analytics_result,
+        "build_substream_analytics_result uses the generated default, but BuildSubstreamAnalyticsResultDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+    )
+    invoke_analytics_substream: Callable[[Context, ServiceEnvironment], Awaitable[InvokeAnalyticsSubstream]] = _default_maker(
+        InvokeAnalyticsSubstreamDependencies,
+        make_invoke_analytics_substream,
+        "invoke_analytics_substream uses the generated default, but InvokeAnalyticsSubstreamDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+    )
     # Infrastructure makers receive their own configuration. Business makers do not.
     http_application: Callable[[Context, ServiceEnvironment, ServiceConfig], Awaitable[web.Application]] = (
         lambda _ctx, _environment, _config: _make_http_application()
