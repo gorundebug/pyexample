@@ -5,7 +5,6 @@ Statically importable Temporal Workflow definitions for this service.
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
 from typing import Any, cast
 
 from temporalio import workflow
@@ -17,6 +16,7 @@ from pyservicelib_gorundebug.datasource.temporal.workflow import (
     direct_workflow_request,
     execute_direct_endpoint_workflow,
     execute_workflow_graph_endpoint,
+    execute_scheduled_workflow_graph_endpoint,
 )
 from pyservicelib_gorundebug.datasource.temporal.workflow_environment import (
     TemporalWorkflowEnvironment,
@@ -26,12 +26,8 @@ from pyservicelib_gorundebug.datasource.temporal.workflow_sink import (
     make_workflow_sink_endpoint_consumer,
     make_workflow_sink_endpoint_consumer_with_result,
 )
-from pyservicelib_gorundebug.runtime.common import CollectFunc, TypedInputStream
+from pyservicelib_gorundebug.runtime.common import TypedInputStream
 from pyservicelib_gorundebug.runtime.context.context import Context
-from pyservicelib_gorundebug.runtime.schedule import (
-    ScheduleBackend,
-    new_schedule_trigger,
-)
 
 from ..config import Config
 from ..config.config_generated import EndpointIds, ServiceIds
@@ -73,6 +69,12 @@ async def _execute_generated_workflow(
     make_workflow_sink_endpoint_consumer_with_result(streams.submit_workflow_job, options=makers.temporal_submission_options.submit_workflow_job)
 
     async def handler(envelope: EndpointEnvelope) -> EndpointResult:
+        if endpoint_id == EndpointIds.TEMPORAL_WORKFLOW_SCHEDULE:
+            return await execute_scheduled_workflow_graph_endpoint(
+                ctx=context, environment=environment,
+                stream=streams.temporal_workflow_schedule, envelope=envelope,
+                handler=functions.temporal_workflow_schedule_source,
+            )
         async def activate(current: EndpointEnvelope) -> None:
             if endpoint_id == -1:
                 raise AssertionError("unreachable generated Temporal endpoint")
@@ -84,32 +86,6 @@ async def _execute_generated_workflow(
             if endpoint_id == EndpointIds.WORKFLOW_JOB:
                 await streams.consume_workflow_job.consume(
                     streams.consume_workflow_job.serde.deserialize(current.payload)
-                )
-                return
-            if endpoint_id == EndpointIds.TEMPORAL_WORKFLOW_SCHEDULE:
-                if (
-                    not current.scheduled
-                    or not current.schedule_id
-                    or current.scheduled_at_unix_nano <= 0
-                    or current.fired_at_unix_nano <= 0
-                ):
-                    raise ValueError("invalid Temporal schedule envelope")
-                trigger = new_schedule_trigger(
-                    current.endpoint_id,
-                    current.schedule_id,
-                    datetime.fromtimestamp(
-                        current.scheduled_at_unix_nano / 1_000_000_000,
-                        tz=timezone.utc,
-                    ),
-                    datetime.fromtimestamp(
-                        current.fired_at_unix_nano / 1_000_000_000,
-                        tz=timezone.utc,
-                    ),
-                    ScheduleBackend.TEMPORAL,
-                )
-                await functions.temporal_workflow_schedule_source.on_trigger(
-                    trigger,
-                    CollectFunc(streams.temporal_workflow_schedule.consume),
                 )
                 return
             raise ValueError(f"unknown generated Temporal Workflow endpoint {endpoint_id}")

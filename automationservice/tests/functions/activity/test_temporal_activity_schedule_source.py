@@ -10,15 +10,15 @@ from automation_service.internal.functions.activity.temporal_activity_schedule_s
 from pyservicelib_gorundebug.runtime.schedule import ScheduleBackend, ScheduleTrigger
 
 
-def test_temporal_activity_schedule_converts_trigger() -> None:
+def test_temporal_activity_schedule_converts_trigger(schedule_request) -> None:
     function = TemporalActivityScheduleSource()
-    collected: list[str] = []
-
-    class Collector:
-        async def out(self, value: str) -> None:
-            collected.append(value)
+    ctx, sc, collected = schedule_request
 
     now = datetime(2026, 8, 25, tzinfo=timezone.utc)
     trigger = ScheduleTrigger("trigger-1", "activity-schedule", now, now, ScheduleBackend.TEMPORAL)
-    asyncio.run(function.on_trigger(trigger, Collector()))  # type: ignore[arg-type]
+    async def invoke():
+        work, state = await function.begin_request(ctx, sc)
+        await function.consume_message(work, sc, state, trigger)
+        await function.end_request(work, sc, None, state)
+    asyncio.run(invoke())
     assert collected == ["scheduled-activity:activity-schedule:trigger-1"]

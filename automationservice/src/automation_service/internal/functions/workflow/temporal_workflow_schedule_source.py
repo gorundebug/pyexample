@@ -3,18 +3,24 @@
 from pyservicelib_gorundebug.runtime.context.context import Context
 from pyservicelib_gorundebug.runtime.environment import ServiceEnvironment
 from pyservicelib_gorundebug.runtime.schedule import ScheduleTrigger
-from pyservicelib_gorundebug.runtime.common import Collect
+from pyservicelib_gorundebug.runtime.common import StreamContext
 
 
 class TemporalWorkflowScheduleSource:
     """Create a Workflow job message identifying the durable scheduled firing."""
 
-    async def on_trigger(
-        self,
-        trigger: ScheduleTrigger,
-        out: Collect[str],
+    async def begin_request(self, ctx: Context, sc: StreamContext[str, str, Exception]) -> tuple[Context, None]:
+        return ctx, None
+
+    async def consume_message(
+        self, ctx: Context, sc: StreamContext[str, str, Exception],
+        state: None, trigger: ScheduleTrigger,
     ) -> None:
-        await out.out(f"scheduled-workflow:{trigger.schedule_id}:{trigger.trigger_id}")
+        await sc.collect(f"scheduled-workflow:{trigger.schedule_id}:{trigger.trigger_id}")
+
+
+    async def end_request(self, ctx: Context, sc: StreamContext[str, str, Exception], error: BaseException | None, state: None) -> None:
+        pass
 
 
 class TemporalWorkflowScheduleSourceDependencies:
