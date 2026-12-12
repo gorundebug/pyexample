@@ -4,6 +4,7 @@
 import json
 from datetime import datetime
 
+from pyservicelib_gorundebug.runtime.config.endpoint_types import KafkaEndpointConfig
 from pyservicelib_gorundebug.runtime.context.context import Context
 from pyservicelib_gorundebug.runtime.environment import ServiceEnvironment
 from pyservicelib_gorundebug.datasource.kafka.aiokafkads import (
@@ -102,7 +103,8 @@ class OrderProcessedEndpointSourceDependencies:
 
 
 async def make_order_processed_endpoint_source(
-    ctx: Context, environment: ServiceEnvironment,
+    ctx: Context,
+    _config: KafkaEndpointConfig, environment: ServiceEnvironment,
     dependencies: OrderProcessedEndpointSourceDependencies | None,
 ) -> OrderProcessedEndpointSource:
     del ctx, environment

@@ -2,6 +2,7 @@
 
 from analytics_service.models.analytics_event import AnalyticsEvent
 
+from pyservicelib_gorundebug.runtime.config.endpoint_types import CustomEndpointConfig
 from pyservicelib_gorundebug.runtime.context.context import Context
 from pyservicelib_gorundebug.runtime.environment import ServiceEnvironment
 from pyservicelib_gorundebug.datasource.localsource.custom import ResultContext
@@ -76,6 +77,7 @@ class AnalyticsShipmentsSourceDependencies:
 
 async def make_analytics_shipments_source(
     ctx: Context,
+    _config: CustomEndpointConfig,
     environment: ServiceEnvironment,
     dependencies: AnalyticsShipmentsSourceDependencies | None,
 ) -> AnalyticsShipmentsSource:

@@ -14,6 +14,42 @@ from aiohttp import web
 from pyservicelib_gorundebug.runtime.context.context import Context
 from pyservicelib_gorundebug.runtime.environment import ServiceEnvironment
 from pyservicelib_gorundebug.runtime.config.config import ServiceConfig
+from pyservicelib_gorundebug.runtime.config.endpoint_types import TemporalEndpointConfig
+from pyservicelib_gorundebug.runtime.config.endpoint_types import TemporalEndpointConfig
+from pyservicelib_gorundebug.runtime.config.endpoint_types import TemporalEndpointConfig
+from pyservicelib_gorundebug.runtime.config.endpoint_types import TemporalEndpointConfig
+from pyservicelib_gorundebug.runtime.config.endpoint_types import TemporalEndpointConfig
+from pyservicelib_gorundebug.runtime.config.endpoint_types import TemporalEndpointConfig
+from pyservicelib_gorundebug.runtime.config.endpoint_types import TemporalEndpointConfig
+from pyservicelib_gorundebug.runtime.config.endpoint_types import TemporalEndpointConfig
+from pyservicelib_gorundebug.runtime.config.endpoint_types import TemporalEndpointConfig
+from pyservicelib_gorundebug.runtime.config.endpoint_types import TemporalEndpointConfig
+from pyservicelib_gorundebug.runtime.config.endpoint_types import TemporalEndpointConfig
+from pyservicelib_gorundebug.runtime.config.endpoint_types import TemporalEndpointConfig
+from pyservicelib_gorundebug.runtime.config.endpoint_types import TemporalEndpointConfig
+from pyservicelib_gorundebug.runtime.config.stream_types import DelayStreamConfig
+from pyservicelib_gorundebug.runtime.config.stream_types import MapStreamConfig
+from pyservicelib_gorundebug.runtime.config.stream_types import MapStreamConfig
+from pyservicelib_gorundebug.runtime.config.stream_types import MapStreamConfig
+from pyservicelib_gorundebug.runtime.config.stream_types import MapStreamConfig
+from pyservicelib_gorundebug.runtime.config.stream_types import MapStreamConfig
+from pyservicelib_gorundebug.runtime.config.stream_types import MapStreamConfig
+from pyservicelib_gorundebug.runtime.config.stream_types import MapStreamConfig
+from pyservicelib_gorundebug.runtime.config.stream_types import MapStreamConfig
+from pyservicelib_gorundebug.runtime.config.stream_types import MapStreamConfig
+from pyservicelib_gorundebug.runtime.config.stream_types import MapStreamConfig
+from pyservicelib_gorundebug.runtime.config.stream_types import MapStreamConfig
+from pyservicelib_gorundebug.runtime.config.stream_types import MapStreamConfig
+from pyservicelib_gorundebug.runtime.config.stream_types import MapStreamConfig
+from pyservicelib_gorundebug.runtime.config.stream_types import DelayStreamConfig
+from pyservicelib_gorundebug.runtime.config.stream_types import DelayStreamConfig
+from pyservicelib_gorundebug.runtime.config.stream_types import DelayStreamConfig
+from pyservicelib_gorundebug.runtime.config.endpoint_types import CronEndpointConfig
+from pyservicelib_gorundebug.runtime.config.endpoint_types import TemporalEndpointConfig
+from pyservicelib_gorundebug.runtime.config.endpoint_types import TemporalEndpointConfig
+from pyservicelib_gorundebug.runtime.config.endpoint_types import TemporalEndpointConfig
+from pyservicelib_gorundebug.runtime.config.endpoint_types import TemporalEndpointConfig
+from pyservicelib_gorundebug.runtime.config.endpoint_types import TemporalEndpointConfig
 
 from .temporal_submission_options_generated import TemporalSubmissionOptions
 from ..functions import (
@@ -129,6 +165,7 @@ from ..functions import (
 
 
 _MakerResult = TypeVar("_MakerResult")
+_MakerConfig = TypeVar("_MakerConfig")
 
 
 def _declares_dependencies(declaration: type) -> bool:
@@ -142,19 +179,19 @@ def _declares_dependencies(declaration: type) -> bool:
 
 def _default_maker(
     declaration: type,
-    maker: Callable[[Context, ServiceEnvironment, Any], Awaitable[_MakerResult]],
+    maker: Callable[[Context, _MakerConfig, ServiceEnvironment, Any], Awaitable[_MakerResult]],
     refusal: str,
-) -> Callable[[Context, ServiceEnvironment], Awaitable[_MakerResult]]:
+) -> Callable[[Context, _MakerConfig, ServiceEnvironment], Awaitable[_MakerResult]]:
     """A generated default injects no dependencies, so it refuses declared ones.
 
     Only application wiring can supply them, and building a silently incomplete
     function is worse than refusing to build it at all.
     """
 
-    async def build(ctx: Context, environment: ServiceEnvironment) -> _MakerResult:
+    async def build(ctx: Context, config: _MakerConfig, environment: ServiceEnvironment) -> _MakerResult:
         if _declares_dependencies(declaration):
             raise RuntimeError(refusal)
-        return await maker(ctx, environment, None)
+        return await maker(ctx, config, environment, None)
 
     return build
 
@@ -162,187 +199,187 @@ def _default_maker(
 @dataclass
 class ServiceMakers:
     temporal_submission_options: TemporalSubmissionOptions = field(default_factory=TemporalSubmissionOptions)
-    activity_job_endpoint_sink: Callable[[Context, ServiceEnvironment], Awaitable[ActivityJobEndpointSink]] = _default_maker(
+    submit_activity_job: Callable[[Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[ActivityJobEndpointSink]] = _default_maker(
         ActivityJobEndpointSinkDependencies,
         make_activity_job_endpoint_sink,
-        "activity_job_endpoint_sink uses the generated default, but ActivityJobEndpointSinkDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+        "submit_activity_job uses the generated default, but ActivityJobEndpointSinkDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
     )
-    activity_job_endpoint_source: Callable[[Context, ServiceEnvironment], Awaitable[ActivityJobEndpointSource]] = _default_maker(
+    consume_activity_job: Callable[[Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[ActivityJobEndpointSource]] = _default_maker(
         ActivityJobEndpointSourceDependencies,
         make_activity_job_endpoint_source,
-        "activity_job_endpoint_source uses the generated default, but ActivityJobEndpointSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+        "consume_activity_job uses the generated default, but ActivityJobEndpointSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
     )
-    fanout_activity_a_endpoint_sink: Callable[[Context, ServiceEnvironment], Awaitable[FanoutActivityAEndpointSink]] = _default_maker(
+    call_fan_out_activity_a: Callable[[Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[FanoutActivityAEndpointSink]] = _default_maker(
         FanoutActivityAEndpointSinkDependencies,
         make_fanout_activity_a_endpoint_sink,
-        "fanout_activity_a_endpoint_sink uses the generated default, but FanoutActivityAEndpointSinkDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+        "call_fan_out_activity_a uses the generated default, but FanoutActivityAEndpointSinkDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
     )
-    fanout_activity_a_endpoint_source: Callable[[Context, ServiceEnvironment], Awaitable[FanoutActivityAEndpointSource]] = _default_maker(
+    consume_fan_out_activity_a: Callable[[Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[FanoutActivityAEndpointSource]] = _default_maker(
         FanoutActivityAEndpointSourceDependencies,
         make_fanout_activity_a_endpoint_source,
-        "fanout_activity_a_endpoint_source uses the generated default, but FanoutActivityAEndpointSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+        "consume_fan_out_activity_a uses the generated default, but FanoutActivityAEndpointSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
     )
-    fanout_activity_b_endpoint_sink: Callable[[Context, ServiceEnvironment], Awaitable[FanoutActivityBEndpointSink]] = _default_maker(
+    call_fan_out_activity_b: Callable[[Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[FanoutActivityBEndpointSink]] = _default_maker(
         FanoutActivityBEndpointSinkDependencies,
         make_fanout_activity_b_endpoint_sink,
-        "fanout_activity_b_endpoint_sink uses the generated default, but FanoutActivityBEndpointSinkDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+        "call_fan_out_activity_b uses the generated default, but FanoutActivityBEndpointSinkDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
     )
-    fanout_activity_b_endpoint_source: Callable[[Context, ServiceEnvironment], Awaitable[FanoutActivityBEndpointSource]] = _default_maker(
+    consume_fan_out_activity_b: Callable[[Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[FanoutActivityBEndpointSource]] = _default_maker(
         FanoutActivityBEndpointSourceDependencies,
         make_fanout_activity_b_endpoint_source,
-        "fanout_activity_b_endpoint_source uses the generated default, but FanoutActivityBEndpointSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+        "consume_fan_out_activity_b uses the generated default, but FanoutActivityBEndpointSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
     )
-    fanout_activity_c_endpoint_sink: Callable[[Context, ServiceEnvironment], Awaitable[FanoutActivityCEndpointSink]] = _default_maker(
+    call_fan_out_activity_c: Callable[[Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[FanoutActivityCEndpointSink]] = _default_maker(
         FanoutActivityCEndpointSinkDependencies,
         make_fanout_activity_c_endpoint_sink,
-        "fanout_activity_c_endpoint_sink uses the generated default, but FanoutActivityCEndpointSinkDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+        "call_fan_out_activity_c uses the generated default, but FanoutActivityCEndpointSinkDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
     )
-    fanout_activity_c_endpoint_source: Callable[[Context, ServiceEnvironment], Awaitable[FanoutActivityCEndpointSource]] = _default_maker(
+    consume_fan_out_activity_c: Callable[[Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[FanoutActivityCEndpointSource]] = _default_maker(
         FanoutActivityCEndpointSourceDependencies,
         make_fanout_activity_c_endpoint_source,
-        "fanout_activity_c_endpoint_source uses the generated default, but FanoutActivityCEndpointSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+        "consume_fan_out_activity_c uses the generated default, but FanoutActivityCEndpointSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
     )
-    sequential_activity_a_endpoint_sink: Callable[[Context, ServiceEnvironment], Awaitable[SequentialActivityAEndpointSink]] = _default_maker(
+    call_sequential_activity_a: Callable[[Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[SequentialActivityAEndpointSink]] = _default_maker(
         SequentialActivityAEndpointSinkDependencies,
         make_sequential_activity_a_endpoint_sink,
-        "sequential_activity_a_endpoint_sink uses the generated default, but SequentialActivityAEndpointSinkDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+        "call_sequential_activity_a uses the generated default, but SequentialActivityAEndpointSinkDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
     )
-    sequential_activity_a_endpoint_source: Callable[[Context, ServiceEnvironment], Awaitable[SequentialActivityAEndpointSource]] = _default_maker(
+    consume_sequential_activity_a: Callable[[Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[SequentialActivityAEndpointSource]] = _default_maker(
         SequentialActivityAEndpointSourceDependencies,
         make_sequential_activity_a_endpoint_source,
-        "sequential_activity_a_endpoint_source uses the generated default, but SequentialActivityAEndpointSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+        "consume_sequential_activity_a uses the generated default, but SequentialActivityAEndpointSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
     )
-    sequential_activity_b_endpoint_sink: Callable[[Context, ServiceEnvironment], Awaitable[SequentialActivityBEndpointSink]] = _default_maker(
+    call_sequential_activity_b: Callable[[Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[SequentialActivityBEndpointSink]] = _default_maker(
         SequentialActivityBEndpointSinkDependencies,
         make_sequential_activity_b_endpoint_sink,
-        "sequential_activity_b_endpoint_sink uses the generated default, but SequentialActivityBEndpointSinkDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+        "call_sequential_activity_b uses the generated default, but SequentialActivityBEndpointSinkDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
     )
-    sequential_activity_b_endpoint_source: Callable[[Context, ServiceEnvironment], Awaitable[SequentialActivityBEndpointSource]] = _default_maker(
+    consume_sequential_activity_b: Callable[[Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[SequentialActivityBEndpointSource]] = _default_maker(
         SequentialActivityBEndpointSourceDependencies,
         make_sequential_activity_b_endpoint_source,
-        "sequential_activity_b_endpoint_source uses the generated default, but SequentialActivityBEndpointSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+        "consume_sequential_activity_b uses the generated default, but SequentialActivityBEndpointSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
     )
-    temporal_activity_schedule_source: Callable[[Context, ServiceEnvironment], Awaitable[TemporalActivityScheduleSource]] = _default_maker(
+    temporal_activity_schedule: Callable[[Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[TemporalActivityScheduleSource]] = _default_maker(
         TemporalActivityScheduleSourceDependencies,
         make_temporal_activity_schedule_source,
-        "temporal_activity_schedule_source uses the generated default, but TemporalActivityScheduleSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+        "temporal_activity_schedule uses the generated default, but TemporalActivityScheduleSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
     )
-    activity_pause: Callable[[Context, ServiceEnvironment], Awaitable[ActivityPause]] = _default_maker(
+    activity_pause: Callable[[Context, DelayStreamConfig, ServiceEnvironment], Awaitable[ActivityPause]] = _default_maker(
         ActivityPauseDependencies,
         make_activity_pause,
         "activity_pause uses the generated default, but ActivityPauseDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
     )
-    observe_activity_result: Callable[[Context, ServiceEnvironment], Awaitable[ObserveActivityResult]] = _default_maker(
+    observe_activity_result: Callable[[Context, MapStreamConfig, ServiceEnvironment], Awaitable[ObserveActivityResult]] = _default_maker(
         ObserveActivityResultDependencies,
         make_observe_activity_result,
         "observe_activity_result uses the generated default, but ObserveActivityResultDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
     )
-    observe_fanout_activity_b: Callable[[Context, ServiceEnvironment], Awaitable[ObserveFanoutActivityB]] = _default_maker(
+    observe_fan_out_activity_b: Callable[[Context, MapStreamConfig, ServiceEnvironment], Awaitable[ObserveFanoutActivityB]] = _default_maker(
         ObserveFanoutActivityBDependencies,
         make_observe_fanout_activity_b,
-        "observe_fanout_activity_b uses the generated default, but ObserveFanoutActivityBDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+        "observe_fan_out_activity_b uses the generated default, but ObserveFanoutActivityBDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
     )
-    observe_fanout_activity_c: Callable[[Context, ServiceEnvironment], Awaitable[ObserveFanoutActivityC]] = _default_maker(
+    observe_fan_out_activity_c: Callable[[Context, MapStreamConfig, ServiceEnvironment], Awaitable[ObserveFanoutActivityC]] = _default_maker(
         ObserveFanoutActivityCDependencies,
         make_observe_fanout_activity_c,
-        "observe_fanout_activity_c uses the generated default, but ObserveFanoutActivityCDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+        "observe_fan_out_activity_c uses the generated default, but ObserveFanoutActivityCDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
     )
-    observe_workflow_result: Callable[[Context, ServiceEnvironment], Awaitable[ObserveWorkflowResult]] = _default_maker(
+    observe_workflow_result: Callable[[Context, MapStreamConfig, ServiceEnvironment], Awaitable[ObserveWorkflowResult]] = _default_maker(
         ObserveWorkflowResultDependencies,
         make_observe_workflow_result,
         "observe_workflow_result uses the generated default, but ObserveWorkflowResultDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
     )
-    process_activity_job: Callable[[Context, ServiceEnvironment], Awaitable[ProcessActivityJob]] = _default_maker(
+    process_activity_job: Callable[[Context, MapStreamConfig, ServiceEnvironment], Awaitable[ProcessActivityJob]] = _default_maker(
         ProcessActivityJobDependencies,
         make_process_activity_job,
         "process_activity_job uses the generated default, but ProcessActivityJobDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
     )
-    process_fanout_activity_a: Callable[[Context, ServiceEnvironment], Awaitable[ProcessFanoutActivityA]] = _default_maker(
+    process_fan_out_activity_a: Callable[[Context, MapStreamConfig, ServiceEnvironment], Awaitable[ProcessFanoutActivityA]] = _default_maker(
         ProcessFanoutActivityADependencies,
         make_process_fanout_activity_a,
-        "process_fanout_activity_a uses the generated default, but ProcessFanoutActivityADependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+        "process_fan_out_activity_a uses the generated default, but ProcessFanoutActivityADependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
     )
-    process_fanout_activity_b: Callable[[Context, ServiceEnvironment], Awaitable[ProcessFanoutActivityB]] = _default_maker(
+    process_fan_out_activity_b: Callable[[Context, MapStreamConfig, ServiceEnvironment], Awaitable[ProcessFanoutActivityB]] = _default_maker(
         ProcessFanoutActivityBDependencies,
         make_process_fanout_activity_b,
-        "process_fanout_activity_b uses the generated default, but ProcessFanoutActivityBDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+        "process_fan_out_activity_b uses the generated default, but ProcessFanoutActivityBDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
     )
-    process_fanout_activity_c: Callable[[Context, ServiceEnvironment], Awaitable[ProcessFanoutActivityC]] = _default_maker(
+    process_fan_out_activity_c: Callable[[Context, MapStreamConfig, ServiceEnvironment], Awaitable[ProcessFanoutActivityC]] = _default_maker(
         ProcessFanoutActivityCDependencies,
         make_process_fanout_activity_c,
-        "process_fanout_activity_c uses the generated default, but ProcessFanoutActivityCDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+        "process_fan_out_activity_c uses the generated default, but ProcessFanoutActivityCDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
     )
-    process_scheduled_activity: Callable[[Context, ServiceEnvironment], Awaitable[ProcessScheduledActivity]] = _default_maker(
+    process_scheduled_activity: Callable[[Context, MapStreamConfig, ServiceEnvironment], Awaitable[ProcessScheduledActivity]] = _default_maker(
         ProcessScheduledActivityDependencies,
         make_process_scheduled_activity,
         "process_scheduled_activity uses the generated default, but ProcessScheduledActivityDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
     )
-    process_scheduled_workflow: Callable[[Context, ServiceEnvironment], Awaitable[ProcessScheduledWorkflow]] = _default_maker(
+    process_scheduled_workflow: Callable[[Context, MapStreamConfig, ServiceEnvironment], Awaitable[ProcessScheduledWorkflow]] = _default_maker(
         ProcessScheduledWorkflowDependencies,
         make_process_scheduled_workflow,
         "process_scheduled_workflow uses the generated default, but ProcessScheduledWorkflowDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
     )
-    process_sequential_activity_a: Callable[[Context, ServiceEnvironment], Awaitable[ProcessSequentialActivityA]] = _default_maker(
+    process_sequential_activity_a: Callable[[Context, MapStreamConfig, ServiceEnvironment], Awaitable[ProcessSequentialActivityA]] = _default_maker(
         ProcessSequentialActivityADependencies,
         make_process_sequential_activity_a,
         "process_sequential_activity_a uses the generated default, but ProcessSequentialActivityADependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
     )
-    process_sequential_activity_b: Callable[[Context, ServiceEnvironment], Awaitable[ProcessSequentialActivityB]] = _default_maker(
+    process_sequential_activity_b: Callable[[Context, MapStreamConfig, ServiceEnvironment], Awaitable[ProcessSequentialActivityB]] = _default_maker(
         ProcessSequentialActivityBDependencies,
         make_process_sequential_activity_b,
         "process_sequential_activity_b uses the generated default, but ProcessSequentialActivityBDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
     )
-    process_workflow_job: Callable[[Context, ServiceEnvironment], Awaitable[ProcessWorkflowJob]] = _default_maker(
+    process_workflow_job: Callable[[Context, MapStreamConfig, ServiceEnvironment], Awaitable[ProcessWorkflowJob]] = _default_maker(
         ProcessWorkflowJobDependencies,
         make_process_workflow_job,
         "process_workflow_job uses the generated default, but ProcessWorkflowJobDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
     )
-    scheduled_activity_pause: Callable[[Context, ServiceEnvironment], Awaitable[ScheduledActivityPause]] = _default_maker(
+    scheduled_activity_pause: Callable[[Context, DelayStreamConfig, ServiceEnvironment], Awaitable[ScheduledActivityPause]] = _default_maker(
         ScheduledActivityPauseDependencies,
         make_scheduled_activity_pause,
         "scheduled_activity_pause uses the generated default, but ScheduledActivityPauseDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
     )
-    scheduled_workflow_pause: Callable[[Context, ServiceEnvironment], Awaitable[ScheduledWorkflowPause]] = _default_maker(
+    scheduled_workflow_pause: Callable[[Context, DelayStreamConfig, ServiceEnvironment], Awaitable[ScheduledWorkflowPause]] = _default_maker(
         ScheduledWorkflowPauseDependencies,
         make_scheduled_workflow_pause,
         "scheduled_workflow_pause uses the generated default, but ScheduledWorkflowPauseDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
     )
-    workflow_pause: Callable[[Context, ServiceEnvironment], Awaitable[WorkflowPause]] = _default_maker(
+    workflow_pause: Callable[[Context, DelayStreamConfig, ServiceEnvironment], Awaitable[WorkflowPause]] = _default_maker(
         WorkflowPauseDependencies,
         make_workflow_pause,
         "workflow_pause uses the generated default, but WorkflowPauseDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
     )
-    local_schedule_source: Callable[[Context, ServiceEnvironment], Awaitable[LocalScheduleSource]] = _default_maker(
+    local_schedule: Callable[[Context, CronEndpointConfig, ServiceEnvironment], Awaitable[LocalScheduleSource]] = _default_maker(
         LocalScheduleSourceDependencies,
         make_local_schedule_source,
-        "local_schedule_source uses the generated default, but LocalScheduleSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+        "local_schedule uses the generated default, but LocalScheduleSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
     )
-    fanout_workflow_job_endpoint_sink: Callable[[Context, ServiceEnvironment], Awaitable[FanoutWorkflowJobEndpointSink]] = _default_maker(
+    submit_fan_out_workflow_job: Callable[[Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[FanoutWorkflowJobEndpointSink]] = _default_maker(
         FanoutWorkflowJobEndpointSinkDependencies,
         make_fanout_workflow_job_endpoint_sink,
-        "fanout_workflow_job_endpoint_sink uses the generated default, but FanoutWorkflowJobEndpointSinkDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+        "submit_fan_out_workflow_job uses the generated default, but FanoutWorkflowJobEndpointSinkDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
     )
-    fanout_workflow_job_endpoint_source: Callable[[Context, ServiceEnvironment], Awaitable[FanoutWorkflowJobEndpointSource]] = _default_maker(
+    consume_fan_out_workflow_job: Callable[[Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[FanoutWorkflowJobEndpointSource]] = _default_maker(
         FanoutWorkflowJobEndpointSourceDependencies,
         make_fanout_workflow_job_endpoint_source,
-        "fanout_workflow_job_endpoint_source uses the generated default, but FanoutWorkflowJobEndpointSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+        "consume_fan_out_workflow_job uses the generated default, but FanoutWorkflowJobEndpointSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
     )
-    temporal_workflow_schedule_source: Callable[[Context, ServiceEnvironment], Awaitable[TemporalWorkflowScheduleSource]] = _default_maker(
+    temporal_workflow_schedule: Callable[[Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[TemporalWorkflowScheduleSource]] = _default_maker(
         TemporalWorkflowScheduleSourceDependencies,
         make_temporal_workflow_schedule_source,
-        "temporal_workflow_schedule_source uses the generated default, but TemporalWorkflowScheduleSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+        "temporal_workflow_schedule uses the generated default, but TemporalWorkflowScheduleSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
     )
-    workflow_job_endpoint_sink: Callable[[Context, ServiceEnvironment], Awaitable[WorkflowJobEndpointSink]] = _default_maker(
+    submit_workflow_job: Callable[[Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[WorkflowJobEndpointSink]] = _default_maker(
         WorkflowJobEndpointSinkDependencies,
         make_workflow_job_endpoint_sink,
-        "workflow_job_endpoint_sink uses the generated default, but WorkflowJobEndpointSinkDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+        "submit_workflow_job uses the generated default, but WorkflowJobEndpointSinkDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
     )
-    workflow_job_endpoint_source: Callable[[Context, ServiceEnvironment], Awaitable[WorkflowJobEndpointSource]] = _default_maker(
+    consume_workflow_job: Callable[[Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[WorkflowJobEndpointSource]] = _default_maker(
         WorkflowJobEndpointSourceDependencies,
         make_workflow_job_endpoint_source,
-        "workflow_job_endpoint_source uses the generated default, but WorkflowJobEndpointSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+        "consume_workflow_job uses the generated default, but WorkflowJobEndpointSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
     )
-    # Infrastructure makers receive their own configuration. Business makers do not.
+    # Infrastructure and business makers receive their own configuration.
     http_application: Callable[[Context, ServiceEnvironment, ServiceConfig], Awaitable[web.Application]] = (
         lambda _ctx, _environment, _config: _make_http_application()
     )

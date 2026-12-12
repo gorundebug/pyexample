@@ -2,6 +2,7 @@
 
 from datetime import timedelta
 
+from pyservicelib_gorundebug.runtime.config.stream_types import DelayStreamConfig
 from pyservicelib_gorundebug.runtime.context.context import Context
 from pyservicelib_gorundebug.runtime.environment import ServiceEnvironment
 from pyservicelib_gorundebug.runtime.common import Collect, Stream
@@ -31,6 +32,7 @@ class ScheduledActivityPauseDependencies:
 
 async def make_scheduled_activity_pause(
     ctx: Context,
+    _config: DelayStreamConfig,
     environment: ServiceEnvironment,
     dependencies: ScheduledActivityPauseDependencies | None,
 ) -> ScheduledActivityPause:

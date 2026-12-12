@@ -3,6 +3,7 @@
 from analytics_service.models.analytics_event import AnalyticsEvent
 from analytics_service.models.analytics_result import AnalyticsResult
 
+from pyservicelib_gorundebug.runtime.config.stream_types import MapStreamConfig
 from pyservicelib_gorundebug.runtime.context.context import Context
 from pyservicelib_gorundebug.runtime.environment import ServiceEnvironment
 from pyservicelib_gorundebug.runtime.common import (
@@ -38,6 +39,7 @@ class InvokeAnalyticsSubstreamDependencies:
 
 async def make_invoke_analytics_substream(
     ctx: Context,
+    _config: MapStreamConfig,
     environment: ServiceEnvironment,
     dependencies: InvokeAnalyticsSubstreamDependencies | None,
 ) -> InvokeAnalyticsSubstream:

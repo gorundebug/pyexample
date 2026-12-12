@@ -1,5 +1,6 @@
 """User-owned function implementation. The generator never overwrites this file."""
 
+from pyservicelib_gorundebug.runtime.config.stream_types import MapStreamConfig
 from pyservicelib_gorundebug.runtime.context.context import Context
 from pyservicelib_gorundebug.runtime.environment import ServiceEnvironment
 from pyservicelib_gorundebug.runtime.common import Collect, Stream
@@ -24,6 +25,7 @@ class ProcessScheduledWorkflowDependencies:
 
 async def make_process_scheduled_workflow(
     ctx: Context,
+    _config: MapStreamConfig,
     environment: ServiceEnvironment,
     dependencies: ProcessScheduledWorkflowDependencies | None,
 ) -> ProcessScheduledWorkflow:

@@ -48,8 +48,8 @@ The service coordinates named responsibility objects, not pipeline-owned registr
 
 - `streams_generated.py`: all streams, globally ordered construction, and deferred result/cycle binding.
 - `makers_generated.py`: business and infrastructure constructors; custom makers keep their existing hooks.
-- `functions_generated.py`: one instance per business function per service; ordered initializer groups run all members concurrently, across pipeline boundaries.
-- `endpoints_generated.py`: independent endpoint adapters sharing those business functions.
+- `functions_generated.py`: one instance per node or endpoint use; ordered initializer groups run all members concurrently, across pipeline boundaries.
+- `endpoints_generated.py`: independent endpoint adapters and business-function instances.
 - `clients_generated.py`, `servers_generated.py`, `connectors_generated.py`: transport construction and ownership; runtime connectors are not duplicated.
 - `substreams_generated.py`: typed substream accessors and handles.
 - `serde_generated.py`: generated serialization registrations.

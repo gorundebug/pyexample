@@ -2,6 +2,7 @@
 
 from analytics_service.models.analytics_event import AnalyticsEvent
 
+from pyservicelib_gorundebug.runtime.config.endpoint_types import CustomEndpointConfig
 from pyservicelib_gorundebug.runtime.context.context import Context
 from pyservicelib_gorundebug.runtime.environment import ServiceEnvironment
 from pyservicelib_gorundebug.datasource.localsource.custom import ResultContext
@@ -75,6 +76,7 @@ class SubstreamAnalyticsInputSourceDependencies:
 
 async def make_substream_analytics_input_source(
     ctx: Context,
+    _config: CustomEndpointConfig,
     environment: ServiceEnvironment,
     dependencies: SubstreamAnalyticsInputSourceDependencies | None,
 ) -> SubstreamAnalyticsInputSource:

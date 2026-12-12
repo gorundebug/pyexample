@@ -73,7 +73,7 @@ async def _execute_generated_workflow(
             return await execute_scheduled_workflow_graph_endpoint(
                 ctx=context, environment=environment,
                 stream=streams.temporal_workflow_schedule, envelope=envelope,
-                handler=functions.temporal_workflow_schedule_source,
+                handler=functions.temporal_workflow_schedule,
             )
         async def activate(current: EndpointEnvelope) -> None:
             if endpoint_id == -1:

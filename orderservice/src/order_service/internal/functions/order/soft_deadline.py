@@ -5,6 +5,7 @@ from datetime import datetime, timedelta, timezone
 
 from order_service.models.order import Order
 
+from pyservicelib_gorundebug.runtime.config.stream_types import DelayStreamConfig
 from pyservicelib_gorundebug.runtime.context.context import Context
 from pyservicelib_gorundebug.runtime.environment import ServiceEnvironment
 from pyservicelib_gorundebug.runtime.context.request import request_deadline
@@ -41,7 +42,8 @@ class SoftDeadlineDependencies:
 
 
 async def make_soft_deadline(
-    ctx: Context, environment: ServiceEnvironment,
+    ctx: Context,
+    _config: DelayStreamConfig, environment: ServiceEnvironment,
     dependencies: SoftDeadlineDependencies | None,
 ) -> SoftDeadline:
     del ctx, environment

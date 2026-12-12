@@ -2,6 +2,7 @@
 
 from analytics_service.models.analytics_event import AnalyticsEvent
 
+from pyservicelib_gorundebug.runtime.config.stream_types import FilterStreamConfig
 from pyservicelib_gorundebug.runtime.context.context import Context
 from pyservicelib_gorundebug.runtime.environment import ServiceEnvironment
 from pyservicelib_gorundebug.runtime.common import Stream
@@ -21,6 +22,7 @@ class ContinueCycleAnalyticsDependencies:
 
 async def make_continue_cycle_analytics(
     ctx: Context,
+    _config: FilterStreamConfig,
     environment: ServiceEnvironment,
     dependencies: ContinueCycleAnalyticsDependencies | None,
 ) -> ContinueCycleAnalytics:

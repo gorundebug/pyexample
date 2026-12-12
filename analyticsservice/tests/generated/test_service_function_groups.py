@@ -14,7 +14,7 @@ from analytics_service.internal.config import Config
 
 
 GROUPS: list[list[str]] = [
-    ["count_order_processed", "analytics_schedule_source", "advance_cycle_analytics", "complete_cycle_analytics", "continue_cycle_analytics", "analytics_orders_source", "analytics_payments_source", "analytics_shipments_source", "cycle_analytics_input_source", "cycle_analytics_result_sink", "high_value_analytics_sink", "joined_analytics_sink", "order_processed_endpoint_source", "standard_analytics_sink", "substream_analytics_input_source", "substream_analytics_result_sink", "join_order_payment_analytics", "key_orders_for_join", "key_payments_for_join", "key_orders_for_multi_join", "key_payments_for_multi_join", "key_shipments_for_multi_join", "multi_join_analytics_events", "route_analytics_result", "build_substream_analytics_result", "invoke_analytics_substream", ],
+    ["count_order_processed", "analytics_schedule", "advance_cycle_analytics", "complete_cycle_analytics", "continue_cycle_analytics", "analytics_orders", "analytics_payments", "analytics_shipments", "cycle_analytics_input", "write_cycle_analytics", "write_high_value_analytics", "write_joined_analytics", "consume_order_processed", "write_standard_analytics", "substream_analytics_input", "write_substream_analytics", "join_order_payment_analytics", "key_orders_for_join", "key_payments_for_join", "key_orders_for_multi_join", "key_payments_for_multi_join", "key_shipments_for_multi_join", "multi_join_analytics_events", "route_analytics_result", "build_substream_analytics_result", "invoke_analytics_substream", ],
 ]
 
 
@@ -34,8 +34,8 @@ async def test_function_groups_start_all_members_before_advancing() -> None:
     barriers = [asyncio.Event() for _ in GROUPS]
     instances: dict[str, object] = {}
 
-    def maker(name: str, index: int) -> Callable[[Context, ServiceEnvironment], Awaitable[Any]]:
-        async def create(_ctx: Context, _environment: ServiceEnvironment) -> Any:
+    def maker(name: str, index: int) -> Callable[[Context, Any, ServiceEnvironment], Awaitable[Any]]:
+        async def create(_ctx: Context, _config: Any, _environment: ServiceEnvironment) -> Any:
             if index:
                 assert completed[index - 1] == set(GROUPS[index - 1])
             assert name not in entered[index]
@@ -70,8 +70,8 @@ async def test_failed_group_waits_for_members_and_stops_following_groups() -> No
     failure = RuntimeError("initializer regression sentinel")
     first_name = GROUPS[0][0]
 
-    def maker(name: str, index: int) -> Callable[[Context, ServiceEnvironment], Awaitable[Any]]:
-        async def create(_ctx: Context, _environment: ServiceEnvironment) -> Any:
+    def maker(name: str, index: int) -> Callable[[Context, Any, ServiceEnvironment], Awaitable[Any]]:
+        async def create(_ctx: Context, _config: Any, _environment: ServiceEnvironment) -> Any:
             assert index == 0, "a later group started after failure"
             entered.add(name)
             if entered == set(GROUPS[0]):

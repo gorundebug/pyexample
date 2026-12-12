@@ -59,7 +59,7 @@ class GeneratedService(ServiceApp, SubStreamAccessors):
     async def initialize_functions(self, ctx: Context) -> None:
         await self._initialize_makers(ctx)
         self._typed_config()
-        self._functions = await ServiceFunctions.init_functions(ctx, self, self._makers)
+        self._functions = await ServiceFunctions.init_functions(ctx, self._typed_config(), self, self._makers)
         await self.custom_functions_init(ctx)
 
     async def initialize_infrastructure(self, ctx: Context) -> None:

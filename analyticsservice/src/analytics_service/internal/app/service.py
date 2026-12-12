@@ -1,6 +1,7 @@
 """User-owned service extensions. The generator never overwrites this file."""
 
 from pyservicelib_gorundebug.api.models.environment import Environment
+from pyservicelib_gorundebug.runtime.config.stream_types import MapStreamConfig
 from pyservicelib_gorundebug.runtime.context.context import Context
 from pyservicelib_gorundebug.runtime.environment.environment import (
     ServiceDependency,
@@ -66,6 +67,7 @@ class Service(GeneratedService):
 
         async def make_invoke_analytics_substream(
             _ctx: Context,
+            _config: MapStreamConfig,
             _environment: ServiceEnvironment,
         ) -> InvokeAnalyticsSubstream:
             return InvokeAnalyticsSubstream(

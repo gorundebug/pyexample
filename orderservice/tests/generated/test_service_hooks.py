@@ -4,6 +4,7 @@ import pytest
 
 from pyservicelib_gorundebug.runtime.context.context import Context
 from pyservicelib_gorundebug.runtime.environment import ServiceEnvironment
+from pyservicelib_gorundebug.runtime.config.endpoint_types import KafkaEndpointConfig
 
 from order_service.internal.app.service import Service
 from order_service.internal.config import Config
@@ -18,19 +19,19 @@ class _RecordingService(Service):
     async def custom_makers_init(self, ctx: Context) -> None:
         await super().custom_makers_init(ctx)
         self.events.append("custom_makers_init")
-        original_maker = self.makers.order_processed_endpoint_sink
+        original_maker = self.makers.publish_order_processed
 
         async def make_function(
-            ctx: Context, env: ServiceEnvironment
+            ctx: Context, cfg: KafkaEndpointConfig, env: ServiceEnvironment
         ) -> OrderProcessedEndpointSink:
             self.events.append("function_maker")
-            return await original_maker(ctx, env)
+            return await original_maker(ctx, cfg, env)
 
-        self.makers.order_processed_endpoint_sink = make_function
+        self.makers.publish_order_processed = make_function
 
     async def custom_functions_init(self, ctx: Context) -> None:
         await super().custom_functions_init(ctx)
-        assert isinstance(self.functions.order_processed_endpoint_sink, OrderProcessedEndpointSink)
+        assert isinstance(self.functions.publish_order_processed, OrderProcessedEndpointSink)
         self.events.append("custom_functions_init")
 
 
@@ -46,4 +47,4 @@ async def test_generated_function_hook_order() -> None:
         "function_maker",
         "custom_functions_init",
     ]
-    assert isinstance(service.functions.order_processed_endpoint_sink, OrderProcessedEndpointSink)
+    assert isinstance(service.functions.publish_order_processed, OrderProcessedEndpointSink)

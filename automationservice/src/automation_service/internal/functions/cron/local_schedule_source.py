@@ -1,5 +1,6 @@
 """User-owned function implementation. The generator never overwrites this file."""
 
+from pyservicelib_gorundebug.runtime.config.endpoint_types import CronEndpointConfig
 from pyservicelib_gorundebug.runtime.context.context import Context
 from pyservicelib_gorundebug.runtime.environment import ServiceEnvironment
 from pyservicelib_gorundebug.runtime.schedule import ScheduleTrigger
@@ -29,6 +30,7 @@ class LocalScheduleSourceDependencies:
 
 async def make_local_schedule_source(
     ctx: Context,
+    _config: CronEndpointConfig,
     environment: ServiceEnvironment,
     dependencies: LocalScheduleSourceDependencies | None,
 ) -> LocalScheduleSource:

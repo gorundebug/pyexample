@@ -3,6 +3,7 @@
 
 from dataclasses import dataclass
 
+from pyservicelib_gorundebug.runtime.config.endpoint_types import GrpcEndpointConfig
 from pyservicelib_gorundebug.runtime.context.context import Context
 from pyservicelib_gorundebug.runtime.environment import ServiceEnvironment
 from pyservicelib_gorundebug.datasink.grpc.grpcds import ResultContext, Sender
@@ -106,7 +107,8 @@ class ProcessOrderItemSinkDependencies:
 
 
 async def make_process_order_item_sink(
-    ctx: Context, environment: ServiceEnvironment,
+    ctx: Context,
+    _config: GrpcEndpointConfig, environment: ServiceEnvironment,
     dependencies: ProcessOrderItemSinkDependencies | None,
 ) -> ProcessOrderItemSink:
     del ctx, environment

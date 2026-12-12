@@ -6,6 +6,7 @@ from datetime import datetime
 import json
 from typing import cast
 
+from pyservicelib_gorundebug.runtime.config.endpoint_types import KafkaEndpointConfig
 from pyservicelib_gorundebug.runtime.context.context import Context
 from pyservicelib_gorundebug.runtime.environment import ServiceEnvironment
 from pyservicelib_gorundebug.datasink.kafka.aiokafkads import SinkMessage
@@ -53,7 +54,8 @@ class OrderProcessedEndpointSinkDependencies:
 
 
 async def make_order_processed_endpoint_sink(
-    ctx: Context, environment: ServiceEnvironment,
+    ctx: Context,
+    _config: KafkaEndpointConfig, environment: ServiceEnvironment,
     dependencies: OrderProcessedEndpointSinkDependencies | None,
 ) -> OrderProcessedEndpointSink:
     del ctx, environment

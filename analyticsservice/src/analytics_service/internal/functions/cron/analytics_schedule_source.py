@@ -1,5 +1,6 @@
 """User-owned function implementation. The generator never overwrites this file."""
 
+from pyservicelib_gorundebug.runtime.config.endpoint_types import CronEndpointConfig
 from pyservicelib_gorundebug.runtime.context.context import Context
 from pyservicelib_gorundebug.runtime.environment import ServiceEnvironment
 from pyservicelib_gorundebug.runtime.schedule import ScheduleTrigger
@@ -27,6 +28,7 @@ class AnalyticsScheduleSourceDependencies:
 
 async def make_analytics_schedule_source(
     ctx: Context,
+    _config: CronEndpointConfig,
     environment: ServiceEnvironment,
     dependencies: AnalyticsScheduleSourceDependencies | None,
 ) -> AnalyticsScheduleSource:

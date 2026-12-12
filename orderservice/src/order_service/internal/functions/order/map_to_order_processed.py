@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 
 from order_service.models.order_state import OrderState
 
+from pyservicelib_gorundebug.runtime.config.stream_types import MapStreamConfig
 from pyservicelib_gorundebug.runtime.context.context import Context
 from pyservicelib_gorundebug.runtime.environment import ServiceEnvironment
 from pyservicelib_gorundebug.runtime.common import Collect, Stream
@@ -42,6 +43,7 @@ class MapToOrderProcessedDependencies:
 
 async def make_map_to_order_processed(
     ctx: Context,
+    _config: MapStreamConfig,
     environment: ServiceEnvironment,
     dependencies: MapToOrderProcessedDependencies | None,
 ) -> MapToOrderProcessed:

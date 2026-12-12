@@ -4,6 +4,7 @@ from typing import Callable
 
 from analytics_service.models.analytics_result import AnalyticsResult
 
+from pyservicelib_gorundebug.runtime.config.stream_types import CaseStreamConfig
 from pyservicelib_gorundebug.runtime.context.context import Context
 from pyservicelib_gorundebug.runtime.environment import ServiceEnvironment
 from pyservicelib_gorundebug.operators.functions import When
@@ -32,6 +33,7 @@ class RouteAnalyticsResultDependencies:
 
 async def make_route_analytics_result(
     ctx: Context,
+    _config: CaseStreamConfig,
     environment: ServiceEnvironment,
     dependencies: RouteAnalyticsResultDependencies | None,
 ) -> RouteAnalyticsResult:

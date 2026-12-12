@@ -9,7 +9,16 @@ from typing import Any, Protocol, Self, cast
 
 from pyservicelib_gorundebug.runtime.context.context import Context
 from pyservicelib_gorundebug.runtime.environment import ServiceEnvironment
+from pyservicelib_gorundebug.runtime.config.endpoint_types import KafkaEndpointConfig
+from pyservicelib_gorundebug.runtime.config.endpoint_types import GrpcEndpointConfig
+from pyservicelib_gorundebug.runtime.config.endpoint_types import HttpEndpointConfig
+from pyservicelib_gorundebug.runtime.config.stream_types import MapStreamConfig
+from pyservicelib_gorundebug.runtime.config.stream_types import MapStreamConfig
+from pyservicelib_gorundebug.runtime.config.stream_types import MapStreamConfig
+from pyservicelib_gorundebug.runtime.config.stream_types import FlatMapStreamConfig
+from pyservicelib_gorundebug.runtime.config.stream_types import DelayStreamConfig
 
+from ..config import Config
 from ..functions import (
     OrderProcessedEndpointSink,
     ProcessOrderItemSink,
@@ -24,28 +33,28 @@ from ..functions import (
 
 class FunctionMakers(Protocol):
     @property
-    def order_processed_endpoint_sink(self) -> Callable[[Context, ServiceEnvironment], Awaitable[OrderProcessedEndpointSink]]: ...
+    def publish_order_processed(self) -> Callable[[Context, KafkaEndpointConfig, ServiceEnvironment], Awaitable[OrderProcessedEndpointSink]]: ...
     @property
-    def process_order_item_sink(self) -> Callable[[Context, ServiceEnvironment], Awaitable[ProcessOrderItemSink]]: ...
+    def process_order_item(self) -> Callable[[Context, GrpcEndpointConfig, ServiceEnvironment], Awaitable[ProcessOrderItemSink]]: ...
     @property
-    def process_order_source(self) -> Callable[[Context, ServiceEnvironment], Awaitable[ProcessOrderSource]]: ...
+    def process_order(self) -> Callable[[Context, HttpEndpointConfig, ServiceEnvironment], Awaitable[ProcessOrderSource]]: ...
     @property
-    def map_order_item_result_to_order_state(self) -> Callable[[Context, ServiceEnvironment], Awaitable[MapOrderItemResultToOrderState]]: ...
+    def map_order_item_result_to_order_state(self) -> Callable[[Context, MapStreamConfig, ServiceEnvironment], Awaitable[MapOrderItemResultToOrderState]]: ...
     @property
-    def map_to_order_processed(self) -> Callable[[Context, ServiceEnvironment], Awaitable[MapToOrderProcessed]]: ...
+    def map_to_order_processed(self) -> Callable[[Context, MapStreamConfig, ServiceEnvironment], Awaitable[MapToOrderProcessed]]: ...
     @property
-    def map_to_order_state(self) -> Callable[[Context, ServiceEnvironment], Awaitable[MapToOrderState]]: ...
+    def map_to_order_state(self) -> Callable[[Context, MapStreamConfig, ServiceEnvironment], Awaitable[MapToOrderState]]: ...
     @property
-    def process_order_items(self) -> Callable[[Context, ServiceEnvironment], Awaitable[ProcessOrderItems]]: ...
+    def process_order_items(self) -> Callable[[Context, FlatMapStreamConfig, ServiceEnvironment], Awaitable[ProcessOrderItems]]: ...
     @property
-    def soft_deadline(self) -> Callable[[Context, ServiceEnvironment], Awaitable[SoftDeadline]]: ...
+    def soft_deadline(self) -> Callable[[Context, DelayStreamConfig, ServiceEnvironment], Awaitable[SoftDeadline]]: ...
 
 
 @dataclass
 class ServiceFunctions:
-    order_processed_endpoint_sink: OrderProcessedEndpointSink
-    process_order_item_sink: ProcessOrderItemSink
-    process_order_source: ProcessOrderSource
+    publish_order_processed: OrderProcessedEndpointSink
+    process_order_item: ProcessOrderItemSink
+    process_order: ProcessOrderSource
     map_order_item_result_to_order_state: MapOrderItemResultToOrderState
     map_to_order_processed: MapToOrderProcessed
     map_to_order_state: MapToOrderState
@@ -53,7 +62,7 @@ class ServiceFunctions:
     soft_deadline: SoftDeadline
 
     @classmethod
-    async def init_functions(cls, ctx: Context, environment: ServiceEnvironment, makers: FunctionMakers) -> Self:
+    async def init_functions(cls, ctx: Context, config: Config, environment: ServiceEnvironment, makers: FunctionMakers) -> Self:
         functions: dict[str, Any] = {}
         first_error_0: BaseException | None = None
         maker_context_0 = ctx.child()
@@ -69,14 +78,14 @@ class ServiceFunctions:
                 raise
     
         maker_calls_0: list[tuple[str, Awaitable[Any]]] = [
-            ("order_processed_endpoint_sink", invoke_0(lambda: makers.order_processed_endpoint_sink(maker_context_0, environment))),
-            ("process_order_item_sink", invoke_0(lambda: makers.process_order_item_sink(maker_context_0, environment))),
-            ("process_order_source", invoke_0(lambda: makers.process_order_source(maker_context_0, environment))),
-            ("map_order_item_result_to_order_state", invoke_0(lambda: makers.map_order_item_result_to_order_state(maker_context_0, environment))),
-            ("map_to_order_processed", invoke_0(lambda: makers.map_to_order_processed(maker_context_0, environment))),
-            ("map_to_order_state", invoke_0(lambda: makers.map_to_order_state(maker_context_0, environment))),
-            ("process_order_items", invoke_0(lambda: makers.process_order_items(maker_context_0, environment))),
-            ("soft_deadline", invoke_0(lambda: makers.soft_deadline(maker_context_0, environment))),
+            ("publish_order_processed", invoke_0(lambda: makers.publish_order_processed(maker_context_0, config.named.endpoints.order_processed, environment))),
+            ("process_order_item", invoke_0(lambda: makers.process_order_item(maker_context_0, config.named.endpoints.process_order_item, environment))),
+            ("process_order", invoke_0(lambda: makers.process_order(maker_context_0, config.named.endpoints.process_order, environment))),
+            ("map_order_item_result_to_order_state", invoke_0(lambda: makers.map_order_item_result_to_order_state(maker_context_0, config.named.streams.map_order_item_result_to_order_state, environment))),
+            ("map_to_order_processed", invoke_0(lambda: makers.map_to_order_processed(maker_context_0, config.named.streams.map_to_order_processed, environment))),
+            ("map_to_order_state", invoke_0(lambda: makers.map_to_order_state(maker_context_0, config.named.streams.map_to_order_state, environment))),
+            ("process_order_items", invoke_0(lambda: makers.process_order_items(maker_context_0, config.named.streams.process_order_items, environment))),
+            ("soft_deadline", invoke_0(lambda: makers.soft_deadline(maker_context_0, config.named.streams.soft_deadline, environment))),
         ]
         group_results_0 = await asyncio.gather(
             *(call for _, call in maker_calls_0), return_exceptions=True,
@@ -87,9 +96,9 @@ class ServiceFunctions:
         for (name, _), value in zip(maker_calls_0, group_results_0):
             functions[name] = value
         return cls(
-            order_processed_endpoint_sink=cast(OrderProcessedEndpointSink, functions["order_processed_endpoint_sink"]),
-            process_order_item_sink=cast(ProcessOrderItemSink, functions["process_order_item_sink"]),
-            process_order_source=cast(ProcessOrderSource, functions["process_order_source"]),
+            publish_order_processed=cast(OrderProcessedEndpointSink, functions["publish_order_processed"]),
+            process_order_item=cast(ProcessOrderItemSink, functions["process_order_item"]),
+            process_order=cast(ProcessOrderSource, functions["process_order"]),
             map_order_item_result_to_order_state=cast(MapOrderItemResultToOrderState, functions["map_order_item_result_to_order_state"]),
             map_to_order_processed=cast(MapToOrderProcessed, functions["map_to_order_processed"]),
             map_to_order_state=cast(MapToOrderState, functions["map_to_order_state"]),

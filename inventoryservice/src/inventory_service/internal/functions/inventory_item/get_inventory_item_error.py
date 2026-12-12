@@ -2,6 +2,7 @@
 
 from inventory_service.models.inventory_failure import InventoryFailure
 
+from pyservicelib_gorundebug.runtime.config.stream_types import MapStreamConfig
 from pyservicelib_gorundebug.runtime.context.context import Context
 from pyservicelib_gorundebug.runtime.environment import ServiceEnvironment
 from pyservicelib_gorundebug.runtime.common import Collect, Stream
@@ -38,6 +39,7 @@ class GetInventoryItemErrorDependencies:
 
 async def make_get_inventory_item_error(
     ctx: Context,
+    _config: MapStreamConfig,
     environment: ServiceEnvironment,
     dependencies: GetInventoryItemErrorDependencies | None,
 ) -> GetInventoryItemError:

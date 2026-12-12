@@ -9,7 +9,44 @@ from typing import Any, Protocol, Self, cast
 
 from pyservicelib_gorundebug.runtime.context.context import Context
 from pyservicelib_gorundebug.runtime.environment import ServiceEnvironment
+from pyservicelib_gorundebug.runtime.config.endpoint_types import TemporalEndpointConfig
+from pyservicelib_gorundebug.runtime.config.endpoint_types import TemporalEndpointConfig
+from pyservicelib_gorundebug.runtime.config.endpoint_types import TemporalEndpointConfig
+from pyservicelib_gorundebug.runtime.config.endpoint_types import TemporalEndpointConfig
+from pyservicelib_gorundebug.runtime.config.endpoint_types import TemporalEndpointConfig
+from pyservicelib_gorundebug.runtime.config.endpoint_types import TemporalEndpointConfig
+from pyservicelib_gorundebug.runtime.config.endpoint_types import TemporalEndpointConfig
+from pyservicelib_gorundebug.runtime.config.endpoint_types import TemporalEndpointConfig
+from pyservicelib_gorundebug.runtime.config.endpoint_types import TemporalEndpointConfig
+from pyservicelib_gorundebug.runtime.config.endpoint_types import TemporalEndpointConfig
+from pyservicelib_gorundebug.runtime.config.endpoint_types import TemporalEndpointConfig
+from pyservicelib_gorundebug.runtime.config.endpoint_types import TemporalEndpointConfig
+from pyservicelib_gorundebug.runtime.config.endpoint_types import TemporalEndpointConfig
+from pyservicelib_gorundebug.runtime.config.stream_types import DelayStreamConfig
+from pyservicelib_gorundebug.runtime.config.stream_types import MapStreamConfig
+from pyservicelib_gorundebug.runtime.config.stream_types import MapStreamConfig
+from pyservicelib_gorundebug.runtime.config.stream_types import MapStreamConfig
+from pyservicelib_gorundebug.runtime.config.stream_types import MapStreamConfig
+from pyservicelib_gorundebug.runtime.config.stream_types import MapStreamConfig
+from pyservicelib_gorundebug.runtime.config.stream_types import MapStreamConfig
+from pyservicelib_gorundebug.runtime.config.stream_types import MapStreamConfig
+from pyservicelib_gorundebug.runtime.config.stream_types import MapStreamConfig
+from pyservicelib_gorundebug.runtime.config.stream_types import MapStreamConfig
+from pyservicelib_gorundebug.runtime.config.stream_types import MapStreamConfig
+from pyservicelib_gorundebug.runtime.config.stream_types import MapStreamConfig
+from pyservicelib_gorundebug.runtime.config.stream_types import MapStreamConfig
+from pyservicelib_gorundebug.runtime.config.stream_types import MapStreamConfig
+from pyservicelib_gorundebug.runtime.config.stream_types import DelayStreamConfig
+from pyservicelib_gorundebug.runtime.config.stream_types import DelayStreamConfig
+from pyservicelib_gorundebug.runtime.config.stream_types import DelayStreamConfig
+from pyservicelib_gorundebug.runtime.config.endpoint_types import CronEndpointConfig
+from pyservicelib_gorundebug.runtime.config.endpoint_types import TemporalEndpointConfig
+from pyservicelib_gorundebug.runtime.config.endpoint_types import TemporalEndpointConfig
+from pyservicelib_gorundebug.runtime.config.endpoint_types import TemporalEndpointConfig
+from pyservicelib_gorundebug.runtime.config.endpoint_types import TemporalEndpointConfig
+from pyservicelib_gorundebug.runtime.config.endpoint_types import TemporalEndpointConfig
 
+from ..config import Config
 from ..functions import (
     ActivityJobEndpointSink,
     ActivityJobEndpointSource,
@@ -52,103 +89,103 @@ from ..functions import (
 
 class FunctionMakers(Protocol):
     @property
-    def activity_job_endpoint_sink(self) -> Callable[[Context, ServiceEnvironment], Awaitable[ActivityJobEndpointSink]]: ...
+    def submit_activity_job(self) -> Callable[[Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[ActivityJobEndpointSink]]: ...
     @property
-    def activity_job_endpoint_source(self) -> Callable[[Context, ServiceEnvironment], Awaitable[ActivityJobEndpointSource]]: ...
+    def consume_activity_job(self) -> Callable[[Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[ActivityJobEndpointSource]]: ...
     @property
-    def fanout_activity_a_endpoint_sink(self) -> Callable[[Context, ServiceEnvironment], Awaitable[FanoutActivityAEndpointSink]]: ...
+    def call_fan_out_activity_a(self) -> Callable[[Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[FanoutActivityAEndpointSink]]: ...
     @property
-    def fanout_activity_a_endpoint_source(self) -> Callable[[Context, ServiceEnvironment], Awaitable[FanoutActivityAEndpointSource]]: ...
+    def consume_fan_out_activity_a(self) -> Callable[[Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[FanoutActivityAEndpointSource]]: ...
     @property
-    def fanout_activity_b_endpoint_sink(self) -> Callable[[Context, ServiceEnvironment], Awaitable[FanoutActivityBEndpointSink]]: ...
+    def call_fan_out_activity_b(self) -> Callable[[Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[FanoutActivityBEndpointSink]]: ...
     @property
-    def fanout_activity_b_endpoint_source(self) -> Callable[[Context, ServiceEnvironment], Awaitable[FanoutActivityBEndpointSource]]: ...
+    def consume_fan_out_activity_b(self) -> Callable[[Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[FanoutActivityBEndpointSource]]: ...
     @property
-    def fanout_activity_c_endpoint_sink(self) -> Callable[[Context, ServiceEnvironment], Awaitable[FanoutActivityCEndpointSink]]: ...
+    def call_fan_out_activity_c(self) -> Callable[[Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[FanoutActivityCEndpointSink]]: ...
     @property
-    def fanout_activity_c_endpoint_source(self) -> Callable[[Context, ServiceEnvironment], Awaitable[FanoutActivityCEndpointSource]]: ...
+    def consume_fan_out_activity_c(self) -> Callable[[Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[FanoutActivityCEndpointSource]]: ...
     @property
-    def sequential_activity_a_endpoint_sink(self) -> Callable[[Context, ServiceEnvironment], Awaitable[SequentialActivityAEndpointSink]]: ...
+    def call_sequential_activity_a(self) -> Callable[[Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[SequentialActivityAEndpointSink]]: ...
     @property
-    def sequential_activity_a_endpoint_source(self) -> Callable[[Context, ServiceEnvironment], Awaitable[SequentialActivityAEndpointSource]]: ...
+    def consume_sequential_activity_a(self) -> Callable[[Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[SequentialActivityAEndpointSource]]: ...
     @property
-    def sequential_activity_b_endpoint_sink(self) -> Callable[[Context, ServiceEnvironment], Awaitable[SequentialActivityBEndpointSink]]: ...
+    def call_sequential_activity_b(self) -> Callable[[Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[SequentialActivityBEndpointSink]]: ...
     @property
-    def sequential_activity_b_endpoint_source(self) -> Callable[[Context, ServiceEnvironment], Awaitable[SequentialActivityBEndpointSource]]: ...
+    def consume_sequential_activity_b(self) -> Callable[[Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[SequentialActivityBEndpointSource]]: ...
     @property
-    def temporal_activity_schedule_source(self) -> Callable[[Context, ServiceEnvironment], Awaitable[TemporalActivityScheduleSource]]: ...
+    def temporal_activity_schedule(self) -> Callable[[Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[TemporalActivityScheduleSource]]: ...
     @property
-    def activity_pause(self) -> Callable[[Context, ServiceEnvironment], Awaitable[ActivityPause]]: ...
+    def activity_pause(self) -> Callable[[Context, DelayStreamConfig, ServiceEnvironment], Awaitable[ActivityPause]]: ...
     @property
-    def observe_activity_result(self) -> Callable[[Context, ServiceEnvironment], Awaitable[ObserveActivityResult]]: ...
+    def observe_activity_result(self) -> Callable[[Context, MapStreamConfig, ServiceEnvironment], Awaitable[ObserveActivityResult]]: ...
     @property
-    def observe_fanout_activity_b(self) -> Callable[[Context, ServiceEnvironment], Awaitable[ObserveFanoutActivityB]]: ...
+    def observe_fan_out_activity_b(self) -> Callable[[Context, MapStreamConfig, ServiceEnvironment], Awaitable[ObserveFanoutActivityB]]: ...
     @property
-    def observe_fanout_activity_c(self) -> Callable[[Context, ServiceEnvironment], Awaitable[ObserveFanoutActivityC]]: ...
+    def observe_fan_out_activity_c(self) -> Callable[[Context, MapStreamConfig, ServiceEnvironment], Awaitable[ObserveFanoutActivityC]]: ...
     @property
-    def observe_workflow_result(self) -> Callable[[Context, ServiceEnvironment], Awaitable[ObserveWorkflowResult]]: ...
+    def observe_workflow_result(self) -> Callable[[Context, MapStreamConfig, ServiceEnvironment], Awaitable[ObserveWorkflowResult]]: ...
     @property
-    def process_activity_job(self) -> Callable[[Context, ServiceEnvironment], Awaitable[ProcessActivityJob]]: ...
+    def process_activity_job(self) -> Callable[[Context, MapStreamConfig, ServiceEnvironment], Awaitable[ProcessActivityJob]]: ...
     @property
-    def process_fanout_activity_a(self) -> Callable[[Context, ServiceEnvironment], Awaitable[ProcessFanoutActivityA]]: ...
+    def process_fan_out_activity_a(self) -> Callable[[Context, MapStreamConfig, ServiceEnvironment], Awaitable[ProcessFanoutActivityA]]: ...
     @property
-    def process_fanout_activity_b(self) -> Callable[[Context, ServiceEnvironment], Awaitable[ProcessFanoutActivityB]]: ...
+    def process_fan_out_activity_b(self) -> Callable[[Context, MapStreamConfig, ServiceEnvironment], Awaitable[ProcessFanoutActivityB]]: ...
     @property
-    def process_fanout_activity_c(self) -> Callable[[Context, ServiceEnvironment], Awaitable[ProcessFanoutActivityC]]: ...
+    def process_fan_out_activity_c(self) -> Callable[[Context, MapStreamConfig, ServiceEnvironment], Awaitable[ProcessFanoutActivityC]]: ...
     @property
-    def process_scheduled_activity(self) -> Callable[[Context, ServiceEnvironment], Awaitable[ProcessScheduledActivity]]: ...
+    def process_scheduled_activity(self) -> Callable[[Context, MapStreamConfig, ServiceEnvironment], Awaitable[ProcessScheduledActivity]]: ...
     @property
-    def process_scheduled_workflow(self) -> Callable[[Context, ServiceEnvironment], Awaitable[ProcessScheduledWorkflow]]: ...
+    def process_scheduled_workflow(self) -> Callable[[Context, MapStreamConfig, ServiceEnvironment], Awaitable[ProcessScheduledWorkflow]]: ...
     @property
-    def process_sequential_activity_a(self) -> Callable[[Context, ServiceEnvironment], Awaitable[ProcessSequentialActivityA]]: ...
+    def process_sequential_activity_a(self) -> Callable[[Context, MapStreamConfig, ServiceEnvironment], Awaitable[ProcessSequentialActivityA]]: ...
     @property
-    def process_sequential_activity_b(self) -> Callable[[Context, ServiceEnvironment], Awaitable[ProcessSequentialActivityB]]: ...
+    def process_sequential_activity_b(self) -> Callable[[Context, MapStreamConfig, ServiceEnvironment], Awaitable[ProcessSequentialActivityB]]: ...
     @property
-    def process_workflow_job(self) -> Callable[[Context, ServiceEnvironment], Awaitable[ProcessWorkflowJob]]: ...
+    def process_workflow_job(self) -> Callable[[Context, MapStreamConfig, ServiceEnvironment], Awaitable[ProcessWorkflowJob]]: ...
     @property
-    def scheduled_activity_pause(self) -> Callable[[Context, ServiceEnvironment], Awaitable[ScheduledActivityPause]]: ...
+    def scheduled_activity_pause(self) -> Callable[[Context, DelayStreamConfig, ServiceEnvironment], Awaitable[ScheduledActivityPause]]: ...
     @property
-    def scheduled_workflow_pause(self) -> Callable[[Context, ServiceEnvironment], Awaitable[ScheduledWorkflowPause]]: ...
+    def scheduled_workflow_pause(self) -> Callable[[Context, DelayStreamConfig, ServiceEnvironment], Awaitable[ScheduledWorkflowPause]]: ...
     @property
-    def workflow_pause(self) -> Callable[[Context, ServiceEnvironment], Awaitable[WorkflowPause]]: ...
+    def workflow_pause(self) -> Callable[[Context, DelayStreamConfig, ServiceEnvironment], Awaitable[WorkflowPause]]: ...
     @property
-    def local_schedule_source(self) -> Callable[[Context, ServiceEnvironment], Awaitable[LocalScheduleSource]]: ...
+    def local_schedule(self) -> Callable[[Context, CronEndpointConfig, ServiceEnvironment], Awaitable[LocalScheduleSource]]: ...
     @property
-    def fanout_workflow_job_endpoint_sink(self) -> Callable[[Context, ServiceEnvironment], Awaitable[FanoutWorkflowJobEndpointSink]]: ...
+    def submit_fan_out_workflow_job(self) -> Callable[[Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[FanoutWorkflowJobEndpointSink]]: ...
     @property
-    def fanout_workflow_job_endpoint_source(self) -> Callable[[Context, ServiceEnvironment], Awaitable[FanoutWorkflowJobEndpointSource]]: ...
+    def consume_fan_out_workflow_job(self) -> Callable[[Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[FanoutWorkflowJobEndpointSource]]: ...
     @property
-    def temporal_workflow_schedule_source(self) -> Callable[[Context, ServiceEnvironment], Awaitable[TemporalWorkflowScheduleSource]]: ...
+    def temporal_workflow_schedule(self) -> Callable[[Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[TemporalWorkflowScheduleSource]]: ...
     @property
-    def workflow_job_endpoint_sink(self) -> Callable[[Context, ServiceEnvironment], Awaitable[WorkflowJobEndpointSink]]: ...
+    def submit_workflow_job(self) -> Callable[[Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[WorkflowJobEndpointSink]]: ...
     @property
-    def workflow_job_endpoint_source(self) -> Callable[[Context, ServiceEnvironment], Awaitable[WorkflowJobEndpointSource]]: ...
+    def consume_workflow_job(self) -> Callable[[Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[WorkflowJobEndpointSource]]: ...
 
 
 @dataclass
 class ServiceFunctions:
-    activity_job_endpoint_sink: ActivityJobEndpointSink
-    activity_job_endpoint_source: ActivityJobEndpointSource
-    fanout_activity_a_endpoint_sink: FanoutActivityAEndpointSink
-    fanout_activity_a_endpoint_source: FanoutActivityAEndpointSource
-    fanout_activity_b_endpoint_sink: FanoutActivityBEndpointSink
-    fanout_activity_b_endpoint_source: FanoutActivityBEndpointSource
-    fanout_activity_c_endpoint_sink: FanoutActivityCEndpointSink
-    fanout_activity_c_endpoint_source: FanoutActivityCEndpointSource
-    sequential_activity_a_endpoint_sink: SequentialActivityAEndpointSink
-    sequential_activity_a_endpoint_source: SequentialActivityAEndpointSource
-    sequential_activity_b_endpoint_sink: SequentialActivityBEndpointSink
-    sequential_activity_b_endpoint_source: SequentialActivityBEndpointSource
-    temporal_activity_schedule_source: TemporalActivityScheduleSource
+    submit_activity_job: ActivityJobEndpointSink
+    consume_activity_job: ActivityJobEndpointSource
+    call_fan_out_activity_a: FanoutActivityAEndpointSink
+    consume_fan_out_activity_a: FanoutActivityAEndpointSource
+    call_fan_out_activity_b: FanoutActivityBEndpointSink
+    consume_fan_out_activity_b: FanoutActivityBEndpointSource
+    call_fan_out_activity_c: FanoutActivityCEndpointSink
+    consume_fan_out_activity_c: FanoutActivityCEndpointSource
+    call_sequential_activity_a: SequentialActivityAEndpointSink
+    consume_sequential_activity_a: SequentialActivityAEndpointSource
+    call_sequential_activity_b: SequentialActivityBEndpointSink
+    consume_sequential_activity_b: SequentialActivityBEndpointSource
+    temporal_activity_schedule: TemporalActivityScheduleSource
     activity_pause: ActivityPause
     observe_activity_result: ObserveActivityResult
-    observe_fanout_activity_b: ObserveFanoutActivityB
-    observe_fanout_activity_c: ObserveFanoutActivityC
+    observe_fan_out_activity_b: ObserveFanoutActivityB
+    observe_fan_out_activity_c: ObserveFanoutActivityC
     observe_workflow_result: ObserveWorkflowResult
     process_activity_job: ProcessActivityJob
-    process_fanout_activity_a: ProcessFanoutActivityA
-    process_fanout_activity_b: ProcessFanoutActivityB
-    process_fanout_activity_c: ProcessFanoutActivityC
+    process_fan_out_activity_a: ProcessFanoutActivityA
+    process_fan_out_activity_b: ProcessFanoutActivityB
+    process_fan_out_activity_c: ProcessFanoutActivityC
     process_scheduled_activity: ProcessScheduledActivity
     process_scheduled_workflow: ProcessScheduledWorkflow
     process_sequential_activity_a: ProcessSequentialActivityA
@@ -157,15 +194,15 @@ class ServiceFunctions:
     scheduled_activity_pause: ScheduledActivityPause
     scheduled_workflow_pause: ScheduledWorkflowPause
     workflow_pause: WorkflowPause
-    local_schedule_source: LocalScheduleSource
-    fanout_workflow_job_endpoint_sink: FanoutWorkflowJobEndpointSink
-    fanout_workflow_job_endpoint_source: FanoutWorkflowJobEndpointSource
-    temporal_workflow_schedule_source: TemporalWorkflowScheduleSource
-    workflow_job_endpoint_sink: WorkflowJobEndpointSink
-    workflow_job_endpoint_source: WorkflowJobEndpointSource
+    local_schedule: LocalScheduleSource
+    submit_fan_out_workflow_job: FanoutWorkflowJobEndpointSink
+    consume_fan_out_workflow_job: FanoutWorkflowJobEndpointSource
+    temporal_workflow_schedule: TemporalWorkflowScheduleSource
+    submit_workflow_job: WorkflowJobEndpointSink
+    consume_workflow_job: WorkflowJobEndpointSource
 
     @classmethod
-    async def init_functions(cls, ctx: Context, environment: ServiceEnvironment, makers: FunctionMakers) -> Self:
+    async def init_functions(cls, ctx: Context, config: Config, environment: ServiceEnvironment, makers: FunctionMakers) -> Self:
         functions: dict[str, Any] = {}
         first_error_0: BaseException | None = None
         maker_context_0 = ctx.child()
@@ -181,42 +218,42 @@ class ServiceFunctions:
                 raise
     
         maker_calls_0: list[tuple[str, Awaitable[Any]]] = [
-            ("activity_job_endpoint_sink", invoke_0(lambda: makers.activity_job_endpoint_sink(maker_context_0, environment))),
-            ("activity_job_endpoint_source", invoke_0(lambda: makers.activity_job_endpoint_source(maker_context_0, environment))),
-            ("fanout_activity_a_endpoint_sink", invoke_0(lambda: makers.fanout_activity_a_endpoint_sink(maker_context_0, environment))),
-            ("fanout_activity_a_endpoint_source", invoke_0(lambda: makers.fanout_activity_a_endpoint_source(maker_context_0, environment))),
-            ("fanout_activity_b_endpoint_sink", invoke_0(lambda: makers.fanout_activity_b_endpoint_sink(maker_context_0, environment))),
-            ("fanout_activity_b_endpoint_source", invoke_0(lambda: makers.fanout_activity_b_endpoint_source(maker_context_0, environment))),
-            ("fanout_activity_c_endpoint_sink", invoke_0(lambda: makers.fanout_activity_c_endpoint_sink(maker_context_0, environment))),
-            ("fanout_activity_c_endpoint_source", invoke_0(lambda: makers.fanout_activity_c_endpoint_source(maker_context_0, environment))),
-            ("sequential_activity_a_endpoint_sink", invoke_0(lambda: makers.sequential_activity_a_endpoint_sink(maker_context_0, environment))),
-            ("sequential_activity_a_endpoint_source", invoke_0(lambda: makers.sequential_activity_a_endpoint_source(maker_context_0, environment))),
-            ("sequential_activity_b_endpoint_sink", invoke_0(lambda: makers.sequential_activity_b_endpoint_sink(maker_context_0, environment))),
-            ("sequential_activity_b_endpoint_source", invoke_0(lambda: makers.sequential_activity_b_endpoint_source(maker_context_0, environment))),
-            ("temporal_activity_schedule_source", invoke_0(lambda: makers.temporal_activity_schedule_source(maker_context_0, environment))),
-            ("activity_pause", invoke_0(lambda: makers.activity_pause(maker_context_0, environment))),
-            ("observe_activity_result", invoke_0(lambda: makers.observe_activity_result(maker_context_0, environment))),
-            ("observe_fanout_activity_b", invoke_0(lambda: makers.observe_fanout_activity_b(maker_context_0, environment))),
-            ("observe_fanout_activity_c", invoke_0(lambda: makers.observe_fanout_activity_c(maker_context_0, environment))),
-            ("observe_workflow_result", invoke_0(lambda: makers.observe_workflow_result(maker_context_0, environment))),
-            ("process_activity_job", invoke_0(lambda: makers.process_activity_job(maker_context_0, environment))),
-            ("process_fanout_activity_a", invoke_0(lambda: makers.process_fanout_activity_a(maker_context_0, environment))),
-            ("process_fanout_activity_b", invoke_0(lambda: makers.process_fanout_activity_b(maker_context_0, environment))),
-            ("process_fanout_activity_c", invoke_0(lambda: makers.process_fanout_activity_c(maker_context_0, environment))),
-            ("process_scheduled_activity", invoke_0(lambda: makers.process_scheduled_activity(maker_context_0, environment))),
-            ("process_scheduled_workflow", invoke_0(lambda: makers.process_scheduled_workflow(maker_context_0, environment))),
-            ("process_sequential_activity_a", invoke_0(lambda: makers.process_sequential_activity_a(maker_context_0, environment))),
-            ("process_sequential_activity_b", invoke_0(lambda: makers.process_sequential_activity_b(maker_context_0, environment))),
-            ("process_workflow_job", invoke_0(lambda: makers.process_workflow_job(maker_context_0, environment))),
-            ("scheduled_activity_pause", invoke_0(lambda: makers.scheduled_activity_pause(maker_context_0, environment))),
-            ("scheduled_workflow_pause", invoke_0(lambda: makers.scheduled_workflow_pause(maker_context_0, environment))),
-            ("workflow_pause", invoke_0(lambda: makers.workflow_pause(maker_context_0, environment))),
-            ("local_schedule_source", invoke_0(lambda: makers.local_schedule_source(maker_context_0, environment))),
-            ("fanout_workflow_job_endpoint_sink", invoke_0(lambda: makers.fanout_workflow_job_endpoint_sink(maker_context_0, environment))),
-            ("fanout_workflow_job_endpoint_source", invoke_0(lambda: makers.fanout_workflow_job_endpoint_source(maker_context_0, environment))),
-            ("temporal_workflow_schedule_source", invoke_0(lambda: makers.temporal_workflow_schedule_source(maker_context_0, environment))),
-            ("workflow_job_endpoint_sink", invoke_0(lambda: makers.workflow_job_endpoint_sink(maker_context_0, environment))),
-            ("workflow_job_endpoint_source", invoke_0(lambda: makers.workflow_job_endpoint_source(maker_context_0, environment))),
+            ("submit_activity_job", invoke_0(lambda: makers.submit_activity_job(maker_context_0, config.named.endpoints.activity_job, environment))),
+            ("consume_activity_job", invoke_0(lambda: makers.consume_activity_job(maker_context_0, config.named.endpoints.activity_job, environment))),
+            ("call_fan_out_activity_a", invoke_0(lambda: makers.call_fan_out_activity_a(maker_context_0, config.named.endpoints.fan_out_activity_a, environment))),
+            ("consume_fan_out_activity_a", invoke_0(lambda: makers.consume_fan_out_activity_a(maker_context_0, config.named.endpoints.fan_out_activity_a, environment))),
+            ("call_fan_out_activity_b", invoke_0(lambda: makers.call_fan_out_activity_b(maker_context_0, config.named.endpoints.fan_out_activity_b, environment))),
+            ("consume_fan_out_activity_b", invoke_0(lambda: makers.consume_fan_out_activity_b(maker_context_0, config.named.endpoints.fan_out_activity_b, environment))),
+            ("call_fan_out_activity_c", invoke_0(lambda: makers.call_fan_out_activity_c(maker_context_0, config.named.endpoints.fan_out_activity_c, environment))),
+            ("consume_fan_out_activity_c", invoke_0(lambda: makers.consume_fan_out_activity_c(maker_context_0, config.named.endpoints.fan_out_activity_c, environment))),
+            ("call_sequential_activity_a", invoke_0(lambda: makers.call_sequential_activity_a(maker_context_0, config.named.endpoints.sequential_activity_a, environment))),
+            ("consume_sequential_activity_a", invoke_0(lambda: makers.consume_sequential_activity_a(maker_context_0, config.named.endpoints.sequential_activity_a, environment))),
+            ("call_sequential_activity_b", invoke_0(lambda: makers.call_sequential_activity_b(maker_context_0, config.named.endpoints.sequential_activity_b, environment))),
+            ("consume_sequential_activity_b", invoke_0(lambda: makers.consume_sequential_activity_b(maker_context_0, config.named.endpoints.sequential_activity_b, environment))),
+            ("temporal_activity_schedule", invoke_0(lambda: makers.temporal_activity_schedule(maker_context_0, config.named.endpoints.temporal_activity_schedule, environment))),
+            ("activity_pause", invoke_0(lambda: makers.activity_pause(maker_context_0, config.named.streams.activity_pause, environment))),
+            ("observe_activity_result", invoke_0(lambda: makers.observe_activity_result(maker_context_0, config.named.streams.observe_activity_result, environment))),
+            ("observe_fan_out_activity_b", invoke_0(lambda: makers.observe_fan_out_activity_b(maker_context_0, config.named.streams.observe_fan_out_activity_b, environment))),
+            ("observe_fan_out_activity_c", invoke_0(lambda: makers.observe_fan_out_activity_c(maker_context_0, config.named.streams.observe_fan_out_activity_c, environment))),
+            ("observe_workflow_result", invoke_0(lambda: makers.observe_workflow_result(maker_context_0, config.named.streams.observe_workflow_result, environment))),
+            ("process_activity_job", invoke_0(lambda: makers.process_activity_job(maker_context_0, config.named.streams.process_activity_job, environment))),
+            ("process_fan_out_activity_a", invoke_0(lambda: makers.process_fan_out_activity_a(maker_context_0, config.named.streams.process_fan_out_activity_a, environment))),
+            ("process_fan_out_activity_b", invoke_0(lambda: makers.process_fan_out_activity_b(maker_context_0, config.named.streams.process_fan_out_activity_b, environment))),
+            ("process_fan_out_activity_c", invoke_0(lambda: makers.process_fan_out_activity_c(maker_context_0, config.named.streams.process_fan_out_activity_c, environment))),
+            ("process_scheduled_activity", invoke_0(lambda: makers.process_scheduled_activity(maker_context_0, config.named.streams.process_scheduled_activity, environment))),
+            ("process_scheduled_workflow", invoke_0(lambda: makers.process_scheduled_workflow(maker_context_0, config.named.streams.process_scheduled_workflow, environment))),
+            ("process_sequential_activity_a", invoke_0(lambda: makers.process_sequential_activity_a(maker_context_0, config.named.streams.process_sequential_activity_a, environment))),
+            ("process_sequential_activity_b", invoke_0(lambda: makers.process_sequential_activity_b(maker_context_0, config.named.streams.process_sequential_activity_b, environment))),
+            ("process_workflow_job", invoke_0(lambda: makers.process_workflow_job(maker_context_0, config.named.streams.process_workflow_job, environment))),
+            ("scheduled_activity_pause", invoke_0(lambda: makers.scheduled_activity_pause(maker_context_0, config.named.streams.scheduled_activity_pause, environment))),
+            ("scheduled_workflow_pause", invoke_0(lambda: makers.scheduled_workflow_pause(maker_context_0, config.named.streams.scheduled_workflow_pause, environment))),
+            ("workflow_pause", invoke_0(lambda: makers.workflow_pause(maker_context_0, config.named.streams.workflow_pause, environment))),
+            ("local_schedule", invoke_0(lambda: makers.local_schedule(maker_context_0, config.named.endpoints.local_schedule, environment))),
+            ("submit_fan_out_workflow_job", invoke_0(lambda: makers.submit_fan_out_workflow_job(maker_context_0, config.named.endpoints.fan_out_workflow_job, environment))),
+            ("consume_fan_out_workflow_job", invoke_0(lambda: makers.consume_fan_out_workflow_job(maker_context_0, config.named.endpoints.fan_out_workflow_job, environment))),
+            ("temporal_workflow_schedule", invoke_0(lambda: makers.temporal_workflow_schedule(maker_context_0, config.named.endpoints.temporal_workflow_schedule, environment))),
+            ("submit_workflow_job", invoke_0(lambda: makers.submit_workflow_job(maker_context_0, config.named.endpoints.workflow_job, environment))),
+            ("consume_workflow_job", invoke_0(lambda: makers.consume_workflow_job(maker_context_0, config.named.endpoints.workflow_job, environment))),
         ]
         group_results_0 = await asyncio.gather(
             *(call for _, call in maker_calls_0), return_exceptions=True,
@@ -227,28 +264,28 @@ class ServiceFunctions:
         for (name, _), value in zip(maker_calls_0, group_results_0):
             functions[name] = value
         return cls(
-            activity_job_endpoint_sink=cast(ActivityJobEndpointSink, functions["activity_job_endpoint_sink"]),
-            activity_job_endpoint_source=cast(ActivityJobEndpointSource, functions["activity_job_endpoint_source"]),
-            fanout_activity_a_endpoint_sink=cast(FanoutActivityAEndpointSink, functions["fanout_activity_a_endpoint_sink"]),
-            fanout_activity_a_endpoint_source=cast(FanoutActivityAEndpointSource, functions["fanout_activity_a_endpoint_source"]),
-            fanout_activity_b_endpoint_sink=cast(FanoutActivityBEndpointSink, functions["fanout_activity_b_endpoint_sink"]),
-            fanout_activity_b_endpoint_source=cast(FanoutActivityBEndpointSource, functions["fanout_activity_b_endpoint_source"]),
-            fanout_activity_c_endpoint_sink=cast(FanoutActivityCEndpointSink, functions["fanout_activity_c_endpoint_sink"]),
-            fanout_activity_c_endpoint_source=cast(FanoutActivityCEndpointSource, functions["fanout_activity_c_endpoint_source"]),
-            sequential_activity_a_endpoint_sink=cast(SequentialActivityAEndpointSink, functions["sequential_activity_a_endpoint_sink"]),
-            sequential_activity_a_endpoint_source=cast(SequentialActivityAEndpointSource, functions["sequential_activity_a_endpoint_source"]),
-            sequential_activity_b_endpoint_sink=cast(SequentialActivityBEndpointSink, functions["sequential_activity_b_endpoint_sink"]),
-            sequential_activity_b_endpoint_source=cast(SequentialActivityBEndpointSource, functions["sequential_activity_b_endpoint_source"]),
-            temporal_activity_schedule_source=cast(TemporalActivityScheduleSource, functions["temporal_activity_schedule_source"]),
+            submit_activity_job=cast(ActivityJobEndpointSink, functions["submit_activity_job"]),
+            consume_activity_job=cast(ActivityJobEndpointSource, functions["consume_activity_job"]),
+            call_fan_out_activity_a=cast(FanoutActivityAEndpointSink, functions["call_fan_out_activity_a"]),
+            consume_fan_out_activity_a=cast(FanoutActivityAEndpointSource, functions["consume_fan_out_activity_a"]),
+            call_fan_out_activity_b=cast(FanoutActivityBEndpointSink, functions["call_fan_out_activity_b"]),
+            consume_fan_out_activity_b=cast(FanoutActivityBEndpointSource, functions["consume_fan_out_activity_b"]),
+            call_fan_out_activity_c=cast(FanoutActivityCEndpointSink, functions["call_fan_out_activity_c"]),
+            consume_fan_out_activity_c=cast(FanoutActivityCEndpointSource, functions["consume_fan_out_activity_c"]),
+            call_sequential_activity_a=cast(SequentialActivityAEndpointSink, functions["call_sequential_activity_a"]),
+            consume_sequential_activity_a=cast(SequentialActivityAEndpointSource, functions["consume_sequential_activity_a"]),
+            call_sequential_activity_b=cast(SequentialActivityBEndpointSink, functions["call_sequential_activity_b"]),
+            consume_sequential_activity_b=cast(SequentialActivityBEndpointSource, functions["consume_sequential_activity_b"]),
+            temporal_activity_schedule=cast(TemporalActivityScheduleSource, functions["temporal_activity_schedule"]),
             activity_pause=cast(ActivityPause, functions["activity_pause"]),
             observe_activity_result=cast(ObserveActivityResult, functions["observe_activity_result"]),
-            observe_fanout_activity_b=cast(ObserveFanoutActivityB, functions["observe_fanout_activity_b"]),
-            observe_fanout_activity_c=cast(ObserveFanoutActivityC, functions["observe_fanout_activity_c"]),
+            observe_fan_out_activity_b=cast(ObserveFanoutActivityB, functions["observe_fan_out_activity_b"]),
+            observe_fan_out_activity_c=cast(ObserveFanoutActivityC, functions["observe_fan_out_activity_c"]),
             observe_workflow_result=cast(ObserveWorkflowResult, functions["observe_workflow_result"]),
             process_activity_job=cast(ProcessActivityJob, functions["process_activity_job"]),
-            process_fanout_activity_a=cast(ProcessFanoutActivityA, functions["process_fanout_activity_a"]),
-            process_fanout_activity_b=cast(ProcessFanoutActivityB, functions["process_fanout_activity_b"]),
-            process_fanout_activity_c=cast(ProcessFanoutActivityC, functions["process_fanout_activity_c"]),
+            process_fan_out_activity_a=cast(ProcessFanoutActivityA, functions["process_fan_out_activity_a"]),
+            process_fan_out_activity_b=cast(ProcessFanoutActivityB, functions["process_fan_out_activity_b"]),
+            process_fan_out_activity_c=cast(ProcessFanoutActivityC, functions["process_fan_out_activity_c"]),
             process_scheduled_activity=cast(ProcessScheduledActivity, functions["process_scheduled_activity"]),
             process_scheduled_workflow=cast(ProcessScheduledWorkflow, functions["process_scheduled_workflow"]),
             process_sequential_activity_a=cast(ProcessSequentialActivityA, functions["process_sequential_activity_a"]),
@@ -257,10 +294,10 @@ class ServiceFunctions:
             scheduled_activity_pause=cast(ScheduledActivityPause, functions["scheduled_activity_pause"]),
             scheduled_workflow_pause=cast(ScheduledWorkflowPause, functions["scheduled_workflow_pause"]),
             workflow_pause=cast(WorkflowPause, functions["workflow_pause"]),
-            local_schedule_source=cast(LocalScheduleSource, functions["local_schedule_source"]),
-            fanout_workflow_job_endpoint_sink=cast(FanoutWorkflowJobEndpointSink, functions["fanout_workflow_job_endpoint_sink"]),
-            fanout_workflow_job_endpoint_source=cast(FanoutWorkflowJobEndpointSource, functions["fanout_workflow_job_endpoint_source"]),
-            temporal_workflow_schedule_source=cast(TemporalWorkflowScheduleSource, functions["temporal_workflow_schedule_source"]),
-            workflow_job_endpoint_sink=cast(WorkflowJobEndpointSink, functions["workflow_job_endpoint_sink"]),
-            workflow_job_endpoint_source=cast(WorkflowJobEndpointSource, functions["workflow_job_endpoint_source"]),
+            local_schedule=cast(LocalScheduleSource, functions["local_schedule"]),
+            submit_fan_out_workflow_job=cast(FanoutWorkflowJobEndpointSink, functions["submit_fan_out_workflow_job"]),
+            consume_fan_out_workflow_job=cast(FanoutWorkflowJobEndpointSource, functions["consume_fan_out_workflow_job"]),
+            temporal_workflow_schedule=cast(TemporalWorkflowScheduleSource, functions["temporal_workflow_schedule"]),
+            submit_workflow_job=cast(WorkflowJobEndpointSink, functions["submit_workflow_job"]),
+            consume_workflow_job=cast(WorkflowJobEndpointSource, functions["consume_workflow_job"]),
         )

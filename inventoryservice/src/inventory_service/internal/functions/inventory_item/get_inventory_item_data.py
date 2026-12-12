@@ -2,6 +2,7 @@
 
 from inventory_service.models.inventory_failure import InventoryFailure
 
+from pyservicelib_gorundebug.runtime.config.stream_types import ProcessStreamConfig
 from pyservicelib_gorundebug.runtime.context.context import Context
 from pyservicelib_gorundebug.runtime.environment import ServiceEnvironment
 from pyservicelib_gorundebug.runtime.common import Collect, Stream
@@ -58,7 +59,8 @@ class GetInventoryItemDataDependencies:
 
 
 async def make_get_inventory_item_data(
-    ctx: Context, environment: ServiceEnvironment,
+    ctx: Context,
+    _config: ProcessStreamConfig, environment: ServiceEnvironment,
     dependencies: GetInventoryItemDataDependencies | None,
 ) -> GetInventoryItemData:
     del ctx, environment

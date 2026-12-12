@@ -9,7 +9,34 @@ from typing import Any, Protocol, Self, cast
 
 from pyservicelib_gorundebug.runtime.context.context import Context
 from pyservicelib_gorundebug.runtime.environment import ServiceEnvironment
+from pyservicelib_gorundebug.runtime.config.stream_types import ProcessStreamConfig
+from pyservicelib_gorundebug.runtime.config.endpoint_types import CronEndpointConfig
+from pyservicelib_gorundebug.runtime.config.stream_types import MapStreamConfig
+from pyservicelib_gorundebug.runtime.config.stream_types import FilterStreamConfig
+from pyservicelib_gorundebug.runtime.config.stream_types import FilterStreamConfig
+from pyservicelib_gorundebug.runtime.config.endpoint_types import CustomEndpointConfig
+from pyservicelib_gorundebug.runtime.config.endpoint_types import CustomEndpointConfig
+from pyservicelib_gorundebug.runtime.config.endpoint_types import CustomEndpointConfig
+from pyservicelib_gorundebug.runtime.config.endpoint_types import CustomEndpointConfig
+from pyservicelib_gorundebug.runtime.config.endpoint_types import CustomEndpointConfig
+from pyservicelib_gorundebug.runtime.config.endpoint_types import CustomEndpointConfig
+from pyservicelib_gorundebug.runtime.config.endpoint_types import CustomEndpointConfig
+from pyservicelib_gorundebug.runtime.config.endpoint_types import KafkaEndpointConfig
+from pyservicelib_gorundebug.runtime.config.endpoint_types import CustomEndpointConfig
+from pyservicelib_gorundebug.runtime.config.endpoint_types import CustomEndpointConfig
+from pyservicelib_gorundebug.runtime.config.endpoint_types import CustomEndpointConfig
+from pyservicelib_gorundebug.runtime.config.stream_types import JoinStreamConfig
+from pyservicelib_gorundebug.runtime.config.stream_types import KeyByStreamConfig
+from pyservicelib_gorundebug.runtime.config.stream_types import KeyByStreamConfig
+from pyservicelib_gorundebug.runtime.config.stream_types import KeyByStreamConfig
+from pyservicelib_gorundebug.runtime.config.stream_types import KeyByStreamConfig
+from pyservicelib_gorundebug.runtime.config.stream_types import KeyByStreamConfig
+from pyservicelib_gorundebug.runtime.config.stream_types import MultiJoinStreamConfig
+from pyservicelib_gorundebug.runtime.config.stream_types import CaseStreamConfig
+from pyservicelib_gorundebug.runtime.config.stream_types import MapStreamConfig
+from pyservicelib_gorundebug.runtime.config.stream_types import MapStreamConfig
 
+from ..config import Config
 from ..functions import (
     CountOrderProcessed,
     AnalyticsScheduleSource,
@@ -42,77 +69,77 @@ from ..functions import (
 
 class FunctionMakers(Protocol):
     @property
-    def count_order_processed(self) -> Callable[[Context, ServiceEnvironment], Awaitable[CountOrderProcessed]]: ...
+    def count_order_processed(self) -> Callable[[Context, ProcessStreamConfig, ServiceEnvironment], Awaitable[CountOrderProcessed]]: ...
     @property
-    def analytics_schedule_source(self) -> Callable[[Context, ServiceEnvironment], Awaitable[AnalyticsScheduleSource]]: ...
+    def analytics_schedule(self) -> Callable[[Context, CronEndpointConfig, ServiceEnvironment], Awaitable[AnalyticsScheduleSource]]: ...
     @property
-    def advance_cycle_analytics(self) -> Callable[[Context, ServiceEnvironment], Awaitable[AdvanceCycleAnalytics]]: ...
+    def advance_cycle_analytics(self) -> Callable[[Context, MapStreamConfig, ServiceEnvironment], Awaitable[AdvanceCycleAnalytics]]: ...
     @property
-    def complete_cycle_analytics(self) -> Callable[[Context, ServiceEnvironment], Awaitable[CompleteCycleAnalytics]]: ...
+    def complete_cycle_analytics(self) -> Callable[[Context, FilterStreamConfig, ServiceEnvironment], Awaitable[CompleteCycleAnalytics]]: ...
     @property
-    def continue_cycle_analytics(self) -> Callable[[Context, ServiceEnvironment], Awaitable[ContinueCycleAnalytics]]: ...
+    def continue_cycle_analytics(self) -> Callable[[Context, FilterStreamConfig, ServiceEnvironment], Awaitable[ContinueCycleAnalytics]]: ...
     @property
-    def analytics_orders_source(self) -> Callable[[Context, ServiceEnvironment], Awaitable[AnalyticsOrdersSource]]: ...
+    def analytics_orders(self) -> Callable[[Context, CustomEndpointConfig, ServiceEnvironment], Awaitable[AnalyticsOrdersSource]]: ...
     @property
-    def analytics_payments_source(self) -> Callable[[Context, ServiceEnvironment], Awaitable[AnalyticsPaymentsSource]]: ...
+    def analytics_payments(self) -> Callable[[Context, CustomEndpointConfig, ServiceEnvironment], Awaitable[AnalyticsPaymentsSource]]: ...
     @property
-    def analytics_shipments_source(self) -> Callable[[Context, ServiceEnvironment], Awaitable[AnalyticsShipmentsSource]]: ...
+    def analytics_shipments(self) -> Callable[[Context, CustomEndpointConfig, ServiceEnvironment], Awaitable[AnalyticsShipmentsSource]]: ...
     @property
-    def cycle_analytics_input_source(self) -> Callable[[Context, ServiceEnvironment], Awaitable[CycleAnalyticsInputSource]]: ...
+    def cycle_analytics_input(self) -> Callable[[Context, CustomEndpointConfig, ServiceEnvironment], Awaitable[CycleAnalyticsInputSource]]: ...
     @property
-    def cycle_analytics_result_sink(self) -> Callable[[Context, ServiceEnvironment], Awaitable[CycleAnalyticsResultSink]]: ...
+    def write_cycle_analytics(self) -> Callable[[Context, CustomEndpointConfig, ServiceEnvironment], Awaitable[CycleAnalyticsResultSink]]: ...
     @property
-    def high_value_analytics_sink(self) -> Callable[[Context, ServiceEnvironment], Awaitable[HighValueAnalyticsSink]]: ...
+    def write_high_value_analytics(self) -> Callable[[Context, CustomEndpointConfig, ServiceEnvironment], Awaitable[HighValueAnalyticsSink]]: ...
     @property
-    def joined_analytics_sink(self) -> Callable[[Context, ServiceEnvironment], Awaitable[JoinedAnalyticsSink]]: ...
+    def write_joined_analytics(self) -> Callable[[Context, CustomEndpointConfig, ServiceEnvironment], Awaitable[JoinedAnalyticsSink]]: ...
     @property
-    def order_processed_endpoint_source(self) -> Callable[[Context, ServiceEnvironment], Awaitable[OrderProcessedEndpointSource]]: ...
+    def consume_order_processed(self) -> Callable[[Context, KafkaEndpointConfig, ServiceEnvironment], Awaitable[OrderProcessedEndpointSource]]: ...
     @property
-    def standard_analytics_sink(self) -> Callable[[Context, ServiceEnvironment], Awaitable[StandardAnalyticsSink]]: ...
+    def write_standard_analytics(self) -> Callable[[Context, CustomEndpointConfig, ServiceEnvironment], Awaitable[StandardAnalyticsSink]]: ...
     @property
-    def substream_analytics_input_source(self) -> Callable[[Context, ServiceEnvironment], Awaitable[SubstreamAnalyticsInputSource]]: ...
+    def substream_analytics_input(self) -> Callable[[Context, CustomEndpointConfig, ServiceEnvironment], Awaitable[SubstreamAnalyticsInputSource]]: ...
     @property
-    def substream_analytics_result_sink(self) -> Callable[[Context, ServiceEnvironment], Awaitable[SubstreamAnalyticsResultSink]]: ...
+    def write_substream_analytics(self) -> Callable[[Context, CustomEndpointConfig, ServiceEnvironment], Awaitable[SubstreamAnalyticsResultSink]]: ...
     @property
-    def join_order_payment_analytics(self) -> Callable[[Context, ServiceEnvironment], Awaitable[JoinOrderPaymentAnalytics]]: ...
+    def join_order_payment_analytics(self) -> Callable[[Context, JoinStreamConfig, ServiceEnvironment], Awaitable[JoinOrderPaymentAnalytics]]: ...
     @property
-    def key_orders_for_join(self) -> Callable[[Context, ServiceEnvironment], Awaitable[KeyOrdersForJoin]]: ...
+    def key_orders_for_join(self) -> Callable[[Context, KeyByStreamConfig, ServiceEnvironment], Awaitable[KeyOrdersForJoin]]: ...
     @property
-    def key_payments_for_join(self) -> Callable[[Context, ServiceEnvironment], Awaitable[KeyPaymentsForJoin]]: ...
+    def key_payments_for_join(self) -> Callable[[Context, KeyByStreamConfig, ServiceEnvironment], Awaitable[KeyPaymentsForJoin]]: ...
     @property
-    def key_orders_for_multi_join(self) -> Callable[[Context, ServiceEnvironment], Awaitable[KeyOrdersForMultiJoin]]: ...
+    def key_orders_for_multi_join(self) -> Callable[[Context, KeyByStreamConfig, ServiceEnvironment], Awaitable[KeyOrdersForMultiJoin]]: ...
     @property
-    def key_payments_for_multi_join(self) -> Callable[[Context, ServiceEnvironment], Awaitable[KeyPaymentsForMultiJoin]]: ...
+    def key_payments_for_multi_join(self) -> Callable[[Context, KeyByStreamConfig, ServiceEnvironment], Awaitable[KeyPaymentsForMultiJoin]]: ...
     @property
-    def key_shipments_for_multi_join(self) -> Callable[[Context, ServiceEnvironment], Awaitable[KeyShipmentsForMultiJoin]]: ...
+    def key_shipments_for_multi_join(self) -> Callable[[Context, KeyByStreamConfig, ServiceEnvironment], Awaitable[KeyShipmentsForMultiJoin]]: ...
     @property
-    def multi_join_analytics_events(self) -> Callable[[Context, ServiceEnvironment], Awaitable[MultiJoinAnalyticsEvents]]: ...
+    def multi_join_analytics_events(self) -> Callable[[Context, MultiJoinStreamConfig, ServiceEnvironment], Awaitable[MultiJoinAnalyticsEvents]]: ...
     @property
-    def route_analytics_result(self) -> Callable[[Context, ServiceEnvironment], Awaitable[RouteAnalyticsResult]]: ...
+    def route_analytics_result(self) -> Callable[[Context, CaseStreamConfig, ServiceEnvironment], Awaitable[RouteAnalyticsResult]]: ...
     @property
-    def build_substream_analytics_result(self) -> Callable[[Context, ServiceEnvironment], Awaitable[BuildSubstreamAnalyticsResult]]: ...
+    def build_substream_analytics_result(self) -> Callable[[Context, MapStreamConfig, ServiceEnvironment], Awaitable[BuildSubstreamAnalyticsResult]]: ...
     @property
-    def invoke_analytics_substream(self) -> Callable[[Context, ServiceEnvironment], Awaitable[InvokeAnalyticsSubstream]]: ...
+    def invoke_analytics_substream(self) -> Callable[[Context, MapStreamConfig, ServiceEnvironment], Awaitable[InvokeAnalyticsSubstream]]: ...
 
 
 @dataclass
 class ServiceFunctions:
     count_order_processed: CountOrderProcessed
-    analytics_schedule_source: AnalyticsScheduleSource
+    analytics_schedule: AnalyticsScheduleSource
     advance_cycle_analytics: AdvanceCycleAnalytics
     complete_cycle_analytics: CompleteCycleAnalytics
     continue_cycle_analytics: ContinueCycleAnalytics
-    analytics_orders_source: AnalyticsOrdersSource
-    analytics_payments_source: AnalyticsPaymentsSource
-    analytics_shipments_source: AnalyticsShipmentsSource
-    cycle_analytics_input_source: CycleAnalyticsInputSource
-    cycle_analytics_result_sink: CycleAnalyticsResultSink
-    high_value_analytics_sink: HighValueAnalyticsSink
-    joined_analytics_sink: JoinedAnalyticsSink
-    order_processed_endpoint_source: OrderProcessedEndpointSource
-    standard_analytics_sink: StandardAnalyticsSink
-    substream_analytics_input_source: SubstreamAnalyticsInputSource
-    substream_analytics_result_sink: SubstreamAnalyticsResultSink
+    analytics_orders: AnalyticsOrdersSource
+    analytics_payments: AnalyticsPaymentsSource
+    analytics_shipments: AnalyticsShipmentsSource
+    cycle_analytics_input: CycleAnalyticsInputSource
+    write_cycle_analytics: CycleAnalyticsResultSink
+    write_high_value_analytics: HighValueAnalyticsSink
+    write_joined_analytics: JoinedAnalyticsSink
+    consume_order_processed: OrderProcessedEndpointSource
+    write_standard_analytics: StandardAnalyticsSink
+    substream_analytics_input: SubstreamAnalyticsInputSource
+    write_substream_analytics: SubstreamAnalyticsResultSink
     join_order_payment_analytics: JoinOrderPaymentAnalytics
     key_orders_for_join: KeyOrdersForJoin
     key_payments_for_join: KeyPaymentsForJoin
@@ -125,7 +152,7 @@ class ServiceFunctions:
     invoke_analytics_substream: InvokeAnalyticsSubstream
 
     @classmethod
-    async def init_functions(cls, ctx: Context, environment: ServiceEnvironment, makers: FunctionMakers) -> Self:
+    async def init_functions(cls, ctx: Context, config: Config, environment: ServiceEnvironment, makers: FunctionMakers) -> Self:
         functions: dict[str, Any] = {}
         first_error_0: BaseException | None = None
         maker_context_0 = ctx.child()
@@ -141,32 +168,32 @@ class ServiceFunctions:
                 raise
     
         maker_calls_0: list[tuple[str, Awaitable[Any]]] = [
-            ("count_order_processed", invoke_0(lambda: makers.count_order_processed(maker_context_0, environment))),
-            ("analytics_schedule_source", invoke_0(lambda: makers.analytics_schedule_source(maker_context_0, environment))),
-            ("advance_cycle_analytics", invoke_0(lambda: makers.advance_cycle_analytics(maker_context_0, environment))),
-            ("complete_cycle_analytics", invoke_0(lambda: makers.complete_cycle_analytics(maker_context_0, environment))),
-            ("continue_cycle_analytics", invoke_0(lambda: makers.continue_cycle_analytics(maker_context_0, environment))),
-            ("analytics_orders_source", invoke_0(lambda: makers.analytics_orders_source(maker_context_0, environment))),
-            ("analytics_payments_source", invoke_0(lambda: makers.analytics_payments_source(maker_context_0, environment))),
-            ("analytics_shipments_source", invoke_0(lambda: makers.analytics_shipments_source(maker_context_0, environment))),
-            ("cycle_analytics_input_source", invoke_0(lambda: makers.cycle_analytics_input_source(maker_context_0, environment))),
-            ("cycle_analytics_result_sink", invoke_0(lambda: makers.cycle_analytics_result_sink(maker_context_0, environment))),
-            ("high_value_analytics_sink", invoke_0(lambda: makers.high_value_analytics_sink(maker_context_0, environment))),
-            ("joined_analytics_sink", invoke_0(lambda: makers.joined_analytics_sink(maker_context_0, environment))),
-            ("order_processed_endpoint_source", invoke_0(lambda: makers.order_processed_endpoint_source(maker_context_0, environment))),
-            ("standard_analytics_sink", invoke_0(lambda: makers.standard_analytics_sink(maker_context_0, environment))),
-            ("substream_analytics_input_source", invoke_0(lambda: makers.substream_analytics_input_source(maker_context_0, environment))),
-            ("substream_analytics_result_sink", invoke_0(lambda: makers.substream_analytics_result_sink(maker_context_0, environment))),
-            ("join_order_payment_analytics", invoke_0(lambda: makers.join_order_payment_analytics(maker_context_0, environment))),
-            ("key_orders_for_join", invoke_0(lambda: makers.key_orders_for_join(maker_context_0, environment))),
-            ("key_payments_for_join", invoke_0(lambda: makers.key_payments_for_join(maker_context_0, environment))),
-            ("key_orders_for_multi_join", invoke_0(lambda: makers.key_orders_for_multi_join(maker_context_0, environment))),
-            ("key_payments_for_multi_join", invoke_0(lambda: makers.key_payments_for_multi_join(maker_context_0, environment))),
-            ("key_shipments_for_multi_join", invoke_0(lambda: makers.key_shipments_for_multi_join(maker_context_0, environment))),
-            ("multi_join_analytics_events", invoke_0(lambda: makers.multi_join_analytics_events(maker_context_0, environment))),
-            ("route_analytics_result", invoke_0(lambda: makers.route_analytics_result(maker_context_0, environment))),
-            ("build_substream_analytics_result", invoke_0(lambda: makers.build_substream_analytics_result(maker_context_0, environment))),
-            ("invoke_analytics_substream", invoke_0(lambda: makers.invoke_analytics_substream(maker_context_0, environment))),
+            ("count_order_processed", invoke_0(lambda: makers.count_order_processed(maker_context_0, config.named.streams.count_order_processed, environment))),
+            ("analytics_schedule", invoke_0(lambda: makers.analytics_schedule(maker_context_0, config.named.endpoints.analytics_schedule, environment))),
+            ("advance_cycle_analytics", invoke_0(lambda: makers.advance_cycle_analytics(maker_context_0, config.named.streams.advance_cycle_analytics, environment))),
+            ("complete_cycle_analytics", invoke_0(lambda: makers.complete_cycle_analytics(maker_context_0, config.named.streams.complete_cycle_analytics, environment))),
+            ("continue_cycle_analytics", invoke_0(lambda: makers.continue_cycle_analytics(maker_context_0, config.named.streams.continue_cycle_analytics, environment))),
+            ("analytics_orders", invoke_0(lambda: makers.analytics_orders(maker_context_0, config.named.endpoints.analytics_orders, environment))),
+            ("analytics_payments", invoke_0(lambda: makers.analytics_payments(maker_context_0, config.named.endpoints.analytics_payments, environment))),
+            ("analytics_shipments", invoke_0(lambda: makers.analytics_shipments(maker_context_0, config.named.endpoints.analytics_shipments, environment))),
+            ("cycle_analytics_input", invoke_0(lambda: makers.cycle_analytics_input(maker_context_0, config.named.endpoints.cycle_analytics_input, environment))),
+            ("write_cycle_analytics", invoke_0(lambda: makers.write_cycle_analytics(maker_context_0, config.named.endpoints.cycle_analytics_result, environment))),
+            ("write_high_value_analytics", invoke_0(lambda: makers.write_high_value_analytics(maker_context_0, config.named.endpoints.high_value_analytics, environment))),
+            ("write_joined_analytics", invoke_0(lambda: makers.write_joined_analytics(maker_context_0, config.named.endpoints.joined_analytics, environment))),
+            ("consume_order_processed", invoke_0(lambda: makers.consume_order_processed(maker_context_0, config.named.endpoints.order_processed, environment))),
+            ("write_standard_analytics", invoke_0(lambda: makers.write_standard_analytics(maker_context_0, config.named.endpoints.standard_analytics, environment))),
+            ("substream_analytics_input", invoke_0(lambda: makers.substream_analytics_input(maker_context_0, config.named.endpoints.substream_analytics_input, environment))),
+            ("write_substream_analytics", invoke_0(lambda: makers.write_substream_analytics(maker_context_0, config.named.endpoints.substream_analytics_result, environment))),
+            ("join_order_payment_analytics", invoke_0(lambda: makers.join_order_payment_analytics(maker_context_0, config.named.streams.join_order_payment_analytics, environment))),
+            ("key_orders_for_join", invoke_0(lambda: makers.key_orders_for_join(maker_context_0, config.named.streams.key_orders_for_join, environment))),
+            ("key_payments_for_join", invoke_0(lambda: makers.key_payments_for_join(maker_context_0, config.named.streams.key_payments_for_join, environment))),
+            ("key_orders_for_multi_join", invoke_0(lambda: makers.key_orders_for_multi_join(maker_context_0, config.named.streams.key_orders_for_multi_join, environment))),
+            ("key_payments_for_multi_join", invoke_0(lambda: makers.key_payments_for_multi_join(maker_context_0, config.named.streams.key_payments_for_multi_join, environment))),
+            ("key_shipments_for_multi_join", invoke_0(lambda: makers.key_shipments_for_multi_join(maker_context_0, config.named.streams.key_shipments_for_multi_join, environment))),
+            ("multi_join_analytics_events", invoke_0(lambda: makers.multi_join_analytics_events(maker_context_0, config.named.streams.multi_join_analytics_events, environment))),
+            ("route_analytics_result", invoke_0(lambda: makers.route_analytics_result(maker_context_0, config.named.streams.route_analytics_result, environment))),
+            ("build_substream_analytics_result", invoke_0(lambda: makers.build_substream_analytics_result(maker_context_0, config.named.streams.build_substream_analytics_result, environment))),
+            ("invoke_analytics_substream", invoke_0(lambda: makers.invoke_analytics_substream(maker_context_0, config.named.streams.invoke_analytics_substream, environment))),
         ]
         group_results_0 = await asyncio.gather(
             *(call for _, call in maker_calls_0), return_exceptions=True,
@@ -178,21 +205,21 @@ class ServiceFunctions:
             functions[name] = value
         return cls(
             count_order_processed=cast(CountOrderProcessed, functions["count_order_processed"]),
-            analytics_schedule_source=cast(AnalyticsScheduleSource, functions["analytics_schedule_source"]),
+            analytics_schedule=cast(AnalyticsScheduleSource, functions["analytics_schedule"]),
             advance_cycle_analytics=cast(AdvanceCycleAnalytics, functions["advance_cycle_analytics"]),
             complete_cycle_analytics=cast(CompleteCycleAnalytics, functions["complete_cycle_analytics"]),
             continue_cycle_analytics=cast(ContinueCycleAnalytics, functions["continue_cycle_analytics"]),
-            analytics_orders_source=cast(AnalyticsOrdersSource, functions["analytics_orders_source"]),
-            analytics_payments_source=cast(AnalyticsPaymentsSource, functions["analytics_payments_source"]),
-            analytics_shipments_source=cast(AnalyticsShipmentsSource, functions["analytics_shipments_source"]),
-            cycle_analytics_input_source=cast(CycleAnalyticsInputSource, functions["cycle_analytics_input_source"]),
-            cycle_analytics_result_sink=cast(CycleAnalyticsResultSink, functions["cycle_analytics_result_sink"]),
-            high_value_analytics_sink=cast(HighValueAnalyticsSink, functions["high_value_analytics_sink"]),
-            joined_analytics_sink=cast(JoinedAnalyticsSink, functions["joined_analytics_sink"]),
-            order_processed_endpoint_source=cast(OrderProcessedEndpointSource, functions["order_processed_endpoint_source"]),
-            standard_analytics_sink=cast(StandardAnalyticsSink, functions["standard_analytics_sink"]),
-            substream_analytics_input_source=cast(SubstreamAnalyticsInputSource, functions["substream_analytics_input_source"]),
-            substream_analytics_result_sink=cast(SubstreamAnalyticsResultSink, functions["substream_analytics_result_sink"]),
+            analytics_orders=cast(AnalyticsOrdersSource, functions["analytics_orders"]),
+            analytics_payments=cast(AnalyticsPaymentsSource, functions["analytics_payments"]),
+            analytics_shipments=cast(AnalyticsShipmentsSource, functions["analytics_shipments"]),
+            cycle_analytics_input=cast(CycleAnalyticsInputSource, functions["cycle_analytics_input"]),
+            write_cycle_analytics=cast(CycleAnalyticsResultSink, functions["write_cycle_analytics"]),
+            write_high_value_analytics=cast(HighValueAnalyticsSink, functions["write_high_value_analytics"]),
+            write_joined_analytics=cast(JoinedAnalyticsSink, functions["write_joined_analytics"]),
+            consume_order_processed=cast(OrderProcessedEndpointSource, functions["consume_order_processed"]),
+            write_standard_analytics=cast(StandardAnalyticsSink, functions["write_standard_analytics"]),
+            substream_analytics_input=cast(SubstreamAnalyticsInputSource, functions["substream_analytics_input"]),
+            write_substream_analytics=cast(SubstreamAnalyticsResultSink, functions["write_substream_analytics"]),
             join_order_payment_analytics=cast(JoinOrderPaymentAnalytics, functions["join_order_payment_analytics"]),
             key_orders_for_join=cast(KeyOrdersForJoin, functions["key_orders_for_join"]),
             key_payments_for_join=cast(KeyPaymentsForJoin, functions["key_payments_for_join"]),

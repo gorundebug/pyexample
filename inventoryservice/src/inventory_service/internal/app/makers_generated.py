@@ -15,6 +15,9 @@ import grpc
 from pyservicelib_gorundebug.runtime.context.context import Context
 from pyservicelib_gorundebug.runtime.environment import ServiceEnvironment
 from pyservicelib_gorundebug.runtime.config.config import ServiceConfig
+from pyservicelib_gorundebug.runtime.config.endpoint_types import GrpcEndpointConfig
+from pyservicelib_gorundebug.runtime.config.stream_types import ProcessStreamConfig
+from pyservicelib_gorundebug.runtime.config.stream_types import MapStreamConfig
 
 from .grpc_service_generated import GrpcHandlers, GrpcServer
 from ..functions import (
@@ -31,6 +34,7 @@ from ..functions import (
 
 
 _MakerResult = TypeVar("_MakerResult")
+_MakerConfig = TypeVar("_MakerConfig")
 
 
 def _declares_dependencies(declaration: type) -> bool:
@@ -44,41 +48,41 @@ def _declares_dependencies(declaration: type) -> bool:
 
 def _default_maker(
     declaration: type,
-    maker: Callable[[Context, ServiceEnvironment, Any], Awaitable[_MakerResult]],
+    maker: Callable[[Context, _MakerConfig, ServiceEnvironment, Any], Awaitable[_MakerResult]],
     refusal: str,
-) -> Callable[[Context, ServiceEnvironment], Awaitable[_MakerResult]]:
+) -> Callable[[Context, _MakerConfig, ServiceEnvironment], Awaitable[_MakerResult]]:
     """A generated default injects no dependencies, so it refuses declared ones.
 
     Only application wiring can supply them, and building a silently incomplete
     function is worse than refusing to build it at all.
     """
 
-    async def build(ctx: Context, environment: ServiceEnvironment) -> _MakerResult:
+    async def build(ctx: Context, config: _MakerConfig, environment: ServiceEnvironment) -> _MakerResult:
         if _declares_dependencies(declaration):
             raise RuntimeError(refusal)
-        return await maker(ctx, environment, None)
+        return await maker(ctx, config, environment, None)
 
     return build
 
 
 @dataclass
 class ServiceMakers:
-    process_order_item_source: Callable[[Context, ServiceEnvironment], Awaitable[ProcessOrderItemSource]] = _default_maker(
+    process_inventory_item: Callable[[Context, GrpcEndpointConfig, ServiceEnvironment], Awaitable[ProcessOrderItemSource]] = _default_maker(
         ProcessOrderItemSourceDependencies,
         make_process_order_item_source,
-        "process_order_item_source uses the generated default, but ProcessOrderItemSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+        "process_inventory_item uses the generated default, but ProcessOrderItemSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
     )
-    get_inventory_item_data: Callable[[Context, ServiceEnvironment], Awaitable[GetInventoryItemData]] = _default_maker(
+    get_inventory_item_data: Callable[[Context, ProcessStreamConfig, ServiceEnvironment], Awaitable[GetInventoryItemData]] = _default_maker(
         GetInventoryItemDataDependencies,
         make_get_inventory_item_data,
         "get_inventory_item_data uses the generated default, but GetInventoryItemDataDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
     )
-    get_inventory_item_error: Callable[[Context, ServiceEnvironment], Awaitable[GetInventoryItemError]] = _default_maker(
+    map_inventory_item_error: Callable[[Context, MapStreamConfig, ServiceEnvironment], Awaitable[GetInventoryItemError]] = _default_maker(
         GetInventoryItemErrorDependencies,
         make_get_inventory_item_error,
-        "get_inventory_item_error uses the generated default, but GetInventoryItemErrorDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+        "map_inventory_item_error uses the generated default, but GetInventoryItemErrorDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
     )
-    # Infrastructure makers receive their own configuration. Business makers do not.
+    # Infrastructure and business makers receive their own configuration.
     http_application: Callable[[Context, ServiceEnvironment, ServiceConfig], Awaitable[web.Application]] = (
         lambda _ctx, _environment, _config: _make_http_application()
     )

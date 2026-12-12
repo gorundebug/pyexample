@@ -3,6 +3,7 @@
 from analytics_service.models.analytics_event import AnalyticsEvent
 from analytics_service.models.analytics_result import AnalyticsResult
 
+from pyservicelib_gorundebug.runtime.config.stream_types import JoinStreamConfig
 from pyservicelib_gorundebug.runtime.context.context import Context
 from pyservicelib_gorundebug.runtime.environment import ServiceEnvironment
 from pyservicelib_gorundebug.runtime.common import Collect, Stream
@@ -38,6 +39,7 @@ class JoinOrderPaymentAnalyticsDependencies:
 
 async def make_join_order_payment_analytics(
     ctx: Context,
+    _config: JoinStreamConfig,
     environment: ServiceEnvironment,
     dependencies: JoinOrderPaymentAnalyticsDependencies | None,
 ) -> JoinOrderPaymentAnalytics:

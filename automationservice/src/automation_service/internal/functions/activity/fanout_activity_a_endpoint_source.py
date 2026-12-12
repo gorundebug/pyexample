@@ -1,5 +1,6 @@
 """User-owned function implementation. The generator never overwrites this file."""
 
+from pyservicelib_gorundebug.runtime.config.endpoint_types import TemporalEndpointConfig
 from pyservicelib_gorundebug.runtime.context.context import Context
 from pyservicelib_gorundebug.runtime.environment import ServiceEnvironment
 from pyservicelib_gorundebug.runtime.common import StreamContext
@@ -36,6 +37,7 @@ class FanoutActivityAEndpointSourceDependencies:
 
 async def make_fanout_activity_a_endpoint_source(
     ctx: Context,
+    _config: TemporalEndpointConfig,
     environment: ServiceEnvironment,
     dependencies: FanoutActivityAEndpointSourceDependencies | None,
 ) -> FanoutActivityAEndpointSource:

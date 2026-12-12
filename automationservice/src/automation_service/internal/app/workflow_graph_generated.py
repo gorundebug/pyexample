@@ -23,7 +23,7 @@ def default_makers() -> ServiceMakers:
 
 
 async def init_functions(ctx: Context, config: Config, environment: ServiceEnvironment, makers: ServiceMakers) -> ServiceFunctions:
-    return await ServiceFunctions.init_functions(ctx, environment, makers)
+    return await ServiceFunctions.init_functions(ctx, config, environment, makers)
 
 
 def init_streams(config: Config, environment: Any, functions: ServiceFunctions) -> ServiceStreams:

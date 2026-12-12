@@ -26,7 +26,7 @@ class ServiceEndpoints:
             )
         self.consumers = []
         grpc_handlers = GrpcHandlers()
-        process_inventory_item_consumer, process_inventory_item_grpc_handler = grpc_source.make_grpc_no_streaming_endpoint_consumer(service._service_streams.process_inventory_item, service.functions.process_order_item_source)
+        process_inventory_item_consumer, process_inventory_item_grpc_handler = grpc_source.make_grpc_no_streaming_endpoint_consumer(service._service_streams.process_inventory_item, service.functions.process_inventory_item)
         self.consumers.append(process_inventory_item_consumer)
         grpc_handlers.process_inventory_item = process_inventory_item_grpc_handler
         await service._servers.bind_grpc(ctx, service, grpc_handlers)

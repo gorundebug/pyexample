@@ -28,15 +28,15 @@ class ServiceEndpoints:
             )
         named = cfg.named
         self.consumers = []
-        process_order_consumer = http_source.make_net_http_endpoint_consumer(service._service_streams.process_order, service.functions.process_order_source)
+        process_order_consumer = http_source.make_net_http_endpoint_consumer(service._service_streams.process_order, service.functions.process_order)
         self.consumers.append(process_order_consumer)
         inventory_service_api_grpc_stub = [
             inventory_service_api_grpc_api.InventoryServiceApiStub(channel)  # type: ignore[no-untyped-call]
             for channel in service._clients.inventory_service_api_grpc_channels
         ]
-        process_order_item_consumer = grpc_sink.make_grpc_no_streaming_endpoint_consumer(service._service_streams.process_order_item, service.functions.process_order_item_sink, _GrpcMethodPool([stub.ProcessOrderItem for stub in inventory_service_api_grpc_stub]))
+        process_order_item_consumer = grpc_sink.make_grpc_no_streaming_endpoint_consumer(service._service_streams.process_order_item, service.functions.process_order_item, _GrpcMethodPool([stub.ProcessOrderItem for stub in inventory_service_api_grpc_stub]))
         self.consumers.append(process_order_item_consumer)
-        publish_order_processed_consumer = kafka_sink.make_aiokafka_endpoint_consumer(service._service_streams.publish_order_processed, service.functions.order_processed_endpoint_sink)
+        publish_order_processed_consumer = kafka_sink.make_aiokafka_endpoint_consumer(service._service_streams.publish_order_processed, service.functions.publish_order_processed)
         self.consumers.append(publish_order_processed_consumer)
 class _GrpcMethodPool:
     """Round-robin dispatcher over independent gRPC channel callables."""
