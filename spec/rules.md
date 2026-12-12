@@ -62,8 +62,9 @@ user-owned extension points.
   their `tests/functions/test_*.py` files.
 - Do not modify `service_generated.py`, `config_generated.py`, generated
   protobuf modules, or generated OpenAPI models.
-- Endpoint callbacks must complete their `ResultContext` according to the
-  generated handler protocol; otherwise the originating request remains open.
+- Inputs with a result link must complete their `ResultContext` according to
+  the generated handler protocol. Inputs without a result link do not wait for
+  graph completion; do not invent a Done call just to release such a request.
 
 
 
