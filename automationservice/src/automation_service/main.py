@@ -6,7 +6,6 @@ import signal
 import traceback
 
 from pyservicelib_gorundebug.runtime.config.config import ConfigSettings
-from pyservicelib_gorundebug.runtime.config import ServiceConfig
 from pyservicelib_gorundebug.runtime.context.context import Context
 from pyservicelib_gorundebug.runtime.serviceapp import ServiceAppLoader
 
