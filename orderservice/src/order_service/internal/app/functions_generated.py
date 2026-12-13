@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from typing import Any, Protocol, Self, cast
 
 from pyservicelib_gorundebug.runtime.context.context import Context
-from pyservicelib_gorundebug.runtime.environment import ServiceEnvironment
+from pyservicelib_gorundebug.runtime.environment import ServiceEnvironment, config_listener_environment
 from pyservicelib_gorundebug.runtime.config.endpoint_types import KafkaEndpointConfig
 from pyservicelib_gorundebug.runtime.config.endpoint_types import GrpcEndpointConfig
 from pyservicelib_gorundebug.runtime.config.endpoint_types import HttpEndpointConfig
@@ -78,14 +78,14 @@ class ServiceFunctions:
                 raise
     
         maker_calls_0: list[tuple[str, Awaitable[Any]]] = [
-            ("publish_order_processed", invoke_0(lambda: makers.publish_order_processed(maker_context_0, config.named.endpoints.order_processed, environment))),
-            ("process_order_item", invoke_0(lambda: makers.process_order_item(maker_context_0, config.named.endpoints.process_order_item, environment))),
-            ("process_order", invoke_0(lambda: makers.process_order(maker_context_0, config.named.endpoints.process_order, environment))),
-            ("map_order_item_result_to_order_state", invoke_0(lambda: makers.map_order_item_result_to_order_state(maker_context_0, config.named.streams.map_order_item_result_to_order_state, environment))),
-            ("map_to_order_processed", invoke_0(lambda: makers.map_to_order_processed(maker_context_0, config.named.streams.map_to_order_processed, environment))),
-            ("map_to_order_state", invoke_0(lambda: makers.map_to_order_state(maker_context_0, config.named.streams.map_to_order_state, environment))),
-            ("process_order_items", invoke_0(lambda: makers.process_order_items(maker_context_0, config.named.streams.process_order_items, environment))),
-            ("soft_deadline", invoke_0(lambda: makers.soft_deadline(maker_context_0, config.named.streams.soft_deadline, environment))),
+            ("publish_order_processed", invoke_0(lambda: makers.publish_order_processed(maker_context_0, config.named.endpoints.order_processed, config_listener_environment(environment, "endpoint", config.named.endpoints.order_processed, config.config.generation)))),
+            ("process_order_item", invoke_0(lambda: makers.process_order_item(maker_context_0, config.named.endpoints.process_order_item, config_listener_environment(environment, "endpoint", config.named.endpoints.process_order_item, config.config.generation)))),
+            ("process_order", invoke_0(lambda: makers.process_order(maker_context_0, config.named.endpoints.process_order, config_listener_environment(environment, "endpoint", config.named.endpoints.process_order, config.config.generation)))),
+            ("map_order_item_result_to_order_state", invoke_0(lambda: makers.map_order_item_result_to_order_state(maker_context_0, config.named.streams.map_order_item_result_to_order_state, config_listener_environment(environment, "stream", config.named.streams.map_order_item_result_to_order_state, config.config.generation)))),
+            ("map_to_order_processed", invoke_0(lambda: makers.map_to_order_processed(maker_context_0, config.named.streams.map_to_order_processed, config_listener_environment(environment, "stream", config.named.streams.map_to_order_processed, config.config.generation)))),
+            ("map_to_order_state", invoke_0(lambda: makers.map_to_order_state(maker_context_0, config.named.streams.map_to_order_state, config_listener_environment(environment, "stream", config.named.streams.map_to_order_state, config.config.generation)))),
+            ("process_order_items", invoke_0(lambda: makers.process_order_items(maker_context_0, config.named.streams.process_order_items, config_listener_environment(environment, "stream", config.named.streams.process_order_items, config.config.generation)))),
+            ("soft_deadline", invoke_0(lambda: makers.soft_deadline(maker_context_0, config.named.streams.soft_deadline, config_listener_environment(environment, "stream", config.named.streams.soft_deadline, config.config.generation)))),
         ]
         group_results_0 = await asyncio.gather(
             *(call for _, call in maker_calls_0), return_exceptions=True,

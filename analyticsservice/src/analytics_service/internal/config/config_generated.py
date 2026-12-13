@@ -570,7 +570,7 @@ def _query_endpoint(config: EndpointConfig) -> QueryEndpointConfig:
 def _pulsar_data_connector(config: DataConnectorConfig) -> PulsarDataConnectorConfig:
     values = config.model_dump(exclude_none=True, exclude_unset=True)
     # Runtime-only secret: it is deliberately absent from the topology API model.
-    values["adminToken"] = (config.properties or {}).get("adminToken", "")
+    values["adminToken"] = config.properties.string("adminToken") or ""
     return PulsarDataConnectorConfig.model_validate(values)
 
 

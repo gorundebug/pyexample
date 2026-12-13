@@ -7,7 +7,8 @@ from order_service.models.order import Order
 
 from pyservicelib_gorundebug.runtime.config.stream_types import DelayStreamConfig
 from pyservicelib_gorundebug.runtime.context.context import Context
-from pyservicelib_gorundebug.runtime.environment import ServiceEnvironment
+from pyservicelib_gorundebug.runtime.environment import ServiceEnvironment, ConfigListenerFunctions
+from pyservicelib_gorundebug.api.models.transformation_type import TransformationType
 from pyservicelib_gorundebug.runtime.context.request import request_deadline
 from pyservicelib_gorundebug.runtime.common import Collect, Stream
 
@@ -51,9 +52,21 @@ async def make_soft_deadline(
 ) -> SoftDeadline:
     del ctx
     result = SoftDeadline(_config.duration)
-    def updated(snapshot):
+    def parse(snapshot):
         config = snapshot.get_stream_config_by_id(_config.id)
-        if isinstance(config, DelayStreamConfig):
-            result.duration_ms = config.duration
-    environment.register_config_listener(updated)
+        if config.type != TransformationType.Delay:
+            raise ValueError("delay stream missing or changed type")
+        return DelayStreamConfig(config).duration
+
+    def verify(snapshot):
+        try:
+            parse(snapshot)
+        except ValueError as error:
+            return error
+        return None
+
+    def apply(snapshot):
+        result.duration_ms = parse(snapshot)  # Unexpected failure propagates as a contract violation.
+
+    environment.register_config_listener(ConfigListenerFunctions(verify, apply))
     return result
