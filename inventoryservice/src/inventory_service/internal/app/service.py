@@ -1,6 +1,7 @@
 """User-owned service extensions. The generator never overwrites this file."""
 
 from pyservicelib_gorundebug.api.models.environment import Environment
+from pyservicelib_gorundebug.runtime.config import ServiceConfig
 from pyservicelib_gorundebug.runtime.context.context import Context
 from pyservicelib_gorundebug.runtime.environment.environment import (
     ServiceDependency,
@@ -24,34 +25,37 @@ from .service_generated import GeneratedService
 class Dependency(ServiceDependency):
     async def get_logs_engine(
         self,
+        config: ServiceConfig,
         env: ServiceEnvironment,
     ) -> LogsEngine | None:
         if flag_enabled("SERVICELIB_NOOP_LOGS"):
             return NoopLogsEngine()
-        if _uses_otlp(env):
-            return create_otlp_logs_engine(env.service_config.name)
+        if _uses_otlp(config):
+            return create_otlp_logs_engine(config.name)
         return None
 
     async def get_metrics_engine(
         self,
+        config: ServiceConfig,
         env: ServiceEnvironment,
     ) -> MetricsEngine | None:
         if flag_enabled("SERVICELIB_NOOP_METRICS"):
             return NoopMetricsEngine()
-        if _uses_otlp(env):
-            return create_otlp_metrics_engine(env.service_config.name)
-        return create_prometheus_metrics_engine(env.service_config.name)
+        if _uses_otlp(config):
+            return create_otlp_metrics_engine(config.name)
+        return create_prometheus_metrics_engine(config.name)
 
     async def get_tracing_engine(
         self,
+        config: ServiceConfig,
         env: ServiceEnvironment,
     ) -> TracingEngine | None:
         if flag_enabled("SERVICELIB_NOOP_TRACING"):
             return None
-        if _uses_otlp(env):
-            return create_otlp_tracing_engine(env.service_config.name)
+        if _uses_otlp(config):
+            return create_otlp_tracing_engine(config.name)
         return create_pretty_tracing_engine(
-            env.service_config.name,
+            config.name,
             context_sampler=True,
         )
 
@@ -72,8 +76,8 @@ class Service(GeneratedService):
         del ctx
 
 
-def _uses_otlp(env: ServiceEnvironment) -> bool:
-    return env.service_config.environment in {
+def _uses_otlp(config: ServiceConfig) -> bool:
+    return config.environment in {
         Environment.Staging,
         Environment.Production,
     }

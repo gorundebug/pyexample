@@ -11,9 +11,12 @@ from pyservicelib_gorundebug.runtime.common import Collect, Stream
 class ActivityPause:
     """Apply the ordinary local Delay while processing an on-demand Temporal Activity."""
 
+    def __init__(self, duration_ms: int):
+        self.duration_ms = duration_ms
+
     async def duration(self, stream: Stream, value: str) -> timedelta:
         del value
-        duration_ms = getattr(stream.config, "duration", 0) or 0
+        duration_ms = self.duration_ms
         return timedelta(milliseconds=duration_ms)
 
     async def delay_error(
@@ -37,5 +40,11 @@ async def make_activity_pause(
     dependencies: ActivityPauseDependencies | None,
 ) -> ActivityPause:
     """Construct ActivityPause for the configured service graph."""
-    del ctx, environment
-    return ActivityPause()
+    del ctx
+    result = ActivityPause(_config.duration)
+    def updated(snapshot):
+        config = snapshot.get_stream_config_by_id(_config.id)
+        if isinstance(config, DelayStreamConfig):
+            result.duration_ms = config.duration
+    environment.register_config_listener(updated)
+    return result

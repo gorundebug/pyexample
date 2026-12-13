@@ -11,9 +11,12 @@ from pyservicelib_gorundebug.runtime.common import Collect, Stream
 class WorkflowPause:
     """Use the same Delay contract backed by the Temporal Workflow timer."""
 
+    def __init__(self, duration_ms: int):
+        self.duration_ms = duration_ms
+
     async def duration(self, stream: Stream, value: str) -> timedelta:
         del value
-        duration_ms = getattr(stream.config, "duration", 0) or 0
+        duration_ms = self.duration_ms
         return timedelta(milliseconds=duration_ms)
 
     async def delay_error(
@@ -37,5 +40,5 @@ async def make_workflow_pause(
     dependencies: WorkflowPauseDependencies | None,
 ) -> WorkflowPause:
     """Construct WorkflowPause for the configured service graph."""
-    del ctx, environment
-    return WorkflowPause()
+    del ctx
+    return WorkflowPause(_config.duration)
