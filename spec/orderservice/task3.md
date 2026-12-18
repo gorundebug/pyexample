@@ -9,7 +9,7 @@ Paths and commands below are relative to the generated project root.
 | Language | `Python` |
 | Kind | `http-source` |
 | File | `orderservice/src/order_service/internal/functions/endpoint/process_order_source.py` |
-| Test | `orderservice/tests/functions/test_endpoint/process_order_source.py` |
+| Test | `orderservice/tests/functions/endpoint/test_process_order_source.py` |
 | Service | `Order Service` |
 
 
@@ -37,14 +37,14 @@ Calculate the total from processed item prices, falling back to the submitted to
 
 ## Checklist
 
-- [ ] Read [`spec/rules.md`](../rules.md), especially the `Python` section
-- [ ] Open `orderservice/src/order_service/internal/functions/endpoint/process_order_source.py` and preserve its generated contract
-- [ ] Inspect emitted message type `Order` in `orderservice/src/order_service/models/order.py`
-- [ ] Inspect graph result type `OrderState` in `orderservice/src/order_service/models/order_state.py`
-- [ ] Implement every generated async method and remove `NotImplementedError`
-- [ ] Run `./scripts/python/typecheck.generated.sh`
-- [ ] Run `./scripts/python/test.generated.sh`
-- [ ] Implement meaningful assertions in `orderservice/tests/functions/test_endpoint/process_order_source.py`
-- [ ] Verify the endpoint/result lifecycle, including completion and error paths
-- [ ] Re-read this checklist
-- [ ] Append to `spec/progress.md`: `- [x] orderservice/task3.md — ProcessOrderSource — Python — done`
+- [x] Read [`spec/rules.md`](../rules.md), especially the `Python` section
+- [x] Open `orderservice/src/order_service/internal/functions/endpoint/process_order_source.py` and preserve its generated contract
+- [x] Inspect emitted message type `Order` in `orderservice/src/order_service/models/order.py`
+- [x] Inspect graph result type `OrderState` in `orderservice/src/order_service/models/order_state.py`
+- [x] Implement every generated async method and remove `NotImplementedError`
+- [x] Run `./scripts/python/typecheck.generated.sh`
+- [x] Run `./scripts/python/test.generated.sh`
+- [x] Implement meaningful assertions in `orderservice/tests/functions/endpoint/test_process_order_source.py`
+- [x] Verify the endpoint/result lifecycle, including completion and error paths
+- [x] Re-read this checklist
+- [x] Append to `spec/progress.md`: `- [x] orderservice/task3.md — ProcessOrderSource — Python — done`

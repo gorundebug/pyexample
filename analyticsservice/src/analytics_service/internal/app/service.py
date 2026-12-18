@@ -23,6 +23,8 @@ from pyservicelib_gorundebug.runtime.telemetry.telemetry import (
 from .service_generated import GeneratedService
 from ..functions.substreamanalytics.invoke_analytics_substream import (
     InvokeAnalyticsSubstream,
+    InvokeAnalyticsSubstreamDependencies,
+    make_invoke_analytics_substream,
 )
 
 
@@ -69,16 +71,17 @@ class Service(GeneratedService):
         """Add only explicit user maker overrides."""
         del ctx
 
-        async def make_invoke_analytics_substream(
-            _ctx: Context,
-            _config: MapStreamConfig,
-            _environment: ServiceEnvironment,
+        async def make_function(
+            ctx: Context,
+            config: MapStreamConfig,
+            environment: ServiceEnvironment,
         ) -> InvokeAnalyticsSubstream:
-            return InvokeAnalyticsSubstream(
-                self.get_analyze_analytics_substream_substream()
+            return await make_invoke_analytics_substream(
+                ctx, config, environment,
+                InvokeAnalyticsSubstreamDependencies(self.get_analyze_analytics_substream_substream()),
             )
 
-        self.makers.invoke_analytics_substream = make_invoke_analytics_substream
+        self.makers.invoke_analytics_substream = make_function
 
     async def custom_functions_init(self, ctx: Context) -> None:
         """Add only explicit post-construction customization."""

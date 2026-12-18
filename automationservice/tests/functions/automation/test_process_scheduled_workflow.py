@@ -1,10 +1,11 @@
-"""User-owned tests for ProcessScheduledWorkflow."""
+"""Behaviour tests for ProcessScheduledWorkflow."""
 
-from automation_service.internal.functions.automation.process_scheduled_workflow import (
-    ProcessScheduledWorkflow,
-)
+import asyncio
+from unittest.mock import AsyncMock
+from automation_service.internal.functions.automation.process_scheduled_workflow import ProcessScheduledWorkflow
 
 
-def test_process_scheduled_workflow_contract_surface() -> None:
-    function = ProcessScheduledWorkflow()
-    assert callable(function.map)
+def test_emits_the_expected_job_result() -> None:
+    out = AsyncMock()
+    asyncio.run(ProcessScheduledWorkflow().map(None, "job-1", out))
+    out.out.assert_awaited_once_with("workflow:processed:job-1")

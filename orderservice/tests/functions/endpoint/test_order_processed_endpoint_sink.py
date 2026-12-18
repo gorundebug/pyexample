@@ -1,11 +1,24 @@
-"""User-owned tests for OrderProcessedEndpointSink."""
+"""Behaviour tests for OrderProcessedEndpointSink."""
 
+import asyncio
+import json
+from datetime import datetime, timezone
+from unittest.mock import Mock
+from model.models.order_processed import OrderProcessed
 from order_service.internal.functions.endpoint.order_processed_endpoint_sink import OrderProcessedEndpointSink
 
 
-def test_order_processed_contract_surface() -> None:
-    function = OrderProcessedEndpointSink()
-    assert callable(function.get_stream_id)
-    assert callable(function.begin_request)
-    assert callable(function.consume_message)
-    assert callable(function.end_request)
+def test_serializes_order_with_stable_kafka_key() -> None:
+    async def run() -> None:
+        function = OrderProcessedEndpointSink()
+        now = datetime(2026, 8, 24, tzinfo=timezone.utc)
+        value = OrderProcessed("order-1", "CONFIRMED", now, 2, 2)
+        message = Mock()
+        state = function.begin_request(None)
+        assert function.get_stream_id(value) == "order-1"
+        await function.consume_message(None, state, value, message)
+        assert message.key == b"order-1"
+        assert json.loads(message.value) == dict(order_id="order-1", status="CONFIRMED", processed_at=now.isoformat(), total_items=2, confirmed_items=2, failure_reason="")
+        message.send.assert_called_once()
+        await function.end_request(None, None, state)
+    asyncio.run(run())

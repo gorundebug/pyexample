@@ -9,7 +9,7 @@ Paths and commands below are relative to the generated project root.
 | Language | `Python` |
 | Kind | `map` |
 | File | `automationservice/src/automation_service/internal/functions/automation/process_scheduled_workflow.py` |
-| Test | `automationservice/tests/functions/test_automation/process_scheduled_workflow.py` |
+| Test | `automationservice/tests/functions/automation/test_process_scheduled_workflow.py` |
 | Service | `Automation Service` |
 
 
@@ -24,11 +24,11 @@ Return the visible result of one scheduled Workflow execution.
 
 ## Checklist
 
-- [ ] Read [`spec/rules.md`](../rules.md), especially the `Python` section
-- [ ] Open `automationservice/src/automation_service/internal/functions/automation/process_scheduled_workflow.py` and preserve its generated contract
-- [ ] Implement every generated async method and remove `NotImplementedError`
-- [ ] Run `./scripts/python/typecheck.generated.sh`
-- [ ] Run `./scripts/python/test.generated.sh`
-- [ ] Implement meaningful assertions in `automationservice/tests/functions/test_automation/process_scheduled_workflow.py`
-- [ ] Re-read this checklist
-- [ ] Append to `spec/progress.md`: `- [x] automationservice/task24.md — ProcessScheduledWorkflow — Python — done`
+- [x] Read [`spec/rules.md`](../rules.md), especially the `Python` section
+- [x] Open `automationservice/src/automation_service/internal/functions/automation/process_scheduled_workflow.py` and preserve its generated contract
+- [x] Implement every generated async method and remove `NotImplementedError`
+- [x] Run `./scripts/python/typecheck.generated.sh`
+- [x] Run `./scripts/python/test.generated.sh`
+- [x] Implement meaningful assertions in `automationservice/tests/functions/automation/test_process_scheduled_workflow.py`
+- [x] Re-read this checklist
+- [x] Append to `spec/progress.md`: `- [x] automationservice/task24.md — ProcessScheduledWorkflow — Python — done`

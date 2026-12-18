@@ -2,6 +2,7 @@
 
 import pytest
 
+from pyservicelib_gorundebug.runtime.environment.metrics.metrics import Metrics, NoopMetrics
 from pyservicelib_gorundebug.runtime.context.context import Context
 from pyservicelib_gorundebug.runtime.environment import ServiceEnvironment
 from pyservicelib_gorundebug.runtime.config.stream_types import ProcessStreamConfig
@@ -15,6 +16,15 @@ class _RecordingService(Service):
     def __init__(self) -> None:
         super().__init__()
         self.events: list[str] = []
+        self._test_metrics = NoopMetrics()
+
+    @property
+    def metrics(self) -> Metrics:
+        return self._test_metrics
+
+    @property
+    def service_name(self) -> str:
+        return "hook-test"
 
     async def custom_makers_init(self, ctx: Context) -> None:
         await super().custom_makers_init(ctx)

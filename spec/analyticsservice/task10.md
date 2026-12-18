@@ -9,7 +9,7 @@ Paths and commands below are relative to the generated project root.
 | Language | `Python` |
 | Kind | `custom-sink` |
 | File | `analyticsservice/src/analytics_service/internal/functions/endpoint/cycle_analytics_result_sink.py` |
-| Test | `analyticsservice/tests/functions/test_endpoint/cycle_analytics_result_sink.py` |
+| Test | `analyticsservice/tests/functions/endpoint/test_cycle_analytics_result_sink.py` |
 | Service | `Analytics Service` |
 
 
@@ -26,13 +26,13 @@ Validate the terminal event emitted after three passes through the feedback cycl
 
 ## Checklist
 
-- [ ] Read [`spec/rules.md`](../rules.md), especially the `Python` section
-- [ ] Open `analyticsservice/src/analytics_service/internal/functions/endpoint/cycle_analytics_result_sink.py` and preserve its generated contract
-- [ ] Inspect input type `AnalyticsEvent` in `analyticsservice/src/analytics_service/models/analytics_event.py`
-- [ ] Inspect output type `AnalyticsEvent` in `analyticsservice/src/analytics_service/models/analytics_event.py`
-- [ ] Implement every generated async method and remove `NotImplementedError`
-- [ ] Run `./scripts/python/typecheck.generated.sh`
-- [ ] Run `./scripts/python/test.generated.sh`
-- [ ] Implement meaningful assertions in `analyticsservice/tests/functions/test_endpoint/cycle_analytics_result_sink.py`
-- [ ] Re-read this checklist
-- [ ] Append to `spec/progress.md`: `- [x] analyticsservice/task10.md — CycleAnalyticsResultSink — Python — done`
+- [x] Read [`spec/rules.md`](../rules.md), especially the `Python` section
+- [x] Open `analyticsservice/src/analytics_service/internal/functions/endpoint/cycle_analytics_result_sink.py` and preserve its generated contract
+- [x] Inspect input type `AnalyticsEvent` in `analyticsservice/src/analytics_service/models/analytics_event.py`
+- [x] Inspect output type `AnalyticsEvent` in `analyticsservice/src/analytics_service/models/analytics_event.py`
+- [x] Implement every generated async method and remove `NotImplementedError`
+- [x] Run `./scripts/python/typecheck.generated.sh`
+- [x] Run `./scripts/python/test.generated.sh`
+- [x] Implement meaningful assertions in `analyticsservice/tests/functions/endpoint/test_cycle_analytics_result_sink.py`
+- [x] Re-read this checklist
+- [x] Append to `spec/progress.md`: `- [x] analyticsservice/task10.md — CycleAnalyticsResultSink — Python — done`

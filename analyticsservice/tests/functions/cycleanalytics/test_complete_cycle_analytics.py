@@ -1,8 +1,11 @@
-"""User-owned tests for CompleteCycleAnalytics."""
+"""Behaviour tests for CompleteCycleAnalytics."""
 
+import asyncio
+from analytics_service.models.analytics_event import AnalyticsEvent
 from analytics_service.internal.functions.cycleanalytics.complete_cycle_analytics import CompleteCycleAnalytics
 
 
-def test_complete_cycle_analytics_contract_surface() -> None:
+def test_cycle_boundary() -> None:
     function = CompleteCycleAnalytics()
-    assert callable(function.filter)
+    assert asyncio.run(function.filter(None, AnalyticsEvent("cycle", 2, "cycle"))) is False
+    assert asyncio.run(function.filter(None, AnalyticsEvent("cycle", 3, "cycle"))) is True

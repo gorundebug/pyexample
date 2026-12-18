@@ -9,7 +9,7 @@ Paths and commands below are relative to the generated project root.
 | Language | `Python` |
 | Kind | `map` |
 | File | `orderservice/src/order_service/internal/functions/order/map_to_order_processed.py` |
-| Test | `orderservice/tests/functions/test_order/map_to_order_processed.py` |
+| Test | `orderservice/tests/functions/order/test_map_to_order_processed.py` |
 | Service | `Order Service` |
 
 
@@ -27,13 +27,13 @@ Preserve the order ID, status, and processing time. Count all item results and r
 
 ## Checklist
 
-- [ ] Read [`spec/rules.md`](../rules.md), especially the `Python` section
-- [ ] Open `orderservice/src/order_service/internal/functions/order/map_to_order_processed.py` and preserve its generated contract
-- [ ] Inspect input type `OrderState` in `orderservice/src/order_service/models/order_state.py`
-- [ ] Inspect output type `OrderProcessed` in `model_python/src/model/models/order_processed.py`
-- [ ] Implement every generated async method and remove `NotImplementedError`
-- [ ] Run `./scripts/python/typecheck.generated.sh`
-- [ ] Run `./scripts/python/test.generated.sh`
-- [ ] Implement meaningful assertions in `orderservice/tests/functions/test_order/map_to_order_processed.py`
-- [ ] Re-read this checklist
-- [ ] Append to `spec/progress.md`: `- [x] orderservice/task5.md — MapToOrderProcessed — Python — done`
+- [x] Read [`spec/rules.md`](../rules.md), especially the `Python` section
+- [x] Open `orderservice/src/order_service/internal/functions/order/map_to_order_processed.py` and preserve its generated contract
+- [x] Inspect input type `OrderState` in `orderservice/src/order_service/models/order_state.py`
+- [x] Inspect output type `OrderProcessed` in `model_python/src/model/models/order_processed.py`
+- [x] Implement every generated async method and remove `NotImplementedError`
+- [x] Run `./scripts/python/typecheck.generated.sh`
+- [x] Run `./scripts/python/test.generated.sh`
+- [x] Implement meaningful assertions in `orderservice/tests/functions/order/test_map_to_order_processed.py`
+- [x] Re-read this checklist
+- [x] Append to `spec/progress.md`: `- [x] orderservice/task5.md — MapToOrderProcessed — Python — done`

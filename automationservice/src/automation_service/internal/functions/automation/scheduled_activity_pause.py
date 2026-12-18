@@ -2,6 +2,7 @@
 
 from datetime import timedelta
 
+from pyservicelib_gorundebug.runtime.config import ServiceAppConfig
 from pyservicelib_gorundebug.runtime.config.stream_types import DelayStreamConfig
 from pyservicelib_gorundebug.runtime.context.context import Context
 from pyservicelib_gorundebug.runtime.environment import ServiceEnvironment, ConfigListenerFunctions
@@ -43,20 +44,20 @@ async def make_scheduled_activity_pause(
     """Construct ScheduledActivityPause for the configured service graph."""
     del ctx
     result = ScheduledActivityPause(_config.duration)
-    def parse(snapshot):
+    def parse(snapshot: ServiceAppConfig) -> int:
         config = snapshot.get_stream_config_by_id(_config.id)
         if config.type != TransformationType.Delay:
             raise ValueError("delay stream missing or changed type")
         return DelayStreamConfig(config).duration
 
-    def verify(snapshot):
+    def verify(snapshot: ServiceAppConfig) -> Exception | None:
         try:
             parse(snapshot)
         except ValueError as error:
             return error
         return None
 
-    def apply(snapshot):
+    def apply(snapshot: ServiceAppConfig) -> None:
         result.duration_ms = parse(snapshot)  # Unexpected failure propagates as a contract violation.
 
     environment.register_config_listener(ConfigListenerFunctions(verify, apply))

@@ -18,8 +18,8 @@ class TemporalSubmissionOptions:
     call_fan_out_activity_a: Callable[[str], SubmissionOptions] | None = None
     call_fan_out_activity_b: Callable[[str], SubmissionOptions] | None = None
     call_fan_out_activity_c: Callable[[str], SubmissionOptions] | None = None
-    call_sequential_activity_a: Callable[[str], SubmissionOptions] | None = None
-    call_sequential_activity_b: Callable[[str], SubmissionOptions] | None = None
     submit_activity_job: Callable[[str], SubmissionOptions] | None = None
     submit_fan_out_workflow_job: Callable[[str], SubmissionOptions] | None = None
     submit_workflow_job: Callable[[str], SubmissionOptions] | None = None
+    call_sequential_activity_a: Callable[[str], SubmissionOptions] | None = None
+    call_sequential_activity_b: Callable[[str], SubmissionOptions] | None = None

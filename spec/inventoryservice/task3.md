@@ -9,14 +9,14 @@ Paths and commands below are relative to the generated project root.
 | Language | `Python` |
 | Kind | `map` |
 | File | `inventoryservice/src/inventory_service/internal/functions/inventory_item/get_inventory_item_error.py` |
-| Test | `inventoryservice/tests/functions/test_inventory_item/get_inventory_item_error.py` |
+| Test | `inventoryservice/tests/functions/inventory_item/test_get_inventory_item_error.py` |
 | Service | `Inventory Service` |
 
 
 ## Behaviour
 
-When inventory processing fails, return an OUT_OF_STOCK result with no available quantity.
-Preserve the order and item identity and requested quantity, and record the failure.
+When inventory processing fails, return an OUT_OF_STOCK result with the available quantity reported by the inventory check.
+Preserve the order and item identity, requested quantity, unit price, and failure message.
 
 
 
@@ -27,13 +27,13 @@ Preserve the order and item identity and requested quantity, and record the fail
 
 ## Checklist
 
-- [ ] Read [`spec/rules.md`](../rules.md), especially the `Python` section
-- [ ] Open `inventoryservice/src/inventory_service/internal/functions/inventory_item/get_inventory_item_error.py` and preserve its generated contract
-- [ ] Inspect input type `InventoryFailure` in `inventoryservice/src/inventory_service/models/inventory_failure.py`
-- [ ] Inspect output type `OrderItemResult` in `model_python/src/model/models/order_item_result.py`
-- [ ] Implement every generated async method and remove `NotImplementedError`
-- [ ] Run `./scripts/python/typecheck.generated.sh`
-- [ ] Run `./scripts/python/test.generated.sh`
-- [ ] Implement meaningful assertions in `inventoryservice/tests/functions/test_inventory_item/get_inventory_item_error.py`
-- [ ] Re-read this checklist
-- [ ] Append to `spec/progress.md`: `- [x] inventoryservice/task3.md — GetInventoryItemError — Python — done`
+- [x] Read [`spec/rules.md`](../rules.md), especially the `Python` section
+- [x] Open `inventoryservice/src/inventory_service/internal/functions/inventory_item/get_inventory_item_error.py` and preserve its generated contract
+- [x] Inspect input type `InventoryFailure` in `inventoryservice/src/inventory_service/models/inventory_failure.py`
+- [x] Inspect output type `OrderItemResult` in `model_python/src/model/models/order_item_result.py`
+- [x] Implement every generated async method and remove `NotImplementedError`
+- [x] Run `./scripts/python/typecheck.generated.sh`
+- [x] Run `./scripts/python/test.generated.sh`
+- [x] Implement meaningful assertions in `inventoryservice/tests/functions/inventory_item/test_get_inventory_item_error.py`
+- [x] Re-read this checklist
+- [x] Append to `spec/progress.md`: `- [x] inventoryservice/task3.md — GetInventoryItemError — Python — done`

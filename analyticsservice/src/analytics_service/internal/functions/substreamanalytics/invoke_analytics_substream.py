@@ -36,6 +36,11 @@ class InvokeAnalyticsSubstream:
 class InvokeAnalyticsSubstreamDependencies:
     """Application-owned dependencies, populated by the registered maker."""
 
+    analyze_analytics_substream: SubStream[AnalyticsEvent, AnalyticsResult]
+
+    def __init__(self, analyze_analytics_substream: SubStream[AnalyticsEvent, AnalyticsResult]) -> None:
+        self.analyze_analytics_substream = analyze_analytics_substream
+
 
 async def make_invoke_analytics_substream(
     ctx: Context,
@@ -45,7 +50,6 @@ async def make_invoke_analytics_substream(
 ) -> InvokeAnalyticsSubstream:
     """Construct InvokeAnalyticsSubstream asynchronously while the graph is initialized."""
     del ctx, environment
-    raise RuntimeError(
-        "InvokeAnalyticsSubstream must be constructed by Service.custom_makers_init "
-        "with the analyzeAnalyticsSubstream handle"
-    )
+    if dependencies is None or dependencies.analyze_analytics_substream is None:
+        raise ValueError("analytics SubStream is required")
+    return InvokeAnalyticsSubstream(dependencies.analyze_analytics_substream)

@@ -1,10 +1,19 @@
-"""User-owned tests for FanoutActivityAEndpointSource."""
+"""Behaviour tests for FanoutActivityAEndpointSource."""
 
+import asyncio
+from unittest.mock import AsyncMock
+from pyservicelib_gorundebug.runtime.context import Context
 from automation_service.internal.functions.activity.fanout_activity_a_endpoint_source import FanoutActivityAEndpointSource
 
 
-def test_fanout_activity_a_endpoint_source_contract_surface() -> None:
-    function = FanoutActivityAEndpointSource()
-    assert callable(function.begin_request)
-    assert callable(function.consume_message)
-    assert callable(function.end_request)
+def test_preserves_request_context_and_typed_payload() -> None:
+    async def run() -> None:
+        function = FanoutActivityAEndpointSource()
+        ctx = Context()
+        sc = AsyncMock()
+        work, state = await function.begin_request(ctx, sc)
+        assert work is ctx and state is None
+        await function.consume_message(work, sc, state, "job-1")
+        sc.collect.assert_awaited_once_with("job-1")
+        await function.end_request(work, sc, None, state)
+    asyncio.run(run())

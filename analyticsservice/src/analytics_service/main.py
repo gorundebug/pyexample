@@ -7,6 +7,7 @@ import traceback
 
 from pyservicelib_gorundebug.runtime.config.config import ConfigSettings
 from pyservicelib_gorundebug.runtime.context.context import Context
+from pyservicelib_gorundebug.runtime.environment.log.log import err_field
 from pyservicelib_gorundebug.runtime.serviceapp import ServiceAppLoader
 
 from .internal.app.service import Dependency, Service
@@ -21,6 +22,7 @@ async def run(ctx: Context) -> None:
     )
     loop = asyncio.get_running_loop()
     installed_signals: list[signal.Signals] = []
+    failure: BaseException | None = None
     try:
         await service.start_service(ctx)
         stopped = asyncio.Event()
@@ -28,13 +30,31 @@ async def run(ctx: Context) -> None:
             loop.add_signal_handler(sig, stopped.set)
             installed_signals.append(sig)
         await stopped.wait()
+    except BaseException as error:
+        failure = error
+        try:
+            service.log.error("service execution failed", err_field(error))
+        except BaseException:
+            # A broken diagnostic sink must not replace the original failure.
+            traceback.print_exc()
+        raise
     finally:
         for sig in installed_signals:
             loop.remove_signal_handler(sig)
         try:
             await service.stop_service(ctx)
+        except BaseException as error:
+            if failure is None:
+                failure = error
+                raise
+            traceback.print_exception(error)
         finally:
-            await service.release(ctx)
+            try:
+                await service.release(ctx)
+            except BaseException as error:
+                if failure is None:
+                    raise
+                traceback.print_exception(error)
 
 
 async def _run_process() -> None:

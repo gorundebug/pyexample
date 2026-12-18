@@ -28,7 +28,8 @@ class Data:
         self.response: Any = None
 
     def set_response(self, response: Any) -> None:
-        self.response = response
+        if self.response is None:
+            self.response = response
 
 
 class StreamContext:
@@ -178,3 +179,15 @@ async def test_process_order_source_rejects_empty_items() -> None:
     assert error.value.text == "items must not be empty\n"
 
     await function.end_request(stream, None, state, data)  # type: ignore[arg-type]
+
+
+@pytest.mark.asyncio
+async def test_end_request_reports_unexpected_error_and_cancels_request() -> None:
+    function = ProcessOrderSource()
+    stream = StreamContext()
+    data = Data({})
+    _, state = await function.begin_request(stream, data)  # type: ignore[arg-type]
+    await function.end_request(stream, RuntimeError("unavailable"), state, data)  # type: ignore[arg-type]
+    assert state.cancellation.is_set()
+    assert data.response.status == 500
+    assert json.loads(data.response.text) == {"error": "internal server error"}

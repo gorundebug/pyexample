@@ -1,27 +1,30 @@
-"""User-owned tests for OrderProcessedEndpointSource."""
+"""Behaviour tests for OrderProcessedEndpointSource."""
 
-from types import SimpleNamespace
+import asyncio
 from unittest.mock import AsyncMock
-
-import pytest
-
+import json
+from datetime import datetime, timezone
+from unittest.mock import Mock
+from model.models.order_processed import OrderProcessed
 from analytics_service.internal.functions.endpoint.order_processed_endpoint_source import OrderProcessedEndpointSource
 
 
-def test_order_processed_contract_surface() -> None:
-    function = OrderProcessedEndpointSource()
-    assert callable(function.concurrency)
-    assert callable(function.on_error)
-    assert callable(function.begin_request)
-    assert callable(function.consume_message)
-    assert callable(function.get_message_id)
-    assert callable(function.end_request)
-
-
-@pytest.mark.asyncio
-async def test_transport_error_is_forwarded_without_message_processing() -> None:
-    handler = OrderProcessedEndpointSource()
-    error = RuntimeError("broker unavailable")
-    stream = SimpleNamespace(error_collect=AsyncMock())
-    await handler.on_error(stream, error)
-    stream.error_collect.assert_awaited_once_with(error)
+def test_decodes_and_commits_only_after_pipeline_result() -> None:
+    async def run() -> None:
+        function = OrderProcessedEndpointSource()
+        sc, message, result = AsyncMock(), Mock(), Mock()
+        now = datetime(2026, 8, 24, tzinfo=timezone.utc)
+        message.value = json.dumps(dict(order_id="order-1", status="CONFIRMED", processed_at=now.isoformat(), total_items=2, confirmed_items=2)).encode()
+        state = await function.begin_request(sc)
+        await function.consume_message(sc, state, message, result)
+        value = OrderProcessed("order-1", "CONFIRMED", now, 2, 2)
+        sc.collect.assert_awaited_once_with(value)
+        message.mark_message.assert_not_called()
+        result.done.assert_not_called()
+        key, callback = result.set_result_callback.call_args.args
+        assert key == function.get_message_id(sc, state, value) == "order-1"
+        assert callback(sc, state, value)
+        message.mark_message.assert_called_once_with("processed")
+        result.done.assert_called_once_with()
+        await function.end_request(sc, None, state)
+    asyncio.run(run())

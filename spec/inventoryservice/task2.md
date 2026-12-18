@@ -9,7 +9,7 @@ Paths and commands below are relative to the generated project root.
 | Language | `Python` |
 | Kind | `process` |
 | File | `inventoryservice/src/inventory_service/internal/functions/inventory_item/get_inventory_item_data.py` |
-| Test | `inventoryservice/tests/functions/test_inventory_item/get_inventory_item_data.py` |
+| Test | `inventoryservice/tests/functions/inventory_item/test_get_inventory_item_data.py` |
 | Service | `Inventory Service` |
 
 
@@ -29,13 +29,13 @@ The example starts with SKU-001: 100, SKU-002: 50, and SKU-003: 25.
 
 ## Checklist
 
-- [ ] Read [`spec/rules.md`](../rules.md), especially the `Python` section
-- [ ] Open `inventoryservice/src/inventory_service/internal/functions/inventory_item/get_inventory_item_data.py` and preserve its generated contract
-- [ ] Inspect input type `OrderItem` in `model_python/src/model/models/order_item.py`
-- [ ] Inspect output type `OrderItemResult` in `model_python/src/model/models/order_item_result.py`
-- [ ] Implement every generated async method and remove `NotImplementedError`
-- [ ] Run `./scripts/python/typecheck.generated.sh`
-- [ ] Run `./scripts/python/test.generated.sh`
-- [ ] Implement meaningful assertions in `inventoryservice/tests/functions/test_inventory_item/get_inventory_item_data.py`
-- [ ] Re-read this checklist
-- [ ] Append to `spec/progress.md`: `- [x] inventoryservice/task2.md — GetInventoryItemData — Python — done`
+- [x] Read [`spec/rules.md`](../rules.md), especially the `Python` section
+- [x] Open `inventoryservice/src/inventory_service/internal/functions/inventory_item/get_inventory_item_data.py` and preserve its generated contract
+- [x] Inspect input type `OrderItem` in `model_python/src/model/models/order_item.py`
+- [x] Inspect output type `OrderItemResult` in `model_python/src/model/models/order_item_result.py`
+- [x] Implement every generated async method and remove `NotImplementedError`
+- [x] Run `./scripts/python/typecheck.generated.sh`
+- [x] Run `./scripts/python/test.generated.sh`
+- [x] Implement meaningful assertions in `inventoryservice/tests/functions/inventory_item/test_get_inventory_item_data.py`
+- [x] Re-read this checklist
+- [x] Append to `spec/progress.md`: `- [x] inventoryservice/task2.md — GetInventoryItemData — Python — done`

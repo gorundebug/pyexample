@@ -179,7 +179,7 @@ class ProcessOrderSource:
         handler_state.cancellation.set()
         request_cancelled.reset(handler_state.cancellation_token)
         request_deadline.reset(handler_state.deadline_token)
-        if err is not None and not data._response.done():
+        if err is not None:
             data.set_response(
                 web.json_response(
                     {"error": "internal server error"},

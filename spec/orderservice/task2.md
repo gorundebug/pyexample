@@ -9,7 +9,7 @@ Paths and commands below are relative to the generated project root.
 | Language | `Python` |
 | Kind | `grpc-sink` |
 | File | `orderservice/src/order_service/internal/functions/endpoint/process_order_item_sink.py` |
-| Test | `orderservice/tests/functions/test_endpoint/process_order_item_sink.py` |
+| Test | `orderservice/tests/functions/endpoint/test_process_order_item_sink.py` |
 | Service | `Order Service` |
 
 
@@ -36,14 +36,14 @@ If the inventory call fails, the caller returns a non-reserved PROCESSING_ERROR 
 
 ## Checklist
 
-- [ ] Read [`spec/rules.md`](../rules.md), especially the `Python` section
-- [ ] Open `orderservice/src/order_service/internal/functions/endpoint/process_order_item_sink.py` and preserve its generated contract
-- [ ] Inspect input type `OrderItem` in `model_python/src/model/models/order_item.py`
-- [ ] Inspect output type `OrderItemResult` in `model_python/src/model/models/order_item_result.py`
-- [ ] Implement every generated async method and remove `NotImplementedError`
-- [ ] Run `./scripts/python/typecheck.generated.sh`
-- [ ] Run `./scripts/python/test.generated.sh`
-- [ ] Implement meaningful assertions in `orderservice/tests/functions/test_endpoint/process_order_item_sink.py`
-- [ ] Verify the endpoint/result lifecycle, including completion and error paths
-- [ ] Re-read this checklist
-- [ ] Append to `spec/progress.md`: `- [x] orderservice/task2.md — ProcessOrderItemSink — Python — done`
+- [x] Read [`spec/rules.md`](../rules.md), especially the `Python` section
+- [x] Open `orderservice/src/order_service/internal/functions/endpoint/process_order_item_sink.py` and preserve its generated contract
+- [x] Inspect input type `OrderItem` in `model_python/src/model/models/order_item.py`
+- [x] Inspect output type `OrderItemResult` in `model_python/src/model/models/order_item_result.py`
+- [x] Implement every generated async method and remove `NotImplementedError`
+- [x] Run `./scripts/python/typecheck.generated.sh`
+- [x] Run `./scripts/python/test.generated.sh`
+- [x] Implement meaningful assertions in `orderservice/tests/functions/endpoint/test_process_order_item_sink.py`
+- [x] Verify the endpoint/result lifecycle, including completion and error paths
+- [x] Re-read this checklist
+- [x] Append to `spec/progress.md`: `- [x] orderservice/task2.md — ProcessOrderItemSink — Python — done`

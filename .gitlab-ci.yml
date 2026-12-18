@@ -3,4 +3,5 @@ stages:
   - integration
 
 include:
+  - local: .gitlab-ci.architecture.generated.yml
   - local: .gitlab-ci.python.generated.yml

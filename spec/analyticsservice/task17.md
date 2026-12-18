@@ -9,7 +9,7 @@ Paths and commands below are relative to the generated project root.
 | Language | `Python` |
 | Kind | `join` |
 | File | `analyticsservice/src/analytics_service/internal/functions/joinanalytics/join_order_payment_analytics.py` |
-| Test | `analyticsservice/tests/functions/test_joinanalytics/join_order_payment_analytics.py` |
+| Test | `analyticsservice/tests/functions/joinanalytics/test_join_order_payment_analytics.py` |
 | Service | `Analytics Service` |
 
 
@@ -25,12 +25,12 @@ Join matching order and payment analytics events and emit their combined total.
 
 ## Checklist
 
-- [ ] Read [`spec/rules.md`](../rules.md), especially the `Python` section
-- [ ] Open `analyticsservice/src/analytics_service/internal/functions/joinanalytics/join_order_payment_analytics.py` and preserve its generated contract
-- [ ] Inspect output type `AnalyticsResult` in `analyticsservice/src/analytics_service/models/analytics_result.py`
-- [ ] Implement every generated async method and remove `NotImplementedError`
-- [ ] Run `./scripts/python/typecheck.generated.sh`
-- [ ] Run `./scripts/python/test.generated.sh`
-- [ ] Implement meaningful assertions in `analyticsservice/tests/functions/test_joinanalytics/join_order_payment_analytics.py`
-- [ ] Re-read this checklist
-- [ ] Append to `spec/progress.md`: `- [x] analyticsservice/task17.md — JoinOrderPaymentAnalytics — Python — done`
+- [x] Read [`spec/rules.md`](../rules.md), especially the `Python` section
+- [x] Open `analyticsservice/src/analytics_service/internal/functions/joinanalytics/join_order_payment_analytics.py` and preserve its generated contract
+- [x] Inspect output type `AnalyticsResult` in `analyticsservice/src/analytics_service/models/analytics_result.py`
+- [x] Implement every generated async method and remove `NotImplementedError`
+- [x] Run `./scripts/python/typecheck.generated.sh`
+- [x] Run `./scripts/python/test.generated.sh`
+- [x] Implement meaningful assertions in `analyticsservice/tests/functions/joinanalytics/test_join_order_payment_analytics.py`
+- [x] Re-read this checklist
+- [x] Append to `spec/progress.md`: `- [x] analyticsservice/task17.md — JoinOrderPaymentAnalytics — Python — done`

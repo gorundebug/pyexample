@@ -9,7 +9,7 @@ Paths and commands below are relative to the generated project root.
 | Language | `Python` |
 | Kind | `flatMap` |
 | File | `orderservice/src/order_service/internal/functions/order/process_order_items.py` |
-| Test | `orderservice/tests/functions/test_order/process_order_items.py` |
+| Test | `orderservice/tests/functions/order/test_process_order_items.py` |
 | Service | `Order Service` |
 
 
@@ -27,13 +27,13 @@ Preserve each item's data and assign the parent order ID.
 
 ## Checklist
 
-- [ ] Read [`spec/rules.md`](../rules.md), especially the `Python` section
-- [ ] Open `orderservice/src/order_service/internal/functions/order/process_order_items.py` and preserve its generated contract
-- [ ] Inspect input type `Order` in `orderservice/src/order_service/models/order.py`
-- [ ] Inspect output type `OrderItem` in `model_python/src/model/models/order_item.py`
-- [ ] Implement every generated async method and remove `NotImplementedError`
-- [ ] Run `./scripts/python/typecheck.generated.sh`
-- [ ] Run `./scripts/python/test.generated.sh`
-- [ ] Implement meaningful assertions in `orderservice/tests/functions/test_order/process_order_items.py`
-- [ ] Re-read this checklist
-- [ ] Append to `spec/progress.md`: `- [x] orderservice/task7.md — ProcessOrderItems — Python — done`
+- [x] Read [`spec/rules.md`](../rules.md), especially the `Python` section
+- [x] Open `orderservice/src/order_service/internal/functions/order/process_order_items.py` and preserve its generated contract
+- [x] Inspect input type `Order` in `orderservice/src/order_service/models/order.py`
+- [x] Inspect output type `OrderItem` in `model_python/src/model/models/order_item.py`
+- [x] Implement every generated async method and remove `NotImplementedError`
+- [x] Run `./scripts/python/typecheck.generated.sh`
+- [x] Run `./scripts/python/test.generated.sh`
+- [x] Implement meaningful assertions in `orderservice/tests/functions/order/test_process_order_items.py`
+- [x] Re-read this checklist
+- [x] Append to `spec/progress.md`: `- [x] orderservice/task7.md — ProcessOrderItems — Python — done`

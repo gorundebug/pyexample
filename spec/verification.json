@@ -1,0 +1,1757 @@
+{
+  "schemaVersion": "1.0",
+  "tasks": {
+    "analyticsservice/python/analytics/CountOrderProcessed/operator": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "5cedbe1ac2a284e86e6fecdf51178309565f0d2d8ff1c7bb8eddbe9dff78a167"
+    },
+    "analyticsservice/python/cron/AnalyticsScheduleSource/source": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "107ccd47f28066aa6dc178840486b011f7603a4237fe35edd0c0cb402d286b4f"
+    },
+    "analyticsservice/python/cycleanalytics/AdvanceCycleAnalytics/operator": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "092d22848125e0f794351a8e60594a350563a2be72075f29fa3236ebc4023ad4"
+    },
+    "analyticsservice/python/cycleanalytics/CompleteCycleAnalytics/operator": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "cef8f8a922ccb09af94793153b05d15e18955e7252e2037ae34b854d23c2610f"
+    },
+    "analyticsservice/python/cycleanalytics/ContinueCycleAnalytics/operator": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "9ed2c054cdc8a3462283aad70668f2283b4d2c3d3d4ff2f3443cf217cccff594"
+    },
+    "analyticsservice/python/endpoint/AnalyticsOrdersSource/source": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "44d895ec73229fdc8cfd13697940370f426ad306155204e0818301e844691c77"
+    },
+    "analyticsservice/python/endpoint/AnalyticsPaymentsSource/source": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "281d27871c5246de797558c852e59dea6b342b331a21da4653c1e6ec67a7326a"
+    },
+    "analyticsservice/python/endpoint/AnalyticsShipmentsSource/source": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "7e2494d3c515d4afdfc458236795e0042a0bbfcc82135400acc931d27d0fc729"
+    },
+    "analyticsservice/python/endpoint/CycleAnalyticsInputSource/source": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "9592d2cb726fde8b851f881c715d3446aba6b7099722223ca7c322e9e89c39bc"
+    },
+    "analyticsservice/python/endpoint/CycleAnalyticsResultSink/sink": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "70868dcd5f307ec28d6da23b016048df30450c796576d7f58bdd110c75b54737"
+    },
+    "analyticsservice/python/endpoint/HighValueAnalyticsSink/sink": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "8c28674cd9e607d9cb4e98d4bd5f495d314f24891673c6644c36e97910721a80"
+    },
+    "analyticsservice/python/endpoint/JoinedAnalyticsSink/sink": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "b4c078ca7ffe96d83b452b4847747c01c42f60eeeb8cb2333cd9cc75dc357a9e"
+    },
+    "analyticsservice/python/endpoint/OrderProcessedEndpointSource/source": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "8be5a686d9f36942815cdbded5fa3f5aa39c6db0301418906be58c6f44a7b8df"
+    },
+    "analyticsservice/python/endpoint/StandardAnalyticsSink/sink": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "9581784182fdcc128ab20cb1a291f5c1f80741772ddc1ffdfa357dbed5f29482"
+    },
+    "analyticsservice/python/endpoint/SubstreamAnalyticsInputSource/source": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "8ad0f658b13d8631d58729745b80c0bdf8f124b679580c3baaecd9ea93278ffc"
+    },
+    "analyticsservice/python/endpoint/SubstreamAnalyticsResultSink/sink": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "b55d54fc999cea6fe746946c2f73297ff1e1f61012aef6e4a3823d756b83eee7"
+    },
+    "analyticsservice/python/joinanalytics/JoinOrderPaymentAnalytics/operator": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "518508cfac42e6d1c4675081dad5037a59d2641e9e006874d390fbe96cd340a8"
+    },
+    "analyticsservice/python/joinanalytics/KeyOrdersForJoin/operator": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "c9d8644e6081be4612b7943f57384cc954fd425f3d773112597d3c254bf22659"
+    },
+    "analyticsservice/python/joinanalytics/KeyPaymentsForJoin/operator": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "cff6996dd0d6f7f04a501755d3250b0ef1a7169f83e8d25693d0ed53e004cddf"
+    },
+    "analyticsservice/python/multijoinanalytics/KeyOrdersForMultiJoin/operator": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "2d4db627d162c864e5bb5dfbc40e351dad3cf4ff84e2d7d777db27850b237065"
+    },
+    "analyticsservice/python/multijoinanalytics/KeyPaymentsForMultiJoin/operator": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "8b665c24a42a328c03a11d954303014671b391f619415ed4504224c8fe32ccd7"
+    },
+    "analyticsservice/python/multijoinanalytics/KeyShipmentsForMultiJoin/operator": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "9d0cfe02f9826592b69230c4040fe856a5bca3e5bd699d531acc9f7121c9f097"
+    },
+    "analyticsservice/python/multijoinanalytics/MultiJoinAnalyticsEvents/operator": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "b6c7f8ca049ebd0252840fb8b1fe61d9f405b3a3c9601d94473b3f0fea110185"
+    },
+    "analyticsservice/python/multijoinanalytics/RouteAnalyticsResult/operator": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "add081fe46942643c998ca7492f7cb17d091269d6f88dad0adfe48124d01b4ac"
+    },
+    "analyticsservice/python/substreamanalytics/BuildSubstreamAnalyticsResult/operator": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "18fdd4b75a78052c7fac6430a688a51309789fd7a75283a198a571d13044fe8c"
+    },
+    "analyticsservice/python/substreamanalytics/InvokeAnalyticsSubstream/operator": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "81445e627d8b2756b4682746b2cf6af2f287873d4f09d2e7a849db3d3173c5fd"
+    },
+    "automationservice/python/activity/ActivityJobEndpointSink/sink": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "c130a4686c51ae5931c996e6fbbb79846c17d21d7eca6a69c2e058b3be338ac7"
+    },
+    "automationservice/python/activity/ActivityJobEndpointSource/source": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "5446770b7315e24b78effb465eb8bb10d4ebc2c968789e5d8d1a1e7e8f44624a"
+    },
+    "automationservice/python/activity/FanoutActivityAEndpointSink/sink": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "7a77a737eea1c4dd325fa8076722b3dfe31f83a25adf23954d6fee87f2dd60a4"
+    },
+    "automationservice/python/activity/FanoutActivityAEndpointSource/source": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "d8b26b467e92f4b54380c3441a6ccefd7c357a875749f456a80aa923cf3f58c2"
+    },
+    "automationservice/python/activity/FanoutActivityBEndpointSink/sink": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "0c07437632331e06e8d6fe6c5a4c4796c35417870e4fac3fe599cc1a8ab985f4"
+    },
+    "automationservice/python/activity/FanoutActivityBEndpointSource/source": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "e2ce09d448bf9f92dbf873090fcf9989559fc4fba08b0055122b65259612acbb"
+    },
+    "automationservice/python/activity/FanoutActivityCEndpointSink/sink": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "452818de7a538ed32f51312c2d67ee53a77c03e7a459c05eb1afc056e069dedc"
+    },
+    "automationservice/python/activity/FanoutActivityCEndpointSource/source": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "86df2a73d39fca82cba5ad816b5833a31612505b604fefec0e5813b5f252ab60"
+    },
+    "automationservice/python/activity/SequentialActivityAEndpointSink/sink": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "d3160c7651a797c7b191340b34b640203fdf5e0995b64ec5aafc17431d817ddc"
+    },
+    "automationservice/python/activity/SequentialActivityAEndpointSource/source": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "4688551aee8621534ad1ae1d2362f130ba4f245424cfadb68e91e93ab06e9305"
+    },
+    "automationservice/python/activity/SequentialActivityBEndpointSink/sink": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "8aec3c99480cfaf5893f857604166bf6f7fab6aea635d7a24e652390755b8e74"
+    },
+    "automationservice/python/activity/SequentialActivityBEndpointSource/source": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "10c2d8d715c5cb0524b318fc3d2610a2c002c6ff57cd1020dd9a7127f41d2a8e"
+    },
+    "automationservice/python/activity/TemporalActivityScheduleSource/source": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "29a693716a100e65e1fdc6a2c7dd3da41b4b0fd6d8535ea220398921e6cb94f9"
+    },
+    "automationservice/python/automation/ActivityPause/operator": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "ff3e9d099a90baca3fd3a8beb11e3b4a6cb4856a5f55c45525c7ad6cd3bd4836"
+    },
+    "automationservice/python/automation/ObserveActivityResult/operator": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "122654fcc2eff6f2826684f63c7657057f875946617267980c76303189835306"
+    },
+    "automationservice/python/automation/ObserveFanoutActivityB/operator": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "dfcd90de176e5d80647b5719068718cee4a69764191b8733b36ca193b0d937e3"
+    },
+    "automationservice/python/automation/ObserveFanoutActivityC/operator": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "64f4a1be7d537a1fd3a1824ce08f48cd74290451d241384f08400e94f6f94b21"
+    },
+    "automationservice/python/automation/ObserveWorkflowResult/operator": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "301b2f730fffd01a7dfe38e1101728d63077faa5f2b314fe53ac0101e2bf8c6f"
+    },
+    "automationservice/python/automation/ProcessActivityJob/operator": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "62969c2e1b0670c04ff94dcc52b0ed17cc0fb85d2281fdefe0cc0d9d817ea0b2"
+    },
+    "automationservice/python/automation/ProcessFanoutActivityA/operator": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "7ce111de3c62f0414106bb39d77c8013121200da1bea082b9a173059e86bb862"
+    },
+    "automationservice/python/automation/ProcessFanoutActivityB/operator": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "1cb82733063ebf2d84cf09f526cc13fb04b32d95c91bb5b595922e6ded90bb3e"
+    },
+    "automationservice/python/automation/ProcessFanoutActivityC/operator": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "aa6b1edefab0a688fad963ac78fc8ae2fe55655a45987fb7e0a42367c8097521"
+    },
+    "automationservice/python/automation/ProcessScheduledActivity/operator": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "4e2df158febe0bb95b7ad6daf2b7c53dbc3deb952dd7c08375411a2760a0681f"
+    },
+    "automationservice/python/automation/ProcessScheduledWorkflow/operator": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "a679ac101bd91f76f741a1800b2d21a06da0b7bbb416f7dca187d5d502bd9ad2"
+    },
+    "automationservice/python/automation/ProcessSequentialActivityA/operator": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "64bf6c8fba9d268ff682e26881aadb2b4c9247c9b99cbed3950a5c676eb4c891"
+    },
+    "automationservice/python/automation/ProcessSequentialActivityB/operator": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "c7d4ee02abfb899d046869e13daeaa3cf0c3f1b19d47266ad2253b44a39c1c3a"
+    },
+    "automationservice/python/automation/ProcessWorkflowJob/operator": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "4fb8aa0be9de31bc10f0e71216981a1ee7b18e6ab7a488194846e901d9050a08"
+    },
+    "automationservice/python/automation/ScheduledActivityPause/operator": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "19623784b765b134bee495f74619ec194a3495a2a47eff44c47947ee2fe7703b"
+    },
+    "automationservice/python/automation/ScheduledWorkflowPause/operator": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "4470a14076fd2cf165281b06a4239f0f217068f9b082077bacc95599eb0bda2b"
+    },
+    "automationservice/python/automation/WorkflowPause/operator": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "b57447a893cd5e1ae563bc1bfa0cec68f8fd5feba73d15a1ffc0a7651f55d851"
+    },
+    "automationservice/python/cron/LocalScheduleSource/source": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "0ef0850ffd0a25d7b84e28a91fd709dd50469f739a635712d9c8195731a69a3b"
+    },
+    "automationservice/python/workflow/FanoutWorkflowJobEndpointSink/sink": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "c81038aea172156cf20bccae0a81fc32379dbb9e242792e963bb61c74f383e27"
+    },
+    "automationservice/python/workflow/FanoutWorkflowJobEndpointSource/source": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "773d1c5a4f664498f1257523f1528b9467c66711a7a67bcbe505390912449053"
+    },
+    "automationservice/python/workflow/TemporalWorkflowScheduleSource/source": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "11cc9a7f231382bb138571fbe763d844e1c090142b57ee920b5dbf45caef5ef8"
+    },
+    "automationservice/python/workflow/WorkflowJobEndpointSink/sink": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "90859682c66ff35860eab928c56d561d00cbb07cdcc0e6c0bf71b905c3e55838"
+    },
+    "automationservice/python/workflow/WorkflowJobEndpointSource/source": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "bb99eaec1d55a545efaa469f178bddbd55d6c3c182ee2935caf5e34c2508f0c7"
+    },
+    "inventoryservice/python/endpoint/ProcessOrderItemSource/source": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "05cd9cc3f267f425de96ec7ce4c612ba710092c277f7ea9a81ed600b3f7306e5"
+    },
+    "inventoryservice/python/inventoryItem/GetInventoryItemData/operator": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "42527d2f01ea2bd4e9a2e497b66696fb4c70ec81c326ffa7f922187297a37b8a"
+    },
+    "inventoryservice/python/inventoryItem/GetInventoryItemError/operator": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "628da0829d75980c4bedf44bf58b8e6fcce97795a85f952efb9f861bb0a010f6"
+    },
+    "orderservice/python/endpoint/OrderProcessedEndpointSink/sink": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "8e59adb20d0adbb8ceb7db2d473922888c0234adea3e7bd74323b525b1d82401"
+    },
+    "orderservice/python/endpoint/ProcessOrderItemSink/sink": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "c19fe3ee7e1103fd65ecd503f880093c63c98b79218e12955de8f44fe5f3a26f"
+    },
+    "orderservice/python/endpoint/ProcessOrderSource/source": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "6726448f95fbb707ed07fda5e336f04aacde9bbe8272460019b17dc2cd028755"
+    },
+    "orderservice/python/order/MapOrderItemResultToOrderState/operator": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "49e344e854d6942532dd7bfab8c8b520c67c26b808a3ecbe88a29b586179c725"
+    },
+    "orderservice/python/order/MapToOrderProcessed/operator": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "bd0b631c93a851ba1eb530d72642a227c83679c17e1d2730b0a33f91973ec37f"
+    },
+    "orderservice/python/order/MapToOrderState/operator": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "845073f5493c99231d015a4c28186f34dbe9b35bf21da862036e622936e93cad"
+    },
+    "orderservice/python/order/ProcessOrderItems/operator": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "2cd95fd83f287b7e09a39dfcf62d8b96df9e0168335cc6592004b0db3d8d5963"
+    },
+    "orderservice/python/order/SoftDeadline/operator": {
+      "commands": [
+        "./scripts/python/typecheck.generated.sh",
+        "./scripts/python/test.generated.sh"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "python-lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "6627c8d02af039c1defccc791de0719febec3be19e3b094c993e2b7f4eec401c",
+      "taskFingerprint": "9628c85014abf1d59da248677c52926f20dfe6941fff2e885d757fe2ed51f4cd"
+    }
+  }
+}

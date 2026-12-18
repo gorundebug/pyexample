@@ -31,9 +31,9 @@ from analytics_service.models.analytics_result import (
 @dataclass(slots=True)
 class ServiceStreams:
     analyze_analytics_substream: transformation.SubStream[AnalyticsEvent, AnalyticsResult] | None = None
-    analytics_schedule: Any = None
     consume_order_processed: Any = None
     count_order_processed: Any = None
+    analytics_schedule: Any = None
     analytics_orders: Any = None
     analytics_payments: Any = None
     analytics_shipments: Any = None
@@ -47,6 +47,9 @@ class ServiceStreams:
     complete_cycle_analytics: Any = None
     continue_cycle_analytics: Any = None
     write_cycle_analytics: Any = None
+    substream_analytics_input: Any = None
+    invoke_analytics_substream: Any = None
+    write_substream_analytics: Any = None
     key_orders_for_join: Any = None
     key_payments_for_join: Any = None
     join_order_payment_analytics: Any = None
@@ -61,16 +64,13 @@ class ServiceStreams:
     write_high_value_analytics: Any = None
     write_standard_analytics: Any = None
     build_substream_analytics_result: Any = None
-    substream_analytics_input: Any = None
-    invoke_analytics_substream: Any = None
-    write_substream_analytics: Any = None
 
     def init_streams(self, config: Config, environment: Any, functions: ServiceFunctions) -> None:
         named = config.named
         self.cycle_analytics_link = transformation.Link[AnalyticsEvent](named.streams.cycle_analytics_link, environment)
-        self.analytics_schedule = transformation.Input[str, object, Exception](named.streams.analytics_schedule, environment)
         self.consume_order_processed = transformation.Input[OrderProcessed, OrderProcessed, Exception](named.streams.consume_order_processed, environment)
         self.count_order_processed = transformation.Process[OrderProcessed, OrderProcessed, Exception](named.streams.count_order_processed, self.consume_order_processed, functions.count_order_processed)
+        self.analytics_schedule = transformation.Input[str, object, Exception](named.streams.analytics_schedule, environment)
         self.analytics_orders = transformation.Input[AnalyticsEvent, object, Exception](named.streams.analytics_orders, environment)
         self.analytics_payments = transformation.Input[AnalyticsEvent, object, Exception](named.streams.analytics_payments, environment)
         self.analytics_shipments = transformation.Input[AnalyticsEvent, object, Exception](named.streams.analytics_shipments, environment)
@@ -83,6 +83,9 @@ class ServiceStreams:
         self.complete_cycle_analytics = transformation.Filter[AnalyticsEvent](named.streams.complete_cycle_analytics, self.split_cycle_analytics.add_stream(), functions.complete_cycle_analytics)
         self.continue_cycle_analytics = transformation.Filter[AnalyticsEvent](named.streams.continue_cycle_analytics, self.split_cycle_analytics.add_stream(), functions.continue_cycle_analytics)
         self.write_cycle_analytics = transformation.Sink[AnalyticsEvent, Exception](named.streams.write_cycle_analytics, self.complete_cycle_analytics)
+        self.substream_analytics_input = transformation.Input[AnalyticsEvent, object, Exception](named.streams.substream_analytics_input, environment)
+        self.invoke_analytics_substream = transformation.Map[AnalyticsEvent, AnalyticsResult](named.streams.invoke_analytics_substream, self.substream_analytics_input, functions.invoke_analytics_substream)
+        self.write_substream_analytics = transformation.Sink[AnalyticsResult, Exception](named.streams.write_substream_analytics, self.invoke_analytics_substream)
         self.key_orders_for_join = transformation.KeyBy[AnalyticsEvent, str, AnalyticsEvent](named.streams.key_orders_for_join, self.split_analytics_orders.add_stream(), functions.key_orders_for_join)
         self.key_payments_for_join = transformation.KeyBy[AnalyticsEvent, str, AnalyticsEvent](named.streams.key_payments_for_join, self.split_analytics_payments.add_stream(), functions.key_payments_for_join)
         self.join_order_payment_analytics = transformation.Join[str, AnalyticsEvent, AnalyticsEvent, AnalyticsResult](named.streams.join_order_payment_analytics, self.key_orders_for_join, self.key_payments_for_join, functions.join_order_payment_analytics)
@@ -101,9 +104,6 @@ class ServiceStreams:
         self.analyze_analytics_substream = transformation.SubStream[AnalyticsEvent, AnalyticsResult](named.streams.analyze_analytics_substream, environment)
         environment._substreams.analyze_analytics_substream.target = self.analyze_analytics_substream
         self.build_substream_analytics_result = transformation.Map[AnalyticsEvent, AnalyticsResult](named.streams.build_substream_analytics_result, self.analyze_analytics_substream, functions.build_substream_analytics_result)
-        self.substream_analytics_input = transformation.Input[AnalyticsEvent, object, Exception](named.streams.substream_analytics_input, environment)
-        self.invoke_analytics_substream = transformation.Map[AnalyticsEvent, AnalyticsResult](named.streams.invoke_analytics_substream, self.substream_analytics_input, functions.invoke_analytics_substream)
-        self.write_substream_analytics = transformation.Sink[AnalyticsResult, Exception](named.streams.write_substream_analytics, self.invoke_analytics_substream)
 
 
     def build(self) -> None:
