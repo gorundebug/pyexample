@@ -19,7 +19,10 @@ class JoinOrderPaymentAnalytics:
         left_values: list[AnalyticsEvent],
         right_values: list[AnalyticsEvent],
         out: Collect[AnalyticsResult],
+        error: Exception | None,
     ) -> bool:
+        if error is not None:
+            return False
         del stream
         if not left_values or not right_values:
             return False

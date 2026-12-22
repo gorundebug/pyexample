@@ -20,7 +20,10 @@ class MultiJoinAnalyticsEvents:
         key: str,
         values: list[list[Any]],
         out: Collect[AnalyticsResult],
+        error: Exception | None,
     ) -> bool:
+        if error is not None:
+            return False
         del stream
         if len(values) != 3 or any(not group for group in values):
             return False

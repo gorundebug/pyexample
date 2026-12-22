@@ -13,9 +13,9 @@ def test_waits_for_both_sides_and_combines_values() -> None:
         out = AsyncMock()
         orders = [AnalyticsEvent("order-1", 10, "order")]
         payments = [AnalyticsEvent("order-1", 20, "payment")]
-        assert not await function.join(None, "order-1", orders, [], out)
-        assert not await function.join(None, "order-1", [], payments, out)
+        assert not await function.join(None, "order-1", orders, [], out, None)
+        assert not await function.join(None, "order-1", [], payments, out, None)
         out.out.assert_not_awaited()
-        assert await function.join(None, "order-1", orders, payments, out)
+        assert await function.join(None, "order-1", orders, payments, out, None)
         out.out.assert_awaited_once_with(AnalyticsResult("order-1", 30, "join"))
     asyncio.run(run())

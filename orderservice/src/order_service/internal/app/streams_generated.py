@@ -30,6 +30,7 @@ from order_service.models.order_state import (
 @dataclass(slots=True)
 class ServiceStreams:
     process_order: Any = None
+    convert_order: Any = None
     split_pipeline: Any = None
     process_order_items: Any = None
     process_order_item: Any = None
@@ -45,7 +46,8 @@ class ServiceStreams:
     def init_streams(self, config: Config, environment: Any, functions: ServiceFunctions) -> None:
         named = config.named
         self.process_order = transformation.Input[Order, OrderState, Exception](named.streams.process_order, environment)
-        self.split_pipeline = transformation.Split[Order](named.streams.split_pipeline, self.process_order)
+        self.convert_order = transformation.Convert[Order, Order](named.streams.convert_order, self.process_order, lambda value: value)
+        self.split_pipeline = transformation.Split[Order](named.streams.split_pipeline, self.convert_order)
         self.process_order_items = transformation.FlatMap[Order, OrderItem](named.streams.process_order_items, self.split_pipeline.add_stream(), functions.process_order_items)
         self.process_order_item = transformation.SinkWithResult[OrderItem, OrderItemResult, OrderState](named.streams.process_order_item, self.process_order_items)
         self.process_order_item_error = self.process_order_item.error_stream
