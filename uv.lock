@@ -244,7 +244,7 @@ wheels = [
 
 [[package]]
 name = "analytics-service"
-version = "0.2.203"
+version = "0.2.204"
 source = { editable = "analyticsservice" }
 dependencies = [
     { name = "aiokafka" },
@@ -269,7 +269,7 @@ requires-dist = [
     { name = "apscheduler", specifier = "==3.11.3" },
     { name = "model", editable = "model_python" },
     { name = "pydantic", specifier = ">=2.9.2" },
-    { name = "pyservicelib-gorundebug", git = "https://github.com/gorundebug/pyservicelib.git?tag=v0.2.203" },
+    { name = "pyservicelib-gorundebug", git = "https://github.com/gorundebug/pyservicelib.git?tag=v0.2.204" },
 ]
 
 [package.metadata.requires-dev]
@@ -447,7 +447,7 @@ wheels = [
 
 [[package]]
 name = "automation-service"
-version = "0.2.203"
+version = "0.2.204"
 source = { editable = "automationservice" }
 dependencies = [
     { name = "apscheduler" },
@@ -471,7 +471,7 @@ requires-dist = [
     { name = "apscheduler", specifier = "==3.11.3" },
     { name = "model", editable = "model_python" },
     { name = "pydantic", specifier = ">=2.9.2" },
-    { name = "pyservicelib-gorundebug", git = "https://github.com/gorundebug/pyservicelib.git?tag=v0.2.203" },
+    { name = "pyservicelib-gorundebug", git = "https://github.com/gorundebug/pyservicelib.git?tag=v0.2.204" },
     { name = "temporalio", specifier = "==1.31.0" },
 ]
 
@@ -970,7 +970,7 @@ wheels = [
 
 [[package]]
 name = "inventory-service"
-version = "0.2.203"
+version = "0.2.204"
 source = { editable = "inventoryservice" }
 dependencies = [
     { name = "grpcio" },
@@ -997,7 +997,7 @@ requires-dist = [
     { name = "model", editable = "model_python" },
     { name = "protobuf", specifier = ">=6.31.1" },
     { name = "pydantic", specifier = ">=2.9.2" },
-    { name = "pyservicelib-gorundebug", git = "https://github.com/gorundebug/pyservicelib.git?tag=v0.2.203" },
+    { name = "pyservicelib-gorundebug", git = "https://github.com/gorundebug/pyservicelib.git?tag=v0.2.204" },
 ]
 
 [package.metadata.requires-dev]
@@ -1011,7 +1011,7 @@ dev = [
 
 [[package]]
 name = "inventory-service-api"
-version = "0.2.203"
+version = "0.2.204"
 source = { editable = "inventory_service_api" }
 dependencies = [
     { name = "grpcio" },
@@ -1188,7 +1188,7 @@ wheels = [
 
 [[package]]
 name = "model"
-version = "0.2.203"
+version = "0.2.204"
 source = { editable = "model_python" }
 
 [package.metadata]
@@ -1485,7 +1485,7 @@ wheels = [
 
 [[package]]
 name = "order-service"
-version = "0.2.203"
+version = "0.2.204"
 source = { editable = "orderservice" }
 dependencies = [
     { name = "aiokafka" },
@@ -1516,7 +1516,7 @@ requires-dist = [
     { name = "order-service-api", editable = "order_service_api" },
     { name = "protobuf", specifier = ">=6.31.1" },
     { name = "pydantic", specifier = ">=2.9.2" },
-    { name = "pyservicelib-gorundebug", git = "https://github.com/gorundebug/pyservicelib.git?tag=v0.2.203" },
+    { name = "pyservicelib-gorundebug", git = "https://github.com/gorundebug/pyservicelib.git?tag=v0.2.204" },
 ]
 
 [package.metadata.requires-dev]
@@ -1530,7 +1530,7 @@ dev = [
 
 [[package]]
 name = "order-service-api"
-version = "0.2.203"
+version = "0.2.204"
 source = { editable = "order_service_api" }
 dependencies = [
     { name = "pydantic" },
@@ -1875,8 +1875,8 @@ wheels = [
 
 [[package]]
 name = "pyservicelib-gorundebug"
-version = "0.2.203"
-source = { git = "https://github.com/gorundebug/pyservicelib.git?tag=v0.2.203#31b0e7e59732be680aed511214d8f925d5e91ca2" }
+version = "0.2.204"
+source = { git = "https://github.com/gorundebug/pyservicelib.git?tag=v0.2.204#c968ee27c1a0fd73c2471a24cda4833c9574b4c7" }
 dependencies = [
     { name = "aerospike" },
     { name = "aiobotocore" },
