@@ -24,7 +24,7 @@ from pyservicelib_gorundebug.api.models.log_level import LogLevel
 from pyservicelib_gorundebug.api.models.kubernetes_workload_type import (
     KubernetesWorkloadType,
 )
-from pyservicelib_gorundebug.api.models.process_pattern import ProcessPattern
+from pyservicelib_gorundebug.api.models.visual_style import VisualStyle
 from pyservicelib_gorundebug.api.models.schedule_missed_run_policy import (
     ScheduleMissedRunPolicy,
 )
