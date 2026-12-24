@@ -1,0 +1,5 @@
+# Review: review
+
+- [x] SA-GRAPH-002 — `automationService/sequentialActivityA` — ok — `graph/example.generated.yaml:1242` "sequentialActivityA:" / `graph/example.generated.yaml:1247` "type: Input" / `graph/example.generated.yaml:1244` "endpoint: sequentialActivityA" — `subject:719a13ce1e68 rule:2e78dd3a737a`
+- [x] SA-EFFECT-001 — `automationService/sequentialActivityA/consumeSequentialActivityA` — ok — `graph/example.generated.yaml:332` "temporalExecutionType: Activity" / `automationservice/src/automation_service/internal/functions/activity/sequential_activity_a_endpoint_source.py:22` "await sc.collect(value)" — `subject:19199e5bca18 rule:a23fdf0f101d`
+- [x] SA-MODEL-005 — `automationService/sequentialActivityA/consumeSequentialActivityA` — ok — `graph/example.generated.yaml:332` "temporalExecutionType: Activity" / `graph/example.generated.yaml:324` "maximumAttempts: 3" / `graph/example.generated.yaml:331` "taskQueue: automation-activity-jobs" / `graph/example.generated.yaml:317` "activityStartToCloseTimeout: 30000" — `subject:ee194edc52d3 rule:58d502fc37f2`

@@ -1,0 +1,5 @@
+# Review: review
+
+- [x] SA-GRAPH-002 — `automationService/fanOutActivityB` — ok — `graph/example.generated.yaml:1098` "fanOutActivityB:" / `graph/example.generated.yaml:1103` "type: Input" / `graph/example.generated.yaml:1100` "endpoint: fanOutActivityB" — `subject:858598a90983 rule:2e78dd3a737a`
+- [x] SA-EFFECT-001 — `automationService/fanOutActivityB/consumeFanOutActivityB` — ok — `graph/example.generated.yaml:273` "temporalExecutionType: Activity" / `automationservice/src/automation_service/internal/functions/activity/fanout_activity_b_endpoint_source.py:22` "await sc.collect(value)" — `subject:89777be19d7b rule:a23fdf0f101d`
+- [x] SA-MODEL-005 — `automationService/fanOutActivityB/consumeFanOutActivityB` — ok — `graph/example.generated.yaml:273` "temporalExecutionType: Activity" / `graph/example.generated.yaml:265` "maximumAttempts: 3" / `graph/example.generated.yaml:272` "taskQueue: automation-activity-jobs" / `graph/example.generated.yaml:258` "activityStartToCloseTimeout: 30000" — `subject:9fb7384a741a rule:58d502fc37f2`

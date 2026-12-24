@@ -17,6 +17,7 @@ from pyservicelib_gorundebug.api.models.environment import Environment
 from pyservicelib_gorundebug.api.models.grpc_method_type import GrpcMethodType
 from pyservicelib_gorundebug.api.models.http_method_type import HTTPMethodType
 from pyservicelib_gorundebug.api.models.join_storage_type import JoinStorageType
+from pyservicelib_gorundebug.runtime.config.join_storage_types import JoinStorageGroup
 from pyservicelib_gorundebug.api.models.join_type import JoinType
 from pyservicelib_gorundebug.api.models.kafka_sasl_mechanism import KafkaSaslMechanism
 from pyservicelib_gorundebug.api.models.kafka_security_protocol import KafkaSecurityProtocol
