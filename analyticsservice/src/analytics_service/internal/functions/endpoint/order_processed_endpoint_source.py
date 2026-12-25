@@ -59,12 +59,16 @@ class OrderProcessedEndpointSource:
         payload = json.loads((message.value or b"").decode())
         value = OrderProcessed(
             order_id=payload["order_id"],
+            event_id=payload["event_id"],
             status=payload["status"],
             processed_at=datetime.fromisoformat(payload["processed_at"]),
             total_items=int(payload["total_items"]),
             confirmed_items=int(payload["confirmed_items"]),
             failure_reason=payload.get("failure_reason", ""),
         )
+
+        if not value.event_id:
+            raise ValueError("order processed event ID is required")
 
         def on_result(
             sc: StreamContext[OrderProcessed, OrderProcessed, Exception],
@@ -77,7 +81,7 @@ class OrderProcessedEndpointSource:
             result_ctx.done()
             return True
 
-        result_ctx.set_result_callback(value.order_id, on_result)
+        result_ctx.set_result_callback(value.event_id, on_result)
         await sc.collect(value)
 
     def get_message_id(
@@ -87,7 +91,7 @@ class OrderProcessedEndpointSource:
         value: OrderProcessed,
     ) -> str:
         del sc, handler_state
-        return value.order_id
+        return value.event_id
 
     async def end_request(
         self,

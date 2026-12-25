@@ -78,6 +78,7 @@ class ProcessOrderSource:
         order_id = data.request.headers.get("X-Request-ID") or str(uuid4())
         items: list[OrderItem] = []
         total_amount = 0.0
+        item_ids: set[str] = set()
         for raw_item in raw_items:
             if not isinstance(raw_item, dict):
                 raise web.HTTPBadRequest(text="each item must be an object\n")
@@ -85,9 +86,13 @@ class ProcessOrderSource:
             if quantity <= 0:
                 raise web.HTTPBadRequest(text="all quantities must be positive\n")
             unit_price = float(_field(raw_item, "unitPrice", "unit_price", default=0.0))
+            item_id = str(_field(raw_item, "itemId", "item_id"))
+            if not item_id or item_id in item_ids:
+                raise web.HTTPBadRequest(text="item IDs must be nonempty and unique\n")
+            item_ids.add(item_id)
             item = OrderItem(
                 order_id=order_id,
-                item_id=str(_field(raw_item, "itemId", "item_id")),
+                item_id=item_id,
                 sku=str(_field(raw_item, "sku")),
                 quantity=quantity,
                 unit_price=unit_price,
@@ -147,7 +152,7 @@ class ProcessOrderSource:
                         "available_qty": result.available_qty,
                         "reserved": result.reserved,
                         "status": result.status,
-                        **({"error": result.error} if result.error else {}),
+                        **({"error": "Insufficient stock" if result.status == "OUT_OF_STOCK" else "Order item processing failed"} if result.error else {}),
                     }
                     for result in handler_state.results
                 ]

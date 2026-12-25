@@ -23,9 +23,13 @@ class MapToOrderProcessed:
     ) -> None:
         del stream
         confirmed_items = sum(1 for item in value.confirmed_items if item.reserved)
+        kind = "timeout" if value.status == "TIMED_OUT" else "items"
+        parts = [value.order_id, kind, *sorted(item.item_id for item in value.confirmed_items)]
+        event_id = "".join(f"{len(part.encode('utf-8'))}:{part}" for part in parts)
         await out.out(
             OrderProcessed(
                 order_id=value.order_id,
+                event_id=event_id,
                 status=value.status,
                 # Go forwards the zero time carried by the timeout branch.
                 # Python models it explicitly because datetime has no value-type zero.

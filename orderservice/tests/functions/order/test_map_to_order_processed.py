@@ -33,6 +33,7 @@ def test_map_to_order_processed_converts_final_state() -> None:
 
     assert len(collected) == 1
     assert collected[0].order_id == "order-123"
+    assert collected[0].event_id == "9:order-1235:items6:item-16:item-2"
     assert collected[0].status == "PARTIALLY_CONFIRMED"
     assert collected[0].processed_at == processed_at
     assert collected[0].total_items == 2

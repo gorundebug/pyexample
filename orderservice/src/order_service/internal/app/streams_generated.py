@@ -34,10 +34,10 @@ class ServiceStreams:
     split_pipeline: Any = None
     process_order_items: Any = None
     process_order_item: Any = None
-    process_order_item_error: Any = None
     map_order_item_result_to_order_state: Any = None
     soft_deadline: Any = None
     map_to_order_state: Any = None
+    process_order_item_error: Any = None
     merge_results: Any = None
     split_order_result: Any = None
     map_to_order_processed: Any = None

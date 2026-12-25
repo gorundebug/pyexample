@@ -20,13 +20,18 @@ class CountOrderProcessed:
         err_out: Collect[Exception],
     ) -> None:
         del stream, err_out
-        if value.status == "CONFIRMED":
-            self.successful += 1
-        else:
-            self.unsuccessful += 1
+        if value.event_id not in self._seen:
+            if len(self._seen) == 65536:
+                del self._seen[next(iter(self._seen))]
+            self._seen[value.event_id] = None
+            if value.status == "CONFIRMED":
+                self.successful += 1
+            else:
+                self.unsuccessful += 1
         await out.out(value)
 
     def __init__(self) -> None:
+        self._seen: dict[str, None] = {}
         self.successful = 0
         self.unsuccessful = 0
 

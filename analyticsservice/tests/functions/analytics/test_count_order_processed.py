@@ -12,7 +12,8 @@ def test_counts_confirmed_and_failed_orders_and_forwards_original_values() -> No
         function = CountOrderProcessed()
         out, errors = AsyncMock(), AsyncMock()
         now = datetime(2026, 8, 24, tzinfo=timezone.utc)
-        values = [OrderProcessed("a", "CONFIRMED", now, 1, 1), OrderProcessed("b", "FAILED", now, 1, 0), OrderProcessed("c", "CONFIRMED", now, 1, 1)]
+        values = [OrderProcessed("a", "CONFIRMED", now, 1, 1, event_id="a-1"), OrderProcessed("a", "FAILED", now, 1, 0, event_id="a-2"), OrderProcessed("c", "CONFIRMED", now, 1, 1, event_id="c-1")]
+        values.append(values[0])
         for value in values:
             await function.process(None, value, out, errors)
         assert [call.args[0] for call in out.out.await_args_list] == values

@@ -12,13 +12,13 @@ def test_serializes_order_with_stable_kafka_key() -> None:
     async def run() -> None:
         function = OrderProcessedEndpointSink()
         now = datetime(2026, 8, 24, tzinfo=timezone.utc)
-        value = OrderProcessed("order-1", "CONFIRMED", now, 2, 2)
+        value = OrderProcessed("order-1", "CONFIRMED", now, 2, 2, event_id="event-1")
         message = Mock()
         state = function.begin_request(None)
         assert function.get_stream_id(value) == "order-1"
         await function.consume_message(None, state, value, message)
         assert message.key == b"order-1"
-        assert json.loads(message.value) == dict(order_id="order-1", status="CONFIRMED", processed_at=now.isoformat(), total_items=2, confirmed_items=2, failure_reason="")
+        assert json.loads(message.value) == dict(order_id="order-1", event_id="event-1", status="CONFIRMED", processed_at=now.isoformat(), total_items=2, confirmed_items=2, failure_reason="")
         message.send.assert_called_once()
         await function.end_request(None, None, state)
     asyncio.run(run())

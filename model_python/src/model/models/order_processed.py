@@ -13,3 +13,4 @@ class OrderProcessed:
     total_items: int
     confirmed_items: int
     failure_reason: str = ""
+    event_id: str = ""
