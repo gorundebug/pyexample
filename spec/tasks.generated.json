@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatorVersion": "0.2.208",
+  "generatorVersion": "0.2.209",
   "project": "Example",
   "services": [
     {
@@ -8032,7 +8032,7 @@
       "implementation": "inventoryservice/src/inventory_service/internal/functions/endpoint/process_order_item_source.py",
       "test": "inventoryservice/tests/functions/endpoint/test_process_order_item_source.py",
       "maker": "make_process_order_item_source",
-      "document": "# Task: `ProcessOrderItemSource`\n\n\u003e Rules: [`spec/rules.md`](../../rules.md)\n\nPaths and commands below are relative to the generated project root.\n\n| Field | Value |\n|-------|-------|\n| Language | `Python` |\n| Kind | `grpc-source` |\n| File | `inventoryservice/src/inventory_service/internal/functions/endpoint/process_order_item_source.py` |\n| Test | `inventoryservice/tests/functions/endpoint/test_process_order_item_source.py` |\n| Service | `Inventory Service` |\n\n\n## Behaviour\n\nReserve inventory for one order item using its order ID, item ID, SKU, and quantity.\nReturn the available quantity, reservation outcome, and status. The caller combines this response with the original identity, requested quantity, and unit price.\nIf the inventory call fails, the caller returns a non-reserved PROCESSING_ERROR result with the failure message.\n\n\n\n## External contract\n\n| Field | Value |\n|-------|-------|\n| Format | `proto` |\n| Request | `ProcessOrderItemRequest` |\n| Response | `ProcessOrderItemResponse` |\n\n\n## Stream types\n- Emits into graph: `OrderItem` — `model_python/src/model/models/order_item.py`\n- Receives graph result: `OrderItemResult` — `model_python/src/model/models/order_item_result.py`\n\n## Checklist\n\n- [ ] Read `servicegen://authoring/endpoint-handlers` for the `grpc-source` task before implementation\n- [ ] Read [`spec/rules.md`](../../rules.md), especially the `Python` section\n- [ ] Open `inventoryservice/src/inventory_service/internal/functions/endpoint/process_order_item_source.py` and preserve its generated contract\n- [ ] Inspect emitted message type `OrderItem` in `model_python/src/model/models/order_item.py`\n- [ ] Inspect graph result type `OrderItemResult` in `model_python/src/model/models/order_item_result.py`\n- [ ] Implement every generated async method and remove `NotImplementedError`\n- [ ] Run `./scripts/python/typecheck.generated.sh`\n- [ ] Run `./scripts/python/test.generated.sh`\n- [ ] Implement meaningful assertions in `inventoryservice/tests/functions/endpoint/test_process_order_item_source.py`\n- [ ] Verify the endpoint/result lifecycle, including completion and error paths\n- [ ] Re-read this checklist\n- [ ] Answer the current review units via `make architecture-check ARCHITECTURE_CHECK_ARGS=\"--review-queue --task inventoryservice/python/endpoint/ProcessOrderItemSource/source\"` and record answers through the checker (task ledger `review-endpoint.ProcessOrderItemSource.md`, model ledgers per subject)\n- [ ] Append to `spec/progress.md`: `- [x] inventoryservice/inventory_item/task-endpoint.ProcessOrderItemSource.md — ProcessOrderItemSource — Python — done`",
+      "document": "# Task: `ProcessOrderItemSource`\n\n\u003e Rules: [`spec/rules.md`](../../rules.md)\n\nPaths and commands below are relative to the generated project root.\n\n| Field | Value |\n|-------|-------|\n| Language | `Python` |\n| Kind | `grpc-source` |\n| File | `inventoryservice/src/inventory_service/internal/functions/endpoint/process_order_item_source.py` |\n| Test | `inventoryservice/tests/functions/endpoint/test_process_order_item_source.py` |\n| Service | `Inventory Service` |\n\n\n## Behaviour\n\nReserve inventory for one order item using its order ID, item ID, SKU, and quantity.\nReturn the available quantity, reservation outcome, and status. The caller combines this response with the original identity, requested quantity, and unit price.\nIf the inventory call fails, the caller returns a non-reserved PROCESSING_ERROR result with the failure message.\n\n\n\n## External contract\n\n| Field | Value |\n|-------|-------|\n| Format | `proto` |\n| Request | `ProcessOrderItemRequest` |\n| Response | `ProcessOrderItemResponse` |\n\n\n\n## Call example\n\nComplete this command so that it can be copied and run from the project root while the project is running.\nReplace `TODO_REQUEST` and every `{parameter}` with valid values, run the command and\nreplace `TODO_RESPONSE` with the response you received.\n\n```bash\ngrpcurl -plaintext \\\n  -import-path 'inventory_service_api' -proto 'proto/inventoryserviceapi/inventoryserviceapi.generated.proto' \\\n  -d 'TODO_REQUEST' \\\n  'localhost:9202' 'inventoryserviceapi.InventoryServiceApi/ProcessOrderItem'\n```\n\nResponse:\n\n```text\nTODO_RESPONSE\n```\n\n## Stream types\n- Emits into graph: `OrderItem` — `model_python/src/model/models/order_item.py`\n- Receives graph result: `OrderItemResult` — `model_python/src/model/models/order_item_result.py`\n\n## Checklist\n\n- [ ] Read `servicegen://authoring/endpoint-handlers` for the `grpc-source` task before implementation\n- [ ] Read [`spec/rules.md`](../../rules.md), especially the `Python` section\n- [ ] Open `inventoryservice/src/inventory_service/internal/functions/endpoint/process_order_item_source.py` and preserve its generated contract\n- [ ] Inspect emitted message type `OrderItem` in `model_python/src/model/models/order_item.py`\n- [ ] Inspect graph result type `OrderItemResult` in `model_python/src/model/models/order_item_result.py`\n- [ ] Implement every generated async method and remove `NotImplementedError`\n- [ ] Run `./scripts/python/typecheck.generated.sh`\n- [ ] Run `./scripts/python/test.generated.sh`\n- [ ] Implement meaningful assertions in `inventoryservice/tests/functions/endpoint/test_process_order_item_source.py`\n- [ ] Verify the endpoint/result lifecycle, including completion and error paths\n- [ ] Start the project, run the command from `Call example` and record the response there\n- [ ] Re-read this checklist\n- [ ] Answer the current review units via `make architecture-check ARCHITECTURE_CHECK_ARGS=\"--review-queue --task inventoryservice/python/endpoint/ProcessOrderItemSource/source\"` and record answers through the checker (task ledger `review-endpoint.ProcessOrderItemSource.md`, model ledgers per subject)\n- [ ] Append to `spec/progress.md`: `- [x] inventoryservice/inventory_item/task-endpoint.ProcessOrderItemSource.md — ProcessOrderItemSource — Python — done`",
       "commands": [
         "./scripts/python/typecheck.generated.sh",
         "./scripts/python/test.generated.sh"
@@ -8135,7 +8135,7 @@
       "implementation": "orderservice/src/order_service/internal/functions/endpoint/process_order_source.py",
       "test": "orderservice/tests/functions/endpoint/test_process_order_source.py",
       "maker": "make_process_order_source",
-      "document": "# Task: `ProcessOrderSource`\n\n\u003e Rules: [`spec/rules.md`](../../rules.md)\n\nPaths and commands below are relative to the generated project root.\n\n| Field | Value |\n|-------|-------|\n| Language | `Python` |\n| Kind | `http-source` |\n| File | `orderservice/src/order_service/internal/functions/endpoint/process_order_source.py` |\n| Test | `orderservice/tests/functions/endpoint/test_process_order_source.py` |\n| Service | `Order Service` |\n\n\n## Behaviour\n\nAccept orders with at least one item, unique nonempty item IDs and positive quantities; reject malformed or invalid requests as client errors.\nRedact internal failure details in public item responses.\nReuse X-Request-ID when supplied, otherwise generate an order ID. Preserve customer, item, price, and X-Trace data, and apply the configured timeout of five seconds by default.\nReturn one response per order. When all items finish, use CONFIRMED only if every item was reserved; otherwise use PARTIALLY_CONFIRMED. If the deadline wins, return TIMED_OUT with the item results received so far.\nCalculate the total from processed item prices, falling back to the submitted total when no item result arrived, and include individual item failures in the response.\n\n\n\n## External contract\n\n| Field | Value |\n|-------|-------|\n| Format | `openapi` |\n| Request | `object` |\n| Response | `object` |\n\n\n## Stream types\n- Emits into graph: `Order` — `orderservice/src/order_service/models/order.py`\n- Receives graph result: `OrderState` — `orderservice/src/order_service/models/order_state.py`\n\n## Checklist\n\n- [ ] Read `servicegen://authoring/endpoint-handlers` for the `http-source` task before implementation\n- [ ] Read [`spec/rules.md`](../../rules.md), especially the `Python` section\n- [ ] Open `orderservice/src/order_service/internal/functions/endpoint/process_order_source.py` and preserve its generated contract\n- [ ] Inspect emitted message type `Order` in `orderservice/src/order_service/models/order.py`\n- [ ] Inspect graph result type `OrderState` in `orderservice/src/order_service/models/order_state.py`\n- [ ] Implement every generated async method and remove `NotImplementedError`\n- [ ] Run `./scripts/python/typecheck.generated.sh`\n- [ ] Run `./scripts/python/test.generated.sh`\n- [ ] Implement meaningful assertions in `orderservice/tests/functions/endpoint/test_process_order_source.py`\n- [ ] Verify the endpoint/result lifecycle, including completion and error paths\n- [ ] Re-read this checklist\n- [ ] Answer the current review units via `make architecture-check ARCHITECTURE_CHECK_ARGS=\"--review-queue --task orderservice/python/endpoint/ProcessOrderSource/source\"` and record answers through the checker (task ledger `review-endpoint.ProcessOrderSource.md`, model ledgers per subject)\n- [ ] Append to `spec/progress.md`: `- [x] orderservice/order/task-endpoint.ProcessOrderSource.md — ProcessOrderSource — Python — done`",
+      "document": "# Task: `ProcessOrderSource`\n\n\u003e Rules: [`spec/rules.md`](../../rules.md)\n\nPaths and commands below are relative to the generated project root.\n\n| Field | Value |\n|-------|-------|\n| Language | `Python` |\n| Kind | `http-source` |\n| File | `orderservice/src/order_service/internal/functions/endpoint/process_order_source.py` |\n| Test | `orderservice/tests/functions/endpoint/test_process_order_source.py` |\n| Service | `Order Service` |\n\n\n## Behaviour\n\nAccept orders with at least one item, unique nonempty item IDs and positive quantities; reject malformed or invalid requests as client errors.\nRedact internal failure details in public item responses.\nReuse X-Request-ID when supplied, otherwise generate an order ID. Preserve customer, item, price, and X-Trace data, and apply the configured timeout of five seconds by default.\nReturn one response per order. When all items finish, use CONFIRMED only if every item was reserved; otherwise use PARTIALLY_CONFIRMED. If the deadline wins, return TIMED_OUT with the item results received so far.\nCalculate the total from processed item prices, falling back to the submitted total when no item result arrived, and include individual item failures in the response.\n\n\n\n## External contract\n\n| Field | Value |\n|-------|-------|\n| Format | `openapi` |\n| Request | `object` |\n| Response | `object` |\n\n\n\n## Call example\n\nComplete this command so that it can be copied and run from the project root while the project is running.\nReplace `TODO_REQUEST` and every `{parameter}` with valid values, run the command and\nreplace `TODO_RESPONSE` with the response you received.\n\n```bash\ncurl --fail-with-body -sS -X POST 'http://localhost:9091/v1/processorder' \\\n  -H 'Content-Type: application/json' \\\n  -d 'TODO_REQUEST'\n```\n\nResponse:\n\n```text\nTODO_RESPONSE\n```\n\n## Stream types\n- Emits into graph: `Order` — `orderservice/src/order_service/models/order.py`\n- Receives graph result: `OrderState` — `orderservice/src/order_service/models/order_state.py`\n\n## Checklist\n\n- [ ] Read `servicegen://authoring/endpoint-handlers` for the `http-source` task before implementation\n- [ ] Read [`spec/rules.md`](../../rules.md), especially the `Python` section\n- [ ] Open `orderservice/src/order_service/internal/functions/endpoint/process_order_source.py` and preserve its generated contract\n- [ ] Inspect emitted message type `Order` in `orderservice/src/order_service/models/order.py`\n- [ ] Inspect graph result type `OrderState` in `orderservice/src/order_service/models/order_state.py`\n- [ ] Implement every generated async method and remove `NotImplementedError`\n- [ ] Run `./scripts/python/typecheck.generated.sh`\n- [ ] Run `./scripts/python/test.generated.sh`\n- [ ] Implement meaningful assertions in `orderservice/tests/functions/endpoint/test_process_order_source.py`\n- [ ] Verify the endpoint/result lifecycle, including completion and error paths\n- [ ] Start the project, run the command from `Call example` and record the response there\n- [ ] Re-read this checklist\n- [ ] Answer the current review units via `make architecture-check ARCHITECTURE_CHECK_ARGS=\"--review-queue --task orderservice/python/endpoint/ProcessOrderSource/source\"` and record answers through the checker (task ledger `review-endpoint.ProcessOrderSource.md`, model ledgers per subject)\n- [ ] Append to `spec/progress.md`: `- [x] orderservice/order/task-endpoint.ProcessOrderSource.md — ProcessOrderSource — Python — done`",
       "commands": [
         "./scripts/python/typecheck.generated.sh",
         "./scripts/python/test.generated.sh"
@@ -8548,7 +8548,7 @@
       "name": "go/gocron",
       "default": true,
       "requirements": [
-        "github.com/gorundebug/servicelib==v0.2.208"
+        "github.com/gorundebug/servicelib==v0.2.209"
       ]
     },
     {
@@ -8557,7 +8557,7 @@
       "name": "function",
       "default": true,
       "requirements": [
-        "github.com/gorundebug/servicelib==v0.2.208"
+        "github.com/gorundebug/servicelib==v0.2.209"
       ]
     },
     {
@@ -8566,7 +8566,7 @@
       "name": "google/grpc",
       "default": true,
       "requirements": [
-        "github.com/gorundebug/servicelib==v0.2.208"
+        "github.com/gorundebug/servicelib==v0.2.209"
       ]
     },
     {
@@ -8575,7 +8575,7 @@
       "name": "net/http",
       "default": true,
       "requirements": [
-        "github.com/gorundebug/servicelib==v0.2.208"
+        "github.com/gorundebug/servicelib==v0.2.209"
       ]
     },
     {
@@ -8584,7 +8584,7 @@
       "name": "nats.go",
       "default": true,
       "requirements": [
-        "github.com/gorundebug/servicelib==v0.2.208",
+        "github.com/gorundebug/servicelib==v0.2.209",
         "github.com/nats-io/nats.go==v1.54.0"
       ]
     },
@@ -8594,7 +8594,7 @@
       "name": "IBM/Sarama",
       "default": true,
       "requirements": [
-        "github.com/gorundebug/servicelib==v0.2.208"
+        "github.com/gorundebug/servicelib==v0.2.209"
       ]
     },
     {
@@ -8603,7 +8603,7 @@
       "name": "nats.go",
       "default": true,
       "requirements": [
-        "github.com/gorundebug/servicelib==v0.2.208",
+        "github.com/gorundebug/servicelib==v0.2.209",
         "github.com/nats-io/nats.go==v1.54.0"
       ]
     },
@@ -8613,7 +8613,7 @@
       "name": "go/bun",
       "default": true,
       "requirements": [
-        "github.com/gorundebug/servicelib==v0.2.208",
+        "github.com/gorundebug/servicelib==v0.2.209",
         "github.com/uptrace/bun==v1.3.0"
       ]
     },
@@ -8623,7 +8623,7 @@
       "name": "pulsar-client-go",
       "default": true,
       "requirements": [
-        "github.com/gorundebug/servicelib==v0.2.208",
+        "github.com/gorundebug/servicelib==v0.2.209",
         "github.com/apache/pulsar-client-go==v0.21.0"
       ]
     },
@@ -8633,7 +8633,7 @@
       "name": "rabbitmq-amqp-go-client",
       "default": true,
       "requirements": [
-        "github.com/gorundebug/servicelib==v0.2.208",
+        "github.com/gorundebug/servicelib==v0.2.209",
         "github.com/rabbitmq/rabbitmq-amqp-go-client==v1.4.0"
       ]
     },
@@ -8643,7 +8643,7 @@
       "name": "go-redis",
       "default": true,
       "requirements": [
-        "github.com/gorundebug/servicelib==v0.2.208",
+        "github.com/gorundebug/servicelib==v0.2.209",
         "github.com/redis/go-redis/v9==v9.23.0"
       ]
     },
@@ -8653,7 +8653,7 @@
       "name": "go/aws",
       "default": true,
       "requirements": [
-        "github.com/gorundebug/servicelib==v0.2.208",
+        "github.com/gorundebug/servicelib==v0.2.209",
         "github.com/aws/aws-sdk-go-v2/service/s3==v1.114.3"
       ]
     },
@@ -8663,7 +8663,7 @@
       "name": "temporal/go",
       "default": true,
       "requirements": [
-        "github.com/gorundebug/servicelib==v0.2.208"
+        "github.com/gorundebug/servicelib==v0.2.209"
       ]
     },
     {
