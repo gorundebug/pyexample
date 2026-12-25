@@ -18,9 +18,6 @@ from model.models.order_processed import OrderProcessed
 class OrderProcessedEndpointSink:
     """Publish the OrderProcessed event produced by MapToOrderProcessed."""
 
-    def get_stream_id(self, value: OrderProcessed) -> str:
-        return value.order_id
-
     def begin_request(self, stream: Stream) -> None:
         del stream
         return None

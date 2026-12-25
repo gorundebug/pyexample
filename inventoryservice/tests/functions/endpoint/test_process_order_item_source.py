@@ -3,6 +3,9 @@
 import asyncio
 from unittest.mock import AsyncMock
 from unittest.mock import Mock
+
+import pytest
+
 from inventory_service_api.generated.proto.inventoryserviceapi.processorderitem.processorderitem_pb2 import ProcessOrderItemRequest, ProcessOrderItemResponse
 from model.models.order_item import OrderItem
 from model.models.order_item_result import OrderItemResult
@@ -25,6 +28,7 @@ def test_maps_request_and_sends_correlated_reservation_result() -> None:
         sender.send.assert_awaited_once_with(ProcessOrderItemResponse(available_qty=3, reserved=True, status="CONFIRMED"))
         function.eof(sc, state)
         await function.end_request(sc, None, state)
-        await function.end_request(sc, RuntimeError("request failed"), state)
+        with pytest.raises(RuntimeError, match="request failed"):
+            await function.end_request(sc, RuntimeError("request failed"), state)
         sender.send.assert_awaited_once()
     asyncio.run(run())

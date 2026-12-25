@@ -11,10 +11,6 @@ from pyservicelib_gorundebug.runtime.common import Collect, TypedSinkStream
 class JoinedAnalyticsSink:
     """Validate and record the result of the two-way analytics join."""
 
-    def get_stream_id(self, ctx: Context, value: AnalyticsResult) -> str:
-        del ctx, value
-        return ""
-
     async def begin_request(
         self,
         ctx: Context,

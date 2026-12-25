@@ -11,10 +11,6 @@ from pyservicelib_gorundebug.runtime.common import Collect, TypedSinkStream
 class CycleAnalyticsResultSink:
     """Validate the terminal event emitted after three passes through the feedback cycle."""
 
-    def get_stream_id(self, ctx: Context, value: AnalyticsEvent) -> str:
-        del ctx, value
-        return ""
-
     async def begin_request(
         self,
         ctx: Context,

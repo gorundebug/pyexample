@@ -11,10 +11,6 @@ from pyservicelib_gorundebug.runtime.common import Collect, TypedSinkStream
 class HighValueAnalyticsSink:
     """Validate and record analytics results routed to the high-value Case branch."""
 
-    def get_stream_id(self, ctx: Context, value: AnalyticsResult) -> str:
-        del ctx, value
-        return ""
-
     async def begin_request(
         self,
         ctx: Context,

@@ -87,7 +87,9 @@ class ProcessOrderItemSource:
         err: Exception | None,
         handler_state: None,
     ) -> None:
-        del sc, err, handler_state
+        del sc, handler_state
+        if err is not None:
+            raise err
 
 
 class ProcessOrderItemSourceDependencies:

@@ -9,10 +9,6 @@ from pyservicelib_gorundebug.runtime.common import Collect, TypedSinkStream
 class SubstreamAnalyticsResultSink:
     """Validate and record the result returned by the service-local SubStream example."""
 
-    def get_stream_id(self, ctx: Context, value: AnalyticsResult) -> str:
-        del ctx, value
-        return ""
-
     async def begin_request(
         self,
         ctx: Context,
