@@ -10,7 +10,11 @@ from model.models.order_processed import OrderProcessed
 
 
 class CountOrderProcessed:
-    """Count successful and unsuccessful orders independently, then return the event unchanged."""
+    """Count recent distinct result events and forward every delivery.
+
+    The instance-local FIFO window retains 65536 identities. Eviction, restart
+    or partition reassignment may recount older events.
+    """
 
     async def process(
         self,
