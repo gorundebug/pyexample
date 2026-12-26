@@ -5,9 +5,12 @@ Standalone generated Python/asyncio service.
 ```bash
 make init            # [host] create the environment and install dependencies
 make build           # [host] build the service wheel
-make test            # [host] run pytest
-make lint            # [host] run mypy and Ruff
-make fmt             # [host] format and apply supported Ruff fixes
+make test            # [Docker] run pytest from copied sources
+make test-host       # [host] run pytest with the local toolchain
+make lint            # [Docker] run mypy and Ruff on copied sources
+make fmt             # [Docker] format and apply supported Ruff fixes
+make lint-host       # [host] run mypy and Ruff with the local toolchain
+make fmt-host        # [host] format with the local toolchain
 make docker-build    # [Docker] build the autonomous runtime image from copied sources
 make docker-up       # [Docker] build and start only this service
 make docker-up-dev   # [Docker] start with this directory mounted read-only

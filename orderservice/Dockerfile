@@ -150,6 +150,27 @@ RUN --mount=type=secret,id=github_token,required=false \
     uv pip install --python /workspace/.venv/bin/python \
       debugpy==1.8.17
 
+# Unit tests run while this stage is built, so a failing test fails the build.
+FROM development AS test
+
+RUN uv run --no-sync pytest tests
+
+FROM development AS lint
+
+RUN uv run --no-sync mypy --package "order_service"
+RUN uv run --no-sync ruff check --force-exclude --exclude generated \
+      --exclude '*generated.py' src tests
+
+FROM development AS lint-fix
+
+RUN touch /tmp/fix-start; status=0; \
+    { uv run --no-sync ruff check --fix --force-exclude --exclude generated --exclude '*generated.py' src tests && uv run --no-sync ruff format --force-exclude --exclude generated --exclude '*generated.py' src tests; } >/tmp/fix.log 2>&1 || status=$?; \
+    echo "$status" >/tmp/fix.status; mkdir -p /fixed; \
+    find . -type f -name '*.py' -newer /tmp/fix-start -not -path '*/node_modules/*' -exec cp --parents {} /fixed \;
+# Running this image writes the corrected files into the project mounted at
+# /source. Files that exist only in the image are left out.
+ENTRYPOINT ["/bin/sh", "-c", "cat /tmp/fix.log; cd /fixed; find . -type f | while IFS= read -r file; do if [ -f \"/source/$file\" ] && ! cmp -s \"$file\" \"/source/$file\"; then cat \"$file\" > \"/source/$file\"; echo \"fixed $file\"; fi; done; exit $(cat /tmp/fix.status)"]
+
 FROM development AS runtime-builder
 
 RUN uv sync --no-dev --no-editable --no-cache

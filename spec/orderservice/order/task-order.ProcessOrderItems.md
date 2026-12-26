@@ -33,8 +33,8 @@ Preserve each item's data and assign the parent order ID.
 - [x] Inspect input type `Order` in `orderservice/src/order_service/models/order.py`
 - [x] Inspect output type `OrderItem` in `model_python/src/model/models/order_item.py`
 - [x] Implement every generated async method and remove `NotImplementedError`
-- [x] Run `./scripts/python/typecheck.generated.sh`
-- [x] Run `./scripts/python/test.generated.sh`
+- [ ] Run `make lint`
+- [ ] Run `make test`
 - [x] Implement meaningful assertions in `orderservice/tests/functions/order/test_process_order_items.py`
 - [x] Re-read this checklist
 - [x] Answer the current review units via `make architecture-check ARCHITECTURE_CHECK_ARGS="--review-queue --task orderservice/python/order/ProcessOrderItems/operator"` and record answers through the checker (task ledger `review-order.ProcessOrderItems.md`, model ledgers per subject)

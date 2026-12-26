@@ -28,8 +28,8 @@ Create an analytics job message identifying the local scheduled firing.
 - [x] Read [`spec/rules.md`](../../rules.md), especially the `Python` section
 - [x] Open `analyticsservice/src/analytics_service/internal/functions/cron/analytics_schedule_source.py` and preserve its generated contract
 - [x] Implement every generated async method and remove `NotImplementedError`
-- [x] Run `./scripts/python/typecheck.generated.sh`
-- [x] Run `./scripts/python/test.generated.sh`
+- [ ] Run `make lint`
+- [ ] Run `make test`
 - [x] Implement meaningful assertions in `analyticsservice/tests/functions/cron/test_analytics_schedule_source.py`
 - [x] Re-read this checklist
 - [x] Answer the current review units via `make architecture-check ARCHITECTURE_CHECK_ARGS="--review-queue --task analyticsservice/python/cron/AnalyticsScheduleSource/source"` and record answers through the checker (task ledger `review-cron.AnalyticsScheduleSource.md`, model ledgers per subject)

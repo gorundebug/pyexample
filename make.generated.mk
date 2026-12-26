@@ -10,7 +10,7 @@ PROJECT_DIR := $(abspath .)
 BIN_DIR := $(PROJECT_DIR)/bin
 TOOLS_DIR := $(PROJECT_DIR)/tools
 GOPRIVATE := github.com
-MODULE_VERSION := v0.2.211
+MODULE_VERSION := v0.2.212
 PUBLISH_SKIP_CI ?= 0
 USE_LOCAL_MODULES ?= 1
 OS := $(shell uname -s)
@@ -46,14 +46,14 @@ export INVENTORY_SERVICE_DEBUG_PORT
 ORDER_SERVICE_DEBUG_PORT ?= 2348
 export ORDER_SERVICE_DEBUG_PORT
 
-DEPENDENCY_DOCKER_TARGETS := $(LANG_DOCKER_BUILD_TARGETS) $(LANG_DOCKER_DEV_BUILD_TARGETS) \
+DEPENDENCY_DOCKER_TARGETS := test lint lint-fix $(LANG_TEST_TARGETS) $(LANG_LINT_TARGETS) $(LANG_LINT_FIX_TARGETS) $(LANG_DOCKER_BUILD_TARGETS) $(LANG_DOCKER_DEV_BUILD_TARGETS) \
 	$(LANG_DOCKER_VERIFY_TARGETS) $(DEBUG_TARGETS) docker-build docker-build-local docker-build-dev docker-up docker-start docker-up-dev docker-bundle-build \
 	grafana-dashboards kubernetes-up kubernetes-build kubernetes-services-up kubernetes-deploy architecture-check
 DEPENDENCY_HOST_TARGETS := $(LANG_HOST_PREP_TARGETS)
 include dependency-proxy.generated.mk
 
 ifneq ($(strip $(DEPENDENCY_PROXY_DIR)),)
-export PYSERVICELIB_SOURCE_CONTEXT ?= $(DEPENDENCY_GIT_MIRROR_DOCKER_BASE)/github.com/gorundebug/pyservicelib.git\#v0.2.211
+export PYSERVICELIB_SOURCE_CONTEXT ?= $(DEPENDENCY_GIT_MIRROR_DOCKER_BASE)/github.com/gorundebug/pyservicelib.git\#v0.2.212
 endif
 
 export DOCKER_TARGET := runtime
@@ -89,14 +89,14 @@ git-init: gen git-push ## Generate, publish repositories, and synchronize depend
 
 build: $(LANG_BUILD_TARGETS) ## [mixed] Build all services using each language backend
 
-test: $(LANG_TEST_TARGETS) ## [mixed] Run all tests using each language backend
+test: $(LANG_TEST_TARGETS) ## [Docker] Run all service tests from copied sources
 
-lint: architecture-check $(LANG_LINT_TARGETS) ## Run architecture checks, language linters and type checks
+lint: architecture-check $(LANG_LINT_TARGETS) ## [Docker] Run architecture checks, language linters and type checks
 
 architecture-check: ## Check modeled code and task progress (ARCHITECTURE_CHECK_ARGS=--help)
 	@bash scripts/architecture-check.generated.sh $(ARCHITECTURE_CHECK_ARGS)
 
-lint-fix: $(LANG_LINT_FIX_TARGETS) ## Auto-fix lint and formatting issues
+lint-fix: $(LANG_LINT_FIX_TARGETS) ## [Docker] Auto-fix lint and formatting issues
 
 fmt: $(LANG_FMT_TARGETS) ## Format all source code
 

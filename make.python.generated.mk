@@ -32,13 +32,13 @@ python-init: python-tools ## Initialize the Python workspace
 python-build: python-tools ## [host] Build all Python workspace packages
 	@for service in $(PYTHON_SERVICES); do $(MAKE) -C "$$service" build USE_LOCAL_MODULES="$(USE_LOCAL_MODULES)" || exit $$?; done
 
-python-test: python-tools ## [host] Run all Python tests
+python-test: ## [Docker] Run all Python tests
 	@for service in $(PYTHON_SERVICES); do $(MAKE) -C "$$service" test USE_LOCAL_MODULES="$(USE_LOCAL_MODULES)" || exit $$?; done
 
-python-lint: python-tools ## Run mypy and Ruff checks
+python-lint: ## [Docker] Run mypy and Ruff checks
 	@for service in $(PYTHON_SERVICES); do $(MAKE) -C "$$service" lint USE_LOCAL_MODULES="$(USE_LOCAL_MODULES)" || exit $$?; done
 
-python-format: python-tools ## Format and auto-fix Python sources
+python-format: ## [Docker] Format and auto-fix Python sources
 	@for service in $(PYTHON_SERVICES); do $(MAKE) -C "$$service" fmt USE_LOCAL_MODULES="$(USE_LOCAL_MODULES)" || exit $$?; done
 
 python-gen: python-tools ## Generate Python protobuf and OpenAPI code

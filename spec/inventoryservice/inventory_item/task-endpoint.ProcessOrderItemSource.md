@@ -62,8 +62,8 @@ TODO_RESPONSE
 - [x] Inspect emitted message type `OrderItem` in `model_python/src/model/models/order_item.py`
 - [x] Inspect graph result type `OrderItemResult` in `model_python/src/model/models/order_item_result.py`
 - [x] Implement every generated async method and remove `NotImplementedError`
-- [x] Run `./scripts/python/typecheck.generated.sh`
-- [x] Run `./scripts/python/test.generated.sh`
+- [ ] Run `make lint`
+- [ ] Run `make test`
 - [x] Implement meaningful assertions in `inventoryservice/tests/functions/endpoint/test_process_order_item_source.py`
 - [x] Verify the endpoint/result lifecycle, including completion and error paths
 - [ ] Start the project, run the command from `Call example` and record the response there

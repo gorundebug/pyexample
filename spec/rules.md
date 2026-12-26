@@ -63,11 +63,16 @@ user-owned extension points.
   replacement context in the middle of a chain.
 - Await collector/sender/result operations. Do not block the event loop with
   synchronous I/O.
+- Never lose the cause of a failure. When you return or raise an error from
+  another call, wrap the original one and say what was being done:
+  `raise OrderLoadError(f"load order {order_id}") from error`.
+  Do not replace it with a new general message, turn it into text, or ignore it.
+  A public response may hide the details, but log the complete error first.
 - Use generated commands:
   - setup and API generation: `./scripts/python/setup.generated.sh`
   - regenerate contracts: `./scripts/python/generate.generated.sh`
-  - strict mypy and Ruff: `./scripts/python/typecheck.generated.sh`
-  - tests: `./scripts/python/test.generated.sh`
+  - strict mypy and Ruff: `make lint`
+  - tests: `make test`
 - Replace `NotImplementedError` only in user-owned function files and implement
   their `tests/functions/test_*.py` files.
 - Do not modify `service_generated.py`, `config_generated.py`, generated

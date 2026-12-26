@@ -8,13 +8,13 @@ STANDALONE_COMPOSE := $(if $(wildcard docker-compose.yml),docker-compose.yml,doc
 # Recursive expansion is intentional: USE_LOCAL_MODULES may replace the
 # individual source contexts below after this list has been declared.
 MODULE_CONTEXT_ARGS =
-PYSERVICELIB_SOURCE_CONTEXT ?= https://github.com/gorundebug/pyservicelib.git\#v0.2.211
+PYSERVICELIB_SOURCE_CONTEXT ?= https://github.com/gorundebug/pyservicelib.git\#v0.2.212
 MODULE_CONTEXT_ARGS += --build-context pyservicelib-source="$(PYSERVICELIB_SOURCE_CONTEXT)"
-INVENTORY_SERVICE_API_SOURCE_CONTEXT ?= https://github.com/gorundebug/pyexample.git\#v0.2.211
+INVENTORY_SERVICE_API_SOURCE_CONTEXT ?= https://github.com/gorundebug/pyexample.git\#v0.2.212
 MODULE_CONTEXT_ARGS += --build-context module-inventory_service_api-source="$(INVENTORY_SERVICE_API_SOURCE_CONTEXT)"
-MODEL_PYTHON_SOURCE_CONTEXT ?= https://github.com/gorundebug/pyexample.git\#v0.2.211
+MODEL_PYTHON_SOURCE_CONTEXT ?= https://github.com/gorundebug/pyexample.git\#v0.2.212
 MODULE_CONTEXT_ARGS += --build-context module-model_python-source="$(MODEL_PYTHON_SOURCE_CONTEXT)"
-ORDER_SERVICE_API_SOURCE_CONTEXT ?= https://github.com/gorundebug/pyexample.git\#v0.2.211
+ORDER_SERVICE_API_SOURCE_CONTEXT ?= https://github.com/gorundebug/pyexample.git\#v0.2.212
 MODULE_CONTEXT_ARGS += --build-context module-order_service_api-source="$(ORDER_SERVICE_API_SOURCE_CONTEXT)"
 # Keep SHELL relative: GNU Make parses an absolute shell path containing spaces as words.
 DEPENDENCY_DOWNLOAD_ENV := $(if $(wildcard dependency-download-env.generated.sh),./dependency-download-env.generated.sh,$(if $(wildcard ../dependency-download-env.generated.sh),../dependency-download-env.generated.sh,/bin/sh))
@@ -22,7 +22,7 @@ SHELL := $(DEPENDENCY_DOWNLOAD_ENV)
 .SHELLFLAGS := -c
 export
 
-DEPENDENCY_DOCKER_TARGETS := docker-build docker-up docker-build-dev docker-up-dev debug
+DEPENDENCY_DOCKER_TARGETS := docker-build docker-up docker-build-dev docker-up-dev debug test lint fmt
 include dependency-proxy.generated.mk
 
 USE_LOCAL_MODULES ?= 0
@@ -38,16 +38,16 @@ endif
 
 ifneq ($(strip $(DEPENDENCY_PROXY_DIR)),)
 ifeq ($(origin PYSERVICELIB_SOURCE_CONTEXT),file)
-PYSERVICELIB_SOURCE_CONTEXT := $(DEPENDENCY_GIT_MIRROR_DOCKER_BASE)/github.com/gorundebug/pyservicelib.git\#v0.2.211
+PYSERVICELIB_SOURCE_CONTEXT := $(DEPENDENCY_GIT_MIRROR_DOCKER_BASE)/github.com/gorundebug/pyservicelib.git\#v0.2.212
 endif
 ifneq ($(strip $(USE_LOCAL_MODULES)),1)
-INVENTORY_SERVICE_API_SOURCE_CONTEXT := $(DEPENDENCY_GIT_MIRROR_DOCKER_BASE)/github.com/gorundebug/pyexample.git\#v0.2.211
-MODEL_PYTHON_SOURCE_CONTEXT := $(DEPENDENCY_GIT_MIRROR_DOCKER_BASE)/github.com/gorundebug/pyexample.git\#v0.2.211
-ORDER_SERVICE_API_SOURCE_CONTEXT := $(DEPENDENCY_GIT_MIRROR_DOCKER_BASE)/github.com/gorundebug/pyexample.git\#v0.2.211
+INVENTORY_SERVICE_API_SOURCE_CONTEXT := $(DEPENDENCY_GIT_MIRROR_DOCKER_BASE)/github.com/gorundebug/pyexample.git\#v0.2.212
+MODEL_PYTHON_SOURCE_CONTEXT := $(DEPENDENCY_GIT_MIRROR_DOCKER_BASE)/github.com/gorundebug/pyexample.git\#v0.2.212
+ORDER_SERVICE_API_SOURCE_CONTEXT := $(DEPENDENCY_GIT_MIRROR_DOCKER_BASE)/github.com/gorundebug/pyexample.git\#v0.2.212
 endif
 endif
 
-.PHONY: init build test lint fmt clean docker-build docker-build-dev docker-up docker-up-dev \
+.PHONY: init build test test-host lint lint-host fmt fmt-host clean docker-build docker-build-dev docker-up docker-up-dev \
 	debug docker-down docker-down-dev docker-clean help
 
 init: ## Create the environment and install service dependencies
@@ -57,15 +57,25 @@ init: ## Create the environment and install service dependencies
 build: init ## [host] Build the service wheel
 	@uv build
 
-test: init ## [host] Run the service tests
+test: ## [Docker] Run the service tests from copied sources
+	@BUILDKIT_PROGRESS=plain $(MAKE) docker-build DOCKER_TARGET=test DOCKER_IMAGE_TAG=test
+
+test-host: init ## [host] Run the service tests with the local toolchain
 	@uv run pytest tests
 
-lint: init ## Run mypy and Ruff checks
+lint: ## [Docker] Run mypy and Ruff checks on copied sources
+	@BUILDKIT_PROGRESS=plain $(MAKE) docker-build DOCKER_TARGET=lint DOCKER_IMAGE_TAG=lint
+
+fmt: ## [Docker] Format and auto-fix the Python sources in this directory
+	@$(MAKE) docker-build DOCKER_TARGET=lint-fix DOCKER_IMAGE_TAG=lint-fix
+	@docker run --rm -v "$(abspath .):/source" "orderservice-python:lint-fix"
+
+lint-host: init ## [host] Run mypy and Ruff with the local toolchain
 	@uv run mypy --package "order_service"
 	@uv run ruff check --force-exclude --exclude generated \
 		--exclude '*generated.py' src tests
 
-fmt: init ## Format and auto-fix Python sources
+fmt-host: init ## [host] Format and auto-fix with the local toolchain
 	@uv run ruff check --fix --force-exclude --exclude generated \
 		--exclude '*generated.py' src tests
 	@uv run ruff format --force-exclude --exclude generated \

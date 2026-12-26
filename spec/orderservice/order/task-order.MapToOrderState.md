@@ -33,8 +33,8 @@ Do not add item results at this stage; results received before the timeout are i
 - [x] Inspect input type `Order` in `orderservice/src/order_service/models/order.py`
 - [x] Inspect output type `OrderState` in `orderservice/src/order_service/models/order_state.py`
 - [x] Implement every generated async method and remove `NotImplementedError`
-- [x] Run `./scripts/python/typecheck.generated.sh`
-- [x] Run `./scripts/python/test.generated.sh`
+- [ ] Run `make lint`
+- [ ] Run `make test`
 - [x] Implement meaningful assertions in `orderservice/tests/functions/order/test_map_to_order_state.py`
 - [x] Re-read this checklist
 - [x] Answer the current review units via `make architecture-check ARCHITECTURE_CHECK_ARGS="--review-queue --task orderservice/python/order/MapToOrderState/operator"` and record answers through the checker (task ledger `review-order.MapToOrderState.md`, model ledgers per subject)

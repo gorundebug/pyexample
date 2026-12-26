@@ -12,9 +12,11 @@ from model.models.order_processed import (
 )
 
 from pyservicelib_gorundebug import transformation
-from pyservicelib_gorundebug.runtime.common import SubStream as CallableSubStream, SubStreamCollector
+from pyservicelib_gorundebug.runtime.common import SubStreamCollector, SubStreamHandle
+from pyservicelib_gorundebug.runtime.config import SubStreamConfig
 from pyservicelib_gorundebug.runtime.datastruct.key_value import KeyValue
 
+from ..config import Config
 from analytics_service.models.analytics_event import (
     AnalyticsEvent,
 )
@@ -29,6 +31,13 @@ from analytics_service.models.analytics_result import (
 @dataclass(slots=True)
 class _SubStreamHandle[T, R]:
     target: transformation.SubStream[T, R] | None = None
+    bound_config: SubStreamConfig | None = None
+
+    @property
+    def config(self) -> SubStreamConfig:
+        if self.bound_config is None:
+            raise RuntimeError("substream configuration is not loaded")
+        return self.bound_config
 
     async def consume(self, value: T, collector: SubStreamCollector[R]) -> None:
         target = self.target
@@ -41,9 +50,12 @@ class _SubStreamHandle[T, R]:
 class ServiceSubStreams:
     analyze_analytics_substream: _SubStreamHandle[AnalyticsEvent, AnalyticsResult] = field(default_factory=lambda: _SubStreamHandle[AnalyticsEvent, AnalyticsResult]())
 
+    def bind_config(self, config: Config) -> None:
+        self.analyze_analytics_substream.bound_config = config.named.streams.analyze_analytics_substream
+
 
 class SubStreamAccessors:
     _substreams: ServiceSubStreams
 
-    def get_analyze_analytics_substream_substream(self) -> CallableSubStream[AnalyticsEvent, AnalyticsResult]:
+    def get_analyze_analytics_substream_substream(self) -> SubStreamHandle[AnalyticsEvent, AnalyticsResult]:
         return self._substreams.analyze_analytics_substream

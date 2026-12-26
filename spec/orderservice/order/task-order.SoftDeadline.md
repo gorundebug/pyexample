@@ -33,8 +33,8 @@ When no request deadline exists, use the configured duration itself. Never wait 
 - [x] Inspect input type `Order` in `orderservice/src/order_service/models/order.py`
 - [x] Inspect output type `Order` in `orderservice/src/order_service/models/order.py`
 - [x] Implement every generated async method and remove `NotImplementedError`
-- [x] Run `./scripts/python/typecheck.generated.sh`
-- [x] Run `./scripts/python/test.generated.sh`
+- [ ] Run `make lint`
+- [ ] Run `make test`
 - [x] Implement meaningful assertions in `orderservice/tests/functions/order/test_soft_deadline.py`
 - [x] Re-read this checklist
 - [x] Answer the current review units via `make architecture-check ARCHITECTURE_CHECK_ARGS="--review-queue --task orderservice/python/order/SoftDeadline/operator"` and record answers through the checker (task ledger `review-order.SoftDeadline.md`, model ledgers per subject)

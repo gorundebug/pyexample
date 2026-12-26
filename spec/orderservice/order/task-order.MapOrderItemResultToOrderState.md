@@ -34,8 +34,8 @@ Record the time when this result is produced.
 - [x] Inspect input type `OrderItemResult` in `model_python/src/model/models/order_item_result.py`
 - [x] Inspect output type `OrderState` in `orderservice/src/order_service/models/order_state.py`
 - [x] Implement every generated async method and remove `NotImplementedError`
-- [x] Run `./scripts/python/typecheck.generated.sh`
-- [x] Run `./scripts/python/test.generated.sh`
+- [ ] Run `make lint`
+- [ ] Run `make test`
 - [x] Implement meaningful assertions in `orderservice/tests/functions/order/test_map_order_item_result_to_order_state.py`
 - [x] Re-read this checklist
 - [x] Answer the current review units via `make architecture-check ARCHITECTURE_CHECK_ARGS="--review-queue --task orderservice/python/order/MapOrderItemResultToOrderState/operator"` and record answers through the checker (task ledger `review-order.MapOrderItemResultToOrderState.md`, model ledgers per subject)

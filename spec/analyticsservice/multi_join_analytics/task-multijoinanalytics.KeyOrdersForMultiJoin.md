@@ -32,8 +32,8 @@ Key the order analytics event for the multi-way join.
 - [x] Inspect input type `AnalyticsEvent` in `analyticsservice/src/analytics_service/models/analytics_event.py`
 - [x] Inspect output type `AnalyticsEvent` in `analyticsservice/src/analytics_service/models/analytics_event.py`
 - [x] Implement every generated async method and remove `NotImplementedError`
-- [x] Run `./scripts/python/typecheck.generated.sh`
-- [x] Run `./scripts/python/test.generated.sh`
+- [ ] Run `make lint`
+- [ ] Run `make test`
 - [x] Implement meaningful assertions in `analyticsservice/tests/functions/multijoinanalytics/test_key_orders_for_multi_join.py`
 - [x] Re-read this checklist
 - [x] Answer the current review units via `make architecture-check ARCHITECTURE_CHECK_ARGS="--review-queue --task analyticsservice/python/multijoinanalytics/KeyOrdersForMultiJoin/operator"` and record answers through the checker (task ledger `review-multijoinanalytics.KeyOrdersForMultiJoin.md`, model ledgers per subject)

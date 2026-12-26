@@ -53,7 +53,7 @@ class ServiceFunctions:
                 raise
     
         maker_calls_0: list[tuple[str, Awaitable[Any]]] = [
-            ("process_inventory_item", invoke_0(lambda: makers.process_inventory_item(maker_context_0, config.named.endpoints.process_order_item, config_listener_environment(environment, "endpoint", config.named.endpoints.process_order_item, config.config.generation)))),
+            ("process_inventory_item", invoke_0(lambda: makers.process_inventory_item(maker_context_0, config.named.endpoints.process_order_item, config_listener_environment(environment, "endpoint", config.named.endpoints.process_order_item, config.config.generation, stream=config.named.streams.process_inventory_item)))),
             ("get_inventory_item_data", invoke_0(lambda: makers.get_inventory_item_data(maker_context_0, config.named.streams.get_inventory_item_data, config_listener_environment(environment, "stream", config.named.streams.get_inventory_item_data, config.config.generation)))),
             ("map_inventory_item_error", invoke_0(lambda: makers.map_inventory_item_error(maker_context_0, config.named.streams.map_inventory_item_error, config_listener_environment(environment, "stream", config.named.streams.map_inventory_item_error, config.config.generation)))),
         ]

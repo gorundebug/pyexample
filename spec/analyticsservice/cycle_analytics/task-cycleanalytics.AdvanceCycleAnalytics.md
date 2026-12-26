@@ -32,8 +32,8 @@ Increment the cycle counter while preserving the analytics event identity.
 - [x] Inspect input type `AnalyticsEvent` in `analyticsservice/src/analytics_service/models/analytics_event.py`
 - [x] Inspect output type `AnalyticsEvent` in `analyticsservice/src/analytics_service/models/analytics_event.py`
 - [x] Implement every generated async method and remove `NotImplementedError`
-- [x] Run `./scripts/python/typecheck.generated.sh`
-- [x] Run `./scripts/python/test.generated.sh`
+- [ ] Run `make lint`
+- [ ] Run `make test`
 - [x] Implement meaningful assertions in `analyticsservice/tests/functions/cycleanalytics/test_advance_cycle_analytics.py`
 - [x] Re-read this checklist
 - [x] Answer the current review units via `make architecture-check ARCHITECTURE_CHECK_ARGS="--review-queue --task analyticsservice/python/cycleanalytics/AdvanceCycleAnalytics/operator"` and record answers through the checker (task ledger `review-cycleanalytics.AdvanceCycleAnalytics.md`, model ledgers per subject)

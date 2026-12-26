@@ -7,6 +7,7 @@ from datetime import timedelta
 from pyservicelib_gorundebug.runtime.context.context import Context
 from pyservicelib_gorundebug.runtime.serviceapp import ServiceApp, run_shutdown_operations
 from pyservicelib_gorundebug.runtime.serde import Serializer
+from pyservicelib_gorundebug.runtime.common import finish_substream_calls
 
 from ..config import Config
 from .makers_generated import ServiceMakers as ServiceMakers
@@ -54,6 +55,7 @@ class GeneratedService(ServiceApp, SubStreamAccessors):
         return cfg
 
     async def _initialize_makers(self, ctx: Context) -> None:
+        self._substreams.bind_config(self._typed_config())
         await self._makers.init_makers(ctx, self.custom_makers_init)
 
     async def initialize_functions(self, ctx: Context) -> None:
@@ -71,6 +73,7 @@ class GeneratedService(ServiceApp, SubStreamAccessors):
         await self.initialize_functions(ctx)
         self._service_streams.init_streams(self._typed_config(), self, self.functions)
         self._service_streams.build()
+        finish_substream_calls(self)
 
     async def bind_transports(self, ctx: Context) -> None:
         await self._endpoints.bind(ctx, self)

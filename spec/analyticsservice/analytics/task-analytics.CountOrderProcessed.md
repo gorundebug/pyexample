@@ -32,8 +32,8 @@ Count successful and unsuccessful order result events using the event ID to reco
 - [x] Inspect input type `OrderProcessed` in `model_python/src/model/models/order_processed.py`
 - [x] Inspect output type `OrderProcessed` in `model_python/src/model/models/order_processed.py`
 - [x] Implement every generated async method and remove `NotImplementedError`
-- [x] Run `./scripts/python/typecheck.generated.sh`
-- [x] Run `./scripts/python/test.generated.sh`
+- [ ] Run `make lint`
+- [ ] Run `make test`
 - [x] Implement meaningful assertions in `analyticsservice/tests/functions/analytics/test_count_order_processed.py`
 - [x] Re-read this checklist
 - [x] Answer the current review units via `make architecture-check ARCHITECTURE_CHECK_ARGS="--review-queue --task analyticsservice/python/analytics/CountOrderProcessed/operator"` and record answers through the checker (task ledger `review-analytics.CountOrderProcessed.md`, model ledgers per subject)
