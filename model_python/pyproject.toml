@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "model"
-version = "0.2.213"
+version = "0.2.214"
 requires-python = ">=3.12"
 dependencies = [
 ]
