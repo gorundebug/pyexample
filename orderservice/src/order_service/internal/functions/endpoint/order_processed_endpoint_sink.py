@@ -1,6 +1,5 @@
 """User-owned function implementation. The generator never overwrites this file."""
 
-
 from dataclasses import asdict
 from datetime import datetime
 import json
@@ -52,7 +51,8 @@ class OrderProcessedEndpointSinkDependencies:
 
 async def make_order_processed_endpoint_sink(
     ctx: Context,
-    _config: KafkaEndpointConfig, environment: ServiceEnvironment,
+    _config: KafkaEndpointConfig,
+    environment: ServiceEnvironment,
     dependencies: OrderProcessedEndpointSinkDependencies | None,
 ) -> OrderProcessedEndpointSink:
     del ctx, environment

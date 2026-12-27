@@ -1,6 +1,5 @@
 """User-owned function implementation. The generator never overwrites this file."""
 
-
 from pyservicelib_gorundebug.runtime.config.stream_types import ProcessStreamConfig
 from pyservicelib_gorundebug.runtime.context.context import Context
 from pyservicelib_gorundebug.runtime.environment import ServiceEnvironment
@@ -46,7 +45,8 @@ class CountOrderProcessedDependencies:
 
 async def make_count_order_processed(
     ctx: Context,
-    _config: ProcessStreamConfig, environment: ServiceEnvironment,
+    _config: ProcessStreamConfig,
+    environment: ServiceEnvironment,
     dependencies: CountOrderProcessedDependencies | None,
 ) -> CountOrderProcessed:
     del ctx, environment

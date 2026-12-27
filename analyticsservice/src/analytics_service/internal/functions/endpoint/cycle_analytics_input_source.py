@@ -44,9 +44,7 @@ class CycleAnalyticsInputSource:
         sc: StreamContext[AnalyticsEvent, AnalyticsEvent, Exception],
         handler_state: None,
         value: AnalyticsEvent,
-        result_ctx: ResultContext[
-            None, AnalyticsEvent, AnalyticsEvent, Exception
-        ],
+        result_ctx: ResultContext[None, AnalyticsEvent, AnalyticsEvent, Exception],
     ) -> None:
         del ctx, handler_state
         await sc.collect(value)

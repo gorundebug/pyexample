@@ -4,7 +4,9 @@ import asyncio
 from unittest.mock import AsyncMock
 from analytics_service.models.analytics_event import AnalyticsEvent
 from pyservicelib_gorundebug.runtime.datastruct.key_value import KeyValue
-from analytics_service.internal.functions.multijoinanalytics.key_orders_for_multi_join import KeyOrdersForMultiJoin
+from analytics_service.internal.functions.multijoinanalytics.key_orders_for_multi_join import (
+    KeyOrdersForMultiJoin,
+)
 
 
 def test_projects_correlation_key_and_preserves_input() -> None:

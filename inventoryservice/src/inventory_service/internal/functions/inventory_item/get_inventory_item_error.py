@@ -8,9 +8,11 @@ from pyservicelib_gorundebug.runtime.environment import ServiceEnvironment
 from pyservicelib_gorundebug.runtime.common import Collect, Stream
 
 from model.models.order_item_result import OrderItemResult
+
+
 class GetInventoryItemError:
     """When inventory processing fails, return an OUT_OF_STOCK result with no available quantity.
-Preserve the order and item identity and requested quantity, and record the failure."""
+    Preserve the order and item identity and requested quantity, and record the failure."""
 
     async def map(
         self,
@@ -20,17 +22,19 @@ Preserve the order and item identity and requested quantity, and record the fail
     ) -> None:
         del stream
         failure = value
-        await out.out(OrderItemResult(
-            order_id=failure.item.order_id,
-            item_id=failure.item.item_id,
-            sku=failure.item.sku,
-            requested_qty=failure.item.quantity,
-            available_qty=failure.available_qty,
-            reserved=False,
-            status="OUT_OF_STOCK",
-            unit_price=failure.item.unit_price,
-            error="inventory is out of stock",
-        ))
+        await out.out(
+            OrderItemResult(
+                order_id=failure.item.order_id,
+                item_id=failure.item.item_id,
+                sku=failure.item.sku,
+                requested_qty=failure.item.quantity,
+                available_qty=failure.available_qty,
+                reserved=False,
+                status="OUT_OF_STOCK",
+                unit_price=failure.item.unit_price,
+                error="inventory is out of stock",
+            )
+        )
 
 
 class GetInventoryItemErrorDependencies:

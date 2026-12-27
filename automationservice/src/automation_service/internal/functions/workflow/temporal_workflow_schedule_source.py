@@ -10,17 +10,27 @@ from pyservicelib_gorundebug.runtime.common import StreamContext
 class TemporalWorkflowScheduleSource:
     """Create a Workflow job message identifying the durable scheduled firing."""
 
-    async def begin_request(self, ctx: Context, sc: StreamContext[str, str, Exception]) -> tuple[Context, None]:
+    async def begin_request(
+        self, ctx: Context, sc: StreamContext[str, str, Exception]
+    ) -> tuple[Context, None]:
         return ctx, None
 
     async def consume_message(
-        self, ctx: Context, sc: StreamContext[str, str, Exception],
-        state: None, trigger: ScheduleTrigger,
+        self,
+        ctx: Context,
+        sc: StreamContext[str, str, Exception],
+        state: None,
+        trigger: ScheduleTrigger,
     ) -> None:
         await sc.collect(f"scheduled-workflow:{trigger.schedule_id}:{trigger.trigger_id}")
 
-
-    async def end_request(self, ctx: Context, sc: StreamContext[str, str, Exception], error: BaseException | None, state: None) -> None:
+    async def end_request(
+        self,
+        ctx: Context,
+        sc: StreamContext[str, str, Exception],
+        error: BaseException | None,
+        state: None,
+    ) -> None:
         pass
 
 

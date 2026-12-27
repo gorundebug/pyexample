@@ -11,5 +11,8 @@ def test_emits_each_item_with_parent_order_id_without_mutation() -> None:
     items = [OrderItem("old", "item-1", "SKU-1", 2), OrderItem("old", "item-2", "SKU-2", 3)]
     out = AsyncMock()
     asyncio.run(ProcessOrderItems().flatmap(None, Order("order-1", items=items), out))
-    assert [call.args[0] for call in out.out.await_args_list] == [OrderItem("order-1", "item-1", "SKU-1", 2), OrderItem("order-1", "item-2", "SKU-2", 3)]
+    assert [call.args[0] for call in out.out.await_args_list] == [
+        OrderItem("order-1", "item-1", "SKU-1", 2),
+        OrderItem("order-1", "item-2", "SKU-2", 3),
+    ]
     assert [item.order_id for item in items] == ["old", "old"]

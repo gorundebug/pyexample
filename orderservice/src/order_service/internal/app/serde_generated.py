@@ -26,7 +26,7 @@ from order_service.models.order_state import (
 
 class ServiceSerdes:
     @staticmethod
-    def get_serde( type_name: str) -> Serializer | None:
+    def get_serde(type_name: str) -> Serializer | None:
         if type_name == "Order":
             return DataclassJsonSerde("Order", Order)
         if type_name == "OrderItem":
@@ -39,11 +39,14 @@ class ServiceSerdes:
             return DataclassJsonSerde("OrderState", OrderState)
         return None
 
-
     @staticmethod
     def register(environment: Any) -> None:
         environment.register_serde("Order", DataclassJsonSerde("Order", Order))
         environment.register_serde("OrderItem", DataclassJsonSerde("OrderItem", OrderItem))
-        environment.register_serde("OrderItemResult", DataclassJsonSerde("OrderItemResult", OrderItemResult))
-        environment.register_serde("OrderProcessed", DataclassJsonSerde("OrderProcessed", OrderProcessed))
+        environment.register_serde(
+            "OrderItemResult", DataclassJsonSerde("OrderItemResult", OrderItemResult)
+        )
+        environment.register_serde(
+            "OrderProcessed", DataclassJsonSerde("OrderProcessed", OrderProcessed)
+        )
         environment.register_serde("OrderState", DataclassJsonSerde("OrderState", OrderState))

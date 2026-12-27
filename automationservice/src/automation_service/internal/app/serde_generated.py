@@ -13,9 +13,8 @@ from pyservicelib_gorundebug.runtime.serde import DataclassJsonSerde, Serializer
 
 class ServiceSerdes:
     @staticmethod
-    def get_serde( type_name: str) -> Serializer | None:
+    def get_serde(type_name: str) -> Serializer | None:
         return None
-
 
     @staticmethod
     def register(environment: Any) -> None:

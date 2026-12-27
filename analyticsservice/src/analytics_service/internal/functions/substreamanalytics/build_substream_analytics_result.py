@@ -7,6 +7,8 @@ from pyservicelib_gorundebug.runtime.config.stream_types import MapStreamConfig
 from pyservicelib_gorundebug.runtime.context.context import Context
 from pyservicelib_gorundebug.runtime.environment import ServiceEnvironment
 from pyservicelib_gorundebug.runtime.common import Collect, Stream
+
+
 class BuildSubstreamAnalyticsResult:
     """Transform one callable SubStream input into its analytics result."""
 
@@ -17,11 +19,13 @@ class BuildSubstreamAnalyticsResult:
         out: Collect[AnalyticsResult],
     ) -> None:
         del stream
-        await out.out(AnalyticsResult(
-            key=value.key,
-            total=value.value * 2,
-            kind="substream",
-        ))
+        await out.out(
+            AnalyticsResult(
+                key=value.key,
+                total=value.value * 2,
+                kind="substream",
+            )
+        )
 
 
 class BuildSubstreamAnalyticsResultDependencies:

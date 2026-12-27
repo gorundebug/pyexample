@@ -8,7 +8,10 @@ from dataclasses import dataclass
 from typing import Any, Protocol, Self, cast
 
 from pyservicelib_gorundebug.runtime.context.context import Context
-from pyservicelib_gorundebug.runtime.environment import ServiceEnvironment, config_listener_environment
+from pyservicelib_gorundebug.runtime.environment import (
+    ServiceEnvironment,
+    config_listener_environment,
+)
 from pyservicelib_gorundebug.runtime.config.endpoint_types import KafkaEndpointConfig
 from pyservicelib_gorundebug.runtime.config.endpoint_types import GrpcEndpointConfig
 from pyservicelib_gorundebug.runtime.config.endpoint_types import HttpEndpointConfig
@@ -33,21 +36,49 @@ from ..functions import (
 
 class FunctionMakers(Protocol):
     @property
-    def publish_order_processed(self) -> Callable[[Context, KafkaEndpointConfig, ServiceEnvironment], Awaitable[OrderProcessedEndpointSink]]: ...
+    def publish_order_processed(
+        self,
+    ) -> Callable[
+        [Context, KafkaEndpointConfig, ServiceEnvironment], Awaitable[OrderProcessedEndpointSink]
+    ]: ...
     @property
-    def process_order_item(self) -> Callable[[Context, GrpcEndpointConfig, ServiceEnvironment], Awaitable[ProcessOrderItemSink]]: ...
+    def process_order_item(
+        self,
+    ) -> Callable[
+        [Context, GrpcEndpointConfig, ServiceEnvironment], Awaitable[ProcessOrderItemSink]
+    ]: ...
     @property
-    def process_order(self) -> Callable[[Context, HttpEndpointConfig, ServiceEnvironment], Awaitable[ProcessOrderSource]]: ...
+    def process_order(
+        self,
+    ) -> Callable[
+        [Context, HttpEndpointConfig, ServiceEnvironment], Awaitable[ProcessOrderSource]
+    ]: ...
     @property
-    def map_order_item_result_to_order_state(self) -> Callable[[Context, MapStreamConfig, ServiceEnvironment], Awaitable[MapOrderItemResultToOrderState]]: ...
+    def map_order_item_result_to_order_state(
+        self,
+    ) -> Callable[
+        [Context, MapStreamConfig, ServiceEnvironment], Awaitable[MapOrderItemResultToOrderState]
+    ]: ...
     @property
-    def map_to_order_processed(self) -> Callable[[Context, MapStreamConfig, ServiceEnvironment], Awaitable[MapToOrderProcessed]]: ...
+    def map_to_order_processed(
+        self,
+    ) -> Callable[
+        [Context, MapStreamConfig, ServiceEnvironment], Awaitable[MapToOrderProcessed]
+    ]: ...
     @property
-    def map_to_order_state(self) -> Callable[[Context, MapStreamConfig, ServiceEnvironment], Awaitable[MapToOrderState]]: ...
+    def map_to_order_state(
+        self,
+    ) -> Callable[[Context, MapStreamConfig, ServiceEnvironment], Awaitable[MapToOrderState]]: ...
     @property
-    def process_order_items(self) -> Callable[[Context, FlatMapStreamConfig, ServiceEnvironment], Awaitable[ProcessOrderItems]]: ...
+    def process_order_items(
+        self,
+    ) -> Callable[
+        [Context, FlatMapStreamConfig, ServiceEnvironment], Awaitable[ProcessOrderItems]
+    ]: ...
     @property
-    def soft_deadline(self) -> Callable[[Context, DelayStreamConfig, ServiceEnvironment], Awaitable[SoftDeadline]]: ...
+    def soft_deadline(
+        self,
+    ) -> Callable[[Context, DelayStreamConfig, ServiceEnvironment], Awaitable[SoftDeadline]]: ...
 
 
 @dataclass
@@ -62,11 +93,13 @@ class ServiceFunctions:
     soft_deadline: SoftDeadline
 
     @classmethod
-    async def init_functions(cls, ctx: Context, config: Config, environment: ServiceEnvironment, makers: FunctionMakers) -> Self:
+    async def init_functions(
+        cls, ctx: Context, config: Config, environment: ServiceEnvironment, makers: FunctionMakers
+    ) -> Self:
         functions: dict[str, Any] = {}
         first_error_0: BaseException | None = None
         maker_context_0 = ctx.child()
-    
+
         async def invoke_0(maker: Callable[[], Awaitable[Any]]) -> Any:
             nonlocal first_error_0
             try:
@@ -76,19 +109,135 @@ class ServiceFunctions:
                     first_error_0 = error
                     maker_context_0.cancel()
                 raise
-    
+
         maker_calls_0: list[tuple[str, Awaitable[Any]]] = [
-            ("publish_order_processed", invoke_0(lambda: makers.publish_order_processed(maker_context_0, config.named.endpoints.order_processed, config_listener_environment(environment, "endpoint", config.named.endpoints.order_processed, config.config.generation, stream=config.named.streams.publish_order_processed)))),
-            ("process_order_item", invoke_0(lambda: makers.process_order_item(maker_context_0, config.named.endpoints.process_order_item, config_listener_environment(environment, "endpoint", config.named.endpoints.process_order_item, config.config.generation, stream=config.named.streams.process_order_item)))),
-            ("process_order", invoke_0(lambda: makers.process_order(maker_context_0, config.named.endpoints.process_order, config_listener_environment(environment, "endpoint", config.named.endpoints.process_order, config.config.generation, stream=config.named.streams.process_order)))),
-            ("map_order_item_result_to_order_state", invoke_0(lambda: makers.map_order_item_result_to_order_state(maker_context_0, config.named.streams.map_order_item_result_to_order_state, config_listener_environment(environment, "stream", config.named.streams.map_order_item_result_to_order_state, config.config.generation)))),
-            ("map_to_order_processed", invoke_0(lambda: makers.map_to_order_processed(maker_context_0, config.named.streams.map_to_order_processed, config_listener_environment(environment, "stream", config.named.streams.map_to_order_processed, config.config.generation)))),
-            ("map_to_order_state", invoke_0(lambda: makers.map_to_order_state(maker_context_0, config.named.streams.map_to_order_state, config_listener_environment(environment, "stream", config.named.streams.map_to_order_state, config.config.generation)))),
-            ("process_order_items", invoke_0(lambda: makers.process_order_items(maker_context_0, config.named.streams.process_order_items, config_listener_environment(environment, "stream", config.named.streams.process_order_items, config.config.generation)))),
-            ("soft_deadline", invoke_0(lambda: makers.soft_deadline(maker_context_0, config.named.streams.soft_deadline, config_listener_environment(environment, "stream", config.named.streams.soft_deadline, config.config.generation)))),
+            (
+                "publish_order_processed",
+                invoke_0(
+                    lambda: makers.publish_order_processed(
+                        maker_context_0,
+                        config.named.endpoints.order_processed,
+                        config_listener_environment(
+                            environment,
+                            "endpoint",
+                            config.named.endpoints.order_processed,
+                            config.config.generation,
+                            stream=config.named.streams.publish_order_processed,
+                        ),
+                    )
+                ),
+            ),
+            (
+                "process_order_item",
+                invoke_0(
+                    lambda: makers.process_order_item(
+                        maker_context_0,
+                        config.named.endpoints.process_order_item,
+                        config_listener_environment(
+                            environment,
+                            "endpoint",
+                            config.named.endpoints.process_order_item,
+                            config.config.generation,
+                            stream=config.named.streams.process_order_item,
+                        ),
+                    )
+                ),
+            ),
+            (
+                "process_order",
+                invoke_0(
+                    lambda: makers.process_order(
+                        maker_context_0,
+                        config.named.endpoints.process_order,
+                        config_listener_environment(
+                            environment,
+                            "endpoint",
+                            config.named.endpoints.process_order,
+                            config.config.generation,
+                            stream=config.named.streams.process_order,
+                        ),
+                    )
+                ),
+            ),
+            (
+                "map_order_item_result_to_order_state",
+                invoke_0(
+                    lambda: makers.map_order_item_result_to_order_state(
+                        maker_context_0,
+                        config.named.streams.map_order_item_result_to_order_state,
+                        config_listener_environment(
+                            environment,
+                            "stream",
+                            config.named.streams.map_order_item_result_to_order_state,
+                            config.config.generation,
+                        ),
+                    )
+                ),
+            ),
+            (
+                "map_to_order_processed",
+                invoke_0(
+                    lambda: makers.map_to_order_processed(
+                        maker_context_0,
+                        config.named.streams.map_to_order_processed,
+                        config_listener_environment(
+                            environment,
+                            "stream",
+                            config.named.streams.map_to_order_processed,
+                            config.config.generation,
+                        ),
+                    )
+                ),
+            ),
+            (
+                "map_to_order_state",
+                invoke_0(
+                    lambda: makers.map_to_order_state(
+                        maker_context_0,
+                        config.named.streams.map_to_order_state,
+                        config_listener_environment(
+                            environment,
+                            "stream",
+                            config.named.streams.map_to_order_state,
+                            config.config.generation,
+                        ),
+                    )
+                ),
+            ),
+            (
+                "process_order_items",
+                invoke_0(
+                    lambda: makers.process_order_items(
+                        maker_context_0,
+                        config.named.streams.process_order_items,
+                        config_listener_environment(
+                            environment,
+                            "stream",
+                            config.named.streams.process_order_items,
+                            config.config.generation,
+                        ),
+                    )
+                ),
+            ),
+            (
+                "soft_deadline",
+                invoke_0(
+                    lambda: makers.soft_deadline(
+                        maker_context_0,
+                        config.named.streams.soft_deadline,
+                        config_listener_environment(
+                            environment,
+                            "stream",
+                            config.named.streams.soft_deadline,
+                            config.config.generation,
+                        ),
+                    )
+                ),
+            ),
         ]
         group_results_0 = await asyncio.gather(
-            *(call for _, call in maker_calls_0), return_exceptions=True,
+            *(call for _, call in maker_calls_0),
+            return_exceptions=True,
         )
         # Successful makers retain their caller-owned lifetime.
         if first_error_0 is not None:
@@ -96,10 +245,14 @@ class ServiceFunctions:
         for (name, _), value in zip(maker_calls_0, group_results_0):
             functions[name] = value
         return cls(
-            publish_order_processed=cast(OrderProcessedEndpointSink, functions["publish_order_processed"]),
+            publish_order_processed=cast(
+                OrderProcessedEndpointSink, functions["publish_order_processed"]
+            ),
             process_order_item=cast(ProcessOrderItemSink, functions["process_order_item"]),
             process_order=cast(ProcessOrderSource, functions["process_order"]),
-            map_order_item_result_to_order_state=cast(MapOrderItemResultToOrderState, functions["map_order_item_result_to_order_state"]),
+            map_order_item_result_to_order_state=cast(
+                MapOrderItemResultToOrderState, functions["map_order_item_result_to_order_state"]
+            ),
             map_to_order_processed=cast(MapToOrderProcessed, functions["map_to_order_processed"]),
             map_to_order_state=cast(MapToOrderState, functions["map_to_order_state"]),
             process_order_items=cast(ProcessOrderItems, functions["process_order_items"]),

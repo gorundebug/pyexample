@@ -1,6 +1,5 @@
 """User-owned function implementation. The generator never overwrites this file."""
 
-
 from datetime import datetime, timedelta, timezone
 
 from order_service.models.order import Order
@@ -48,11 +47,13 @@ class SoftDeadlineDependencies:
 
 async def make_soft_deadline(
     ctx: Context,
-    _config: DelayStreamConfig, environment: ServiceEnvironment,
+    _config: DelayStreamConfig,
+    environment: ServiceEnvironment,
     dependencies: SoftDeadlineDependencies | None,
 ) -> SoftDeadline:
     del ctx
     result = SoftDeadline(_config.duration)
+
     def parse(snapshot: ServiceAppConfig) -> int:
         config = snapshot.get_stream_config_by_id(_config.id)
         if config.type != TransformationType.Delay:
@@ -67,7 +68,9 @@ async def make_soft_deadline(
         return None
 
     def apply(snapshot: ServiceAppConfig) -> None:
-        result.duration_ms = parse(snapshot)  # Unexpected failure propagates as a contract violation.
+        result.duration_ms = parse(
+            snapshot
+        )  # Unexpected failure propagates as a contract violation.
 
     environment.register_config_listener(ConfigListenerFunctions(verify, apply))
     return result

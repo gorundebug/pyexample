@@ -182,7 +182,9 @@ def _default_maker(
     function is worse than refusing to build it at all.
     """
 
-    async def build(ctx: Context, config: _MakerConfig, environment: ServiceEnvironment) -> _MakerResult:
+    async def build(
+        ctx: Context, config: _MakerConfig, environment: ServiceEnvironment
+    ) -> _MakerResult:
         if _declares_dependencies(declaration):
             raise RuntimeError(refusal)
         return await maker(ctx, config, environment, None)
@@ -190,187 +192,273 @@ def _default_maker(
     return build
 
 
-
-
 @dataclass(slots=True)
 class ServiceMakers:
-    temporal_submission_options: TemporalSubmissionOptions = field(default_factory=TemporalSubmissionOptions)
-    submit_activity_job: Callable[[Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[ActivityJobEndpointSink]] = _default_maker(
+    temporal_submission_options: TemporalSubmissionOptions = field(
+        default_factory=TemporalSubmissionOptions
+    )
+    submit_activity_job: Callable[
+        [Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[ActivityJobEndpointSink]
+    ] = _default_maker(
         ActivityJobEndpointSinkDependencies,
         make_activity_job_endpoint_sink,
         "submit_activity_job requires application-provided Dependencies: override this node's maker",
     )
-    consume_activity_job: Callable[[Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[ActivityJobEndpointSource]] = _default_maker(
+    consume_activity_job: Callable[
+        [Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[ActivityJobEndpointSource]
+    ] = _default_maker(
         ActivityJobEndpointSourceDependencies,
         make_activity_job_endpoint_source,
         "consume_activity_job requires application-provided Dependencies: override this node's maker",
     )
-    call_fan_out_activity_a: Callable[[Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[FanoutActivityAEndpointSink]] = _default_maker(
+    call_fan_out_activity_a: Callable[
+        [Context, TemporalEndpointConfig, ServiceEnvironment],
+        Awaitable[FanoutActivityAEndpointSink],
+    ] = _default_maker(
         FanoutActivityAEndpointSinkDependencies,
         make_fanout_activity_a_endpoint_sink,
         "call_fan_out_activity_a requires application-provided Dependencies: override this node's maker",
     )
-    consume_fan_out_activity_a: Callable[[Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[FanoutActivityAEndpointSource]] = _default_maker(
+    consume_fan_out_activity_a: Callable[
+        [Context, TemporalEndpointConfig, ServiceEnvironment],
+        Awaitable[FanoutActivityAEndpointSource],
+    ] = _default_maker(
         FanoutActivityAEndpointSourceDependencies,
         make_fanout_activity_a_endpoint_source,
         "consume_fan_out_activity_a requires application-provided Dependencies: override this node's maker",
     )
-    call_fan_out_activity_b: Callable[[Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[FanoutActivityBEndpointSink]] = _default_maker(
+    call_fan_out_activity_b: Callable[
+        [Context, TemporalEndpointConfig, ServiceEnvironment],
+        Awaitable[FanoutActivityBEndpointSink],
+    ] = _default_maker(
         FanoutActivityBEndpointSinkDependencies,
         make_fanout_activity_b_endpoint_sink,
         "call_fan_out_activity_b requires application-provided Dependencies: override this node's maker",
     )
-    consume_fan_out_activity_b: Callable[[Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[FanoutActivityBEndpointSource]] = _default_maker(
+    consume_fan_out_activity_b: Callable[
+        [Context, TemporalEndpointConfig, ServiceEnvironment],
+        Awaitable[FanoutActivityBEndpointSource],
+    ] = _default_maker(
         FanoutActivityBEndpointSourceDependencies,
         make_fanout_activity_b_endpoint_source,
         "consume_fan_out_activity_b requires application-provided Dependencies: override this node's maker",
     )
-    call_fan_out_activity_c: Callable[[Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[FanoutActivityCEndpointSink]] = _default_maker(
+    call_fan_out_activity_c: Callable[
+        [Context, TemporalEndpointConfig, ServiceEnvironment],
+        Awaitable[FanoutActivityCEndpointSink],
+    ] = _default_maker(
         FanoutActivityCEndpointSinkDependencies,
         make_fanout_activity_c_endpoint_sink,
         "call_fan_out_activity_c requires application-provided Dependencies: override this node's maker",
     )
-    consume_fan_out_activity_c: Callable[[Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[FanoutActivityCEndpointSource]] = _default_maker(
+    consume_fan_out_activity_c: Callable[
+        [Context, TemporalEndpointConfig, ServiceEnvironment],
+        Awaitable[FanoutActivityCEndpointSource],
+    ] = _default_maker(
         FanoutActivityCEndpointSourceDependencies,
         make_fanout_activity_c_endpoint_source,
         "consume_fan_out_activity_c requires application-provided Dependencies: override this node's maker",
     )
-    call_sequential_activity_a: Callable[[Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[SequentialActivityAEndpointSink]] = _default_maker(
+    call_sequential_activity_a: Callable[
+        [Context, TemporalEndpointConfig, ServiceEnvironment],
+        Awaitable[SequentialActivityAEndpointSink],
+    ] = _default_maker(
         SequentialActivityAEndpointSinkDependencies,
         make_sequential_activity_a_endpoint_sink,
         "call_sequential_activity_a requires application-provided Dependencies: override this node's maker",
     )
-    consume_sequential_activity_a: Callable[[Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[SequentialActivityAEndpointSource]] = _default_maker(
+    consume_sequential_activity_a: Callable[
+        [Context, TemporalEndpointConfig, ServiceEnvironment],
+        Awaitable[SequentialActivityAEndpointSource],
+    ] = _default_maker(
         SequentialActivityAEndpointSourceDependencies,
         make_sequential_activity_a_endpoint_source,
         "consume_sequential_activity_a requires application-provided Dependencies: override this node's maker",
     )
-    call_sequential_activity_b: Callable[[Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[SequentialActivityBEndpointSink]] = _default_maker(
+    call_sequential_activity_b: Callable[
+        [Context, TemporalEndpointConfig, ServiceEnvironment],
+        Awaitable[SequentialActivityBEndpointSink],
+    ] = _default_maker(
         SequentialActivityBEndpointSinkDependencies,
         make_sequential_activity_b_endpoint_sink,
         "call_sequential_activity_b requires application-provided Dependencies: override this node's maker",
     )
-    consume_sequential_activity_b: Callable[[Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[SequentialActivityBEndpointSource]] = _default_maker(
+    consume_sequential_activity_b: Callable[
+        [Context, TemporalEndpointConfig, ServiceEnvironment],
+        Awaitable[SequentialActivityBEndpointSource],
+    ] = _default_maker(
         SequentialActivityBEndpointSourceDependencies,
         make_sequential_activity_b_endpoint_source,
         "consume_sequential_activity_b requires application-provided Dependencies: override this node's maker",
     )
-    temporal_activity_schedule: Callable[[Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[TemporalActivityScheduleSource]] = _default_maker(
+    temporal_activity_schedule: Callable[
+        [Context, TemporalEndpointConfig, ServiceEnvironment],
+        Awaitable[TemporalActivityScheduleSource],
+    ] = _default_maker(
         TemporalActivityScheduleSourceDependencies,
         make_temporal_activity_schedule_source,
         "temporal_activity_schedule requires application-provided Dependencies: override this node's maker",
     )
-    activity_pause: Callable[[Context, DelayStreamConfig, ServiceEnvironment], Awaitable[ActivityPause]] = _default_maker(
+    activity_pause: Callable[
+        [Context, DelayStreamConfig, ServiceEnvironment], Awaitable[ActivityPause]
+    ] = _default_maker(
         ActivityPauseDependencies,
         make_activity_pause,
         "activity_pause requires application-provided Dependencies: override this node's maker",
     )
-    observe_activity_result: Callable[[Context, MapStreamConfig, ServiceEnvironment], Awaitable[ObserveActivityResult]] = _default_maker(
+    observe_activity_result: Callable[
+        [Context, MapStreamConfig, ServiceEnvironment], Awaitable[ObserveActivityResult]
+    ] = _default_maker(
         ObserveActivityResultDependencies,
         make_observe_activity_result,
         "observe_activity_result requires application-provided Dependencies: override this node's maker",
     )
-    observe_fan_out_activity_b: Callable[[Context, MapStreamConfig, ServiceEnvironment], Awaitable[ObserveFanoutActivityB]] = _default_maker(
+    observe_fan_out_activity_b: Callable[
+        [Context, MapStreamConfig, ServiceEnvironment], Awaitable[ObserveFanoutActivityB]
+    ] = _default_maker(
         ObserveFanoutActivityBDependencies,
         make_observe_fanout_activity_b,
         "observe_fan_out_activity_b requires application-provided Dependencies: override this node's maker",
     )
-    observe_fan_out_activity_c: Callable[[Context, MapStreamConfig, ServiceEnvironment], Awaitable[ObserveFanoutActivityC]] = _default_maker(
+    observe_fan_out_activity_c: Callable[
+        [Context, MapStreamConfig, ServiceEnvironment], Awaitable[ObserveFanoutActivityC]
+    ] = _default_maker(
         ObserveFanoutActivityCDependencies,
         make_observe_fanout_activity_c,
         "observe_fan_out_activity_c requires application-provided Dependencies: override this node's maker",
     )
-    observe_workflow_result: Callable[[Context, MapStreamConfig, ServiceEnvironment], Awaitable[ObserveWorkflowResult]] = _default_maker(
+    observe_workflow_result: Callable[
+        [Context, MapStreamConfig, ServiceEnvironment], Awaitable[ObserveWorkflowResult]
+    ] = _default_maker(
         ObserveWorkflowResultDependencies,
         make_observe_workflow_result,
         "observe_workflow_result requires application-provided Dependencies: override this node's maker",
     )
-    process_activity_job: Callable[[Context, MapStreamConfig, ServiceEnvironment], Awaitable[ProcessActivityJob]] = _default_maker(
+    process_activity_job: Callable[
+        [Context, MapStreamConfig, ServiceEnvironment], Awaitable[ProcessActivityJob]
+    ] = _default_maker(
         ProcessActivityJobDependencies,
         make_process_activity_job,
         "process_activity_job requires application-provided Dependencies: override this node's maker",
     )
-    process_fan_out_activity_a: Callable[[Context, MapStreamConfig, ServiceEnvironment], Awaitable[ProcessFanoutActivityA]] = _default_maker(
+    process_fan_out_activity_a: Callable[
+        [Context, MapStreamConfig, ServiceEnvironment], Awaitable[ProcessFanoutActivityA]
+    ] = _default_maker(
         ProcessFanoutActivityADependencies,
         make_process_fanout_activity_a,
         "process_fan_out_activity_a requires application-provided Dependencies: override this node's maker",
     )
-    process_fan_out_activity_b: Callable[[Context, MapStreamConfig, ServiceEnvironment], Awaitable[ProcessFanoutActivityB]] = _default_maker(
+    process_fan_out_activity_b: Callable[
+        [Context, MapStreamConfig, ServiceEnvironment], Awaitable[ProcessFanoutActivityB]
+    ] = _default_maker(
         ProcessFanoutActivityBDependencies,
         make_process_fanout_activity_b,
         "process_fan_out_activity_b requires application-provided Dependencies: override this node's maker",
     )
-    process_fan_out_activity_c: Callable[[Context, MapStreamConfig, ServiceEnvironment], Awaitable[ProcessFanoutActivityC]] = _default_maker(
+    process_fan_out_activity_c: Callable[
+        [Context, MapStreamConfig, ServiceEnvironment], Awaitable[ProcessFanoutActivityC]
+    ] = _default_maker(
         ProcessFanoutActivityCDependencies,
         make_process_fanout_activity_c,
         "process_fan_out_activity_c requires application-provided Dependencies: override this node's maker",
     )
-    process_scheduled_activity: Callable[[Context, MapStreamConfig, ServiceEnvironment], Awaitable[ProcessScheduledActivity]] = _default_maker(
+    process_scheduled_activity: Callable[
+        [Context, MapStreamConfig, ServiceEnvironment], Awaitable[ProcessScheduledActivity]
+    ] = _default_maker(
         ProcessScheduledActivityDependencies,
         make_process_scheduled_activity,
         "process_scheduled_activity requires application-provided Dependencies: override this node's maker",
     )
-    process_scheduled_workflow: Callable[[Context, MapStreamConfig, ServiceEnvironment], Awaitable[ProcessScheduledWorkflow]] = _default_maker(
+    process_scheduled_workflow: Callable[
+        [Context, MapStreamConfig, ServiceEnvironment], Awaitable[ProcessScheduledWorkflow]
+    ] = _default_maker(
         ProcessScheduledWorkflowDependencies,
         make_process_scheduled_workflow,
         "process_scheduled_workflow requires application-provided Dependencies: override this node's maker",
     )
-    process_sequential_activity_a: Callable[[Context, MapStreamConfig, ServiceEnvironment], Awaitable[ProcessSequentialActivityA]] = _default_maker(
+    process_sequential_activity_a: Callable[
+        [Context, MapStreamConfig, ServiceEnvironment], Awaitable[ProcessSequentialActivityA]
+    ] = _default_maker(
         ProcessSequentialActivityADependencies,
         make_process_sequential_activity_a,
         "process_sequential_activity_a requires application-provided Dependencies: override this node's maker",
     )
-    process_sequential_activity_b: Callable[[Context, MapStreamConfig, ServiceEnvironment], Awaitable[ProcessSequentialActivityB]] = _default_maker(
+    process_sequential_activity_b: Callable[
+        [Context, MapStreamConfig, ServiceEnvironment], Awaitable[ProcessSequentialActivityB]
+    ] = _default_maker(
         ProcessSequentialActivityBDependencies,
         make_process_sequential_activity_b,
         "process_sequential_activity_b requires application-provided Dependencies: override this node's maker",
     )
-    process_workflow_job: Callable[[Context, MapStreamConfig, ServiceEnvironment], Awaitable[ProcessWorkflowJob]] = _default_maker(
+    process_workflow_job: Callable[
+        [Context, MapStreamConfig, ServiceEnvironment], Awaitable[ProcessWorkflowJob]
+    ] = _default_maker(
         ProcessWorkflowJobDependencies,
         make_process_workflow_job,
         "process_workflow_job requires application-provided Dependencies: override this node's maker",
     )
-    scheduled_activity_pause: Callable[[Context, DelayStreamConfig, ServiceEnvironment], Awaitable[ScheduledActivityPause]] = _default_maker(
+    scheduled_activity_pause: Callable[
+        [Context, DelayStreamConfig, ServiceEnvironment], Awaitable[ScheduledActivityPause]
+    ] = _default_maker(
         ScheduledActivityPauseDependencies,
         make_scheduled_activity_pause,
         "scheduled_activity_pause requires application-provided Dependencies: override this node's maker",
     )
-    scheduled_workflow_pause: Callable[[Context, DelayStreamConfig, ServiceEnvironment], Awaitable[ScheduledWorkflowPause]] = _default_maker(
+    scheduled_workflow_pause: Callable[
+        [Context, DelayStreamConfig, ServiceEnvironment], Awaitable[ScheduledWorkflowPause]
+    ] = _default_maker(
         ScheduledWorkflowPauseDependencies,
         make_scheduled_workflow_pause,
         "scheduled_workflow_pause requires application-provided Dependencies: override this node's maker",
     )
-    workflow_pause: Callable[[Context, DelayStreamConfig, ServiceEnvironment], Awaitable[WorkflowPause]] = _default_maker(
+    workflow_pause: Callable[
+        [Context, DelayStreamConfig, ServiceEnvironment], Awaitable[WorkflowPause]
+    ] = _default_maker(
         WorkflowPauseDependencies,
         make_workflow_pause,
         "workflow_pause requires application-provided Dependencies: override this node's maker",
     )
-    local_schedule: Callable[[Context, CronEndpointConfig, ServiceEnvironment], Awaitable[LocalScheduleSource]] = _default_maker(
+    local_schedule: Callable[
+        [Context, CronEndpointConfig, ServiceEnvironment], Awaitable[LocalScheduleSource]
+    ] = _default_maker(
         LocalScheduleSourceDependencies,
         make_local_schedule_source,
         "local_schedule requires application-provided Dependencies: override this node's maker",
     )
-    submit_fan_out_workflow_job: Callable[[Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[FanoutWorkflowJobEndpointSink]] = _default_maker(
+    submit_fan_out_workflow_job: Callable[
+        [Context, TemporalEndpointConfig, ServiceEnvironment],
+        Awaitable[FanoutWorkflowJobEndpointSink],
+    ] = _default_maker(
         FanoutWorkflowJobEndpointSinkDependencies,
         make_fanout_workflow_job_endpoint_sink,
         "submit_fan_out_workflow_job requires application-provided Dependencies: override this node's maker",
     )
-    consume_fan_out_workflow_job: Callable[[Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[FanoutWorkflowJobEndpointSource]] = _default_maker(
+    consume_fan_out_workflow_job: Callable[
+        [Context, TemporalEndpointConfig, ServiceEnvironment],
+        Awaitable[FanoutWorkflowJobEndpointSource],
+    ] = _default_maker(
         FanoutWorkflowJobEndpointSourceDependencies,
         make_fanout_workflow_job_endpoint_source,
         "consume_fan_out_workflow_job requires application-provided Dependencies: override this node's maker",
     )
-    temporal_workflow_schedule: Callable[[Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[TemporalWorkflowScheduleSource]] = _default_maker(
+    temporal_workflow_schedule: Callable[
+        [Context, TemporalEndpointConfig, ServiceEnvironment],
+        Awaitable[TemporalWorkflowScheduleSource],
+    ] = _default_maker(
         TemporalWorkflowScheduleSourceDependencies,
         make_temporal_workflow_schedule_source,
         "temporal_workflow_schedule requires application-provided Dependencies: override this node's maker",
     )
-    submit_workflow_job: Callable[[Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[WorkflowJobEndpointSink]] = _default_maker(
+    submit_workflow_job: Callable[
+        [Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[WorkflowJobEndpointSink]
+    ] = _default_maker(
         WorkflowJobEndpointSinkDependencies,
         make_workflow_job_endpoint_sink,
         "submit_workflow_job requires application-provided Dependencies: override this node's maker",
     )
-    consume_workflow_job: Callable[[Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[WorkflowJobEndpointSource]] = _default_maker(
+    consume_workflow_job: Callable[
+        [Context, TemporalEndpointConfig, ServiceEnvironment], Awaitable[WorkflowJobEndpointSource]
+    ] = _default_maker(
         WorkflowJobEndpointSourceDependencies,
         make_workflow_job_endpoint_source,
         "consume_workflow_job requires application-provided Dependencies: override this node's maker",

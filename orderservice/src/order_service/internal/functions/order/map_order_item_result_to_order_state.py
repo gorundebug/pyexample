@@ -1,6 +1,5 @@
 """User-owned function implementation. The generator never overwrites this file."""
 
-
 from datetime import datetime, timezone
 
 from order_service.models.order_state import OrderState
@@ -40,7 +39,8 @@ class MapOrderItemResultToOrderStateDependencies:
 
 async def make_map_order_item_result_to_order_state(
     ctx: Context,
-    _config: MapStreamConfig, environment: ServiceEnvironment,
+    _config: MapStreamConfig,
+    environment: ServiceEnvironment,
     dependencies: MapOrderItemResultToOrderStateDependencies | None,
 ) -> MapOrderItemResultToOrderState:
     del ctx, environment

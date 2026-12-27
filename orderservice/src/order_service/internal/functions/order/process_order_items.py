@@ -1,6 +1,5 @@
 """User-owned function implementation. The generator never overwrites this file."""
 
-
 from dataclasses import replace
 
 from order_service.models.order import Order
@@ -34,7 +33,8 @@ class ProcessOrderItemsDependencies:
 
 async def make_process_order_items(
     ctx: Context,
-    _config: FlatMapStreamConfig, environment: ServiceEnvironment,
+    _config: FlatMapStreamConfig,
+    environment: ServiceEnvironment,
     dependencies: ProcessOrderItemsDependencies | None,
 ) -> ProcessOrderItems:
     del ctx, environment

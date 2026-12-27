@@ -6,6 +6,8 @@ from pyservicelib_gorundebug.runtime.config.endpoint_types import CustomEndpoint
 from pyservicelib_gorundebug.runtime.context.context import Context
 from pyservicelib_gorundebug.runtime.environment import ServiceEnvironment
 from pyservicelib_gorundebug.runtime.common import Collect, TypedSinkStream
+
+
 class SubstreamAnalyticsResultSink:
     """Validate and record the result returned by the service-local SubStream example."""
 

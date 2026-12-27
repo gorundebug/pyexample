@@ -4,7 +4,8 @@ from unittest.mock import AsyncMock, Mock
 
 import pytest
 from inventory_service_api.generated.proto.inventoryserviceapi.processorderitem.processorderitem_pb2 import (
-    ProcessOrderItemRequest, ProcessOrderItemResponse,
+    ProcessOrderItemRequest,
+    ProcessOrderItemResponse,
 )
 from model.models.order_item import OrderItem
 from model.models.order_item_result import OrderItemResult
@@ -18,17 +19,36 @@ async def test_maps_inventory_request_and_preserves_identity_on_success() -> Non
     state = await function.begin_request(stream)
     item = OrderItem("order-1", "item-1", "SKU-001", 3, 12.5)
     await function.consume_message(stream, state, item, sender, Mock())
-    sender.send.assert_awaited_once_with(ProcessOrderItemRequest(
-        order_id="order-1", item_id="item-1", sku="SKU-001", quantity=3,
-    ))
-    await function.handle_response(stream, state, ProcessOrderItemResponse(
-        available_qty=3, reserved=True, status="CONFIRMED",
-    ))
+    sender.send.assert_awaited_once_with(
+        ProcessOrderItemRequest(
+            order_id="order-1",
+            item_id="item-1",
+            sku="SKU-001",
+            quantity=3,
+        )
+    )
+    await function.handle_response(
+        stream,
+        state,
+        ProcessOrderItemResponse(
+            available_qty=3,
+            reserved=True,
+            status="CONFIRMED",
+        ),
+    )
     await function.end_request(stream, None, state)
-    stream.collect.assert_awaited_once_with(OrderItemResult(
-        order_id="order-1", item_id="item-1", sku="SKU-001", requested_qty=3,
-        available_qty=3, reserved=True, status="CONFIRMED", unit_price=12.5,
-    ))
+    stream.collect.assert_awaited_once_with(
+        OrderItemResult(
+            order_id="order-1",
+            item_id="item-1",
+            sku="SKU-001",
+            requested_qty=3,
+            available_qty=3,
+            reserved=True,
+            status="CONFIRMED",
+            unit_price=12.5,
+        )
+    )
 
 
 @pytest.mark.asyncio

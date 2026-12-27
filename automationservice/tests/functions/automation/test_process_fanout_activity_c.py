@@ -2,7 +2,9 @@
 
 import asyncio
 from unittest.mock import AsyncMock
-from automation_service.internal.functions.automation.process_fanout_activity_c import ProcessFanoutActivityC
+from automation_service.internal.functions.automation.process_fanout_activity_c import (
+    ProcessFanoutActivityC,
+)
 
 
 def test_emits_the_expected_job_result() -> None:

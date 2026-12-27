@@ -14,7 +14,44 @@ from automation_service.internal.config import Config
 
 
 GROUPS: list[list[str]] = [
-    ["submit_activity_job", "consume_activity_job", "call_fan_out_activity_a", "consume_fan_out_activity_a", "call_fan_out_activity_b", "consume_fan_out_activity_b", "call_fan_out_activity_c", "consume_fan_out_activity_c", "call_sequential_activity_a", "consume_sequential_activity_a", "call_sequential_activity_b", "consume_sequential_activity_b", "temporal_activity_schedule", "activity_pause", "observe_activity_result", "observe_fan_out_activity_b", "observe_fan_out_activity_c", "observe_workflow_result", "process_activity_job", "process_fan_out_activity_a", "process_fan_out_activity_b", "process_fan_out_activity_c", "process_scheduled_activity", "process_scheduled_workflow", "process_sequential_activity_a", "process_sequential_activity_b", "process_workflow_job", "scheduled_activity_pause", "scheduled_workflow_pause", "workflow_pause", "local_schedule", "submit_fan_out_workflow_job", "consume_fan_out_workflow_job", "temporal_workflow_schedule", "submit_workflow_job", "consume_workflow_job", ],
+    [
+        "submit_activity_job",
+        "consume_activity_job",
+        "call_fan_out_activity_a",
+        "consume_fan_out_activity_a",
+        "call_fan_out_activity_b",
+        "consume_fan_out_activity_b",
+        "call_fan_out_activity_c",
+        "consume_fan_out_activity_c",
+        "call_sequential_activity_a",
+        "consume_sequential_activity_a",
+        "call_sequential_activity_b",
+        "consume_sequential_activity_b",
+        "temporal_activity_schedule",
+        "activity_pause",
+        "observe_activity_result",
+        "observe_fan_out_activity_b",
+        "observe_fan_out_activity_c",
+        "observe_workflow_result",
+        "process_activity_job",
+        "process_fan_out_activity_a",
+        "process_fan_out_activity_b",
+        "process_fan_out_activity_c",
+        "process_scheduled_activity",
+        "process_scheduled_workflow",
+        "process_sequential_activity_a",
+        "process_sequential_activity_b",
+        "process_workflow_job",
+        "scheduled_activity_pause",
+        "scheduled_workflow_pause",
+        "workflow_pause",
+        "local_schedule",
+        "submit_fan_out_workflow_job",
+        "consume_fan_out_workflow_job",
+        "temporal_workflow_schedule",
+        "submit_workflow_job",
+        "consume_workflow_job",
+    ],
 ]
 
 
@@ -34,7 +71,9 @@ async def test_function_groups_start_all_members_before_advancing() -> None:
     barriers = [asyncio.Event() for _ in GROUPS]
     instances: dict[str, object] = {}
 
-    def maker(name: str, index: int) -> Callable[[Context, Any, ServiceEnvironment], Awaitable[Any]]:
+    def maker(
+        name: str, index: int
+    ) -> Callable[[Context, Any, ServiceEnvironment], Awaitable[Any]]:
         async def create(_ctx: Context, _config: Any, _environment: ServiceEnvironment) -> Any:
             if index:
                 assert completed[index - 1] == set(GROUPS[index - 1])
@@ -70,7 +109,9 @@ async def test_failed_group_waits_for_members_and_stops_following_groups() -> No
     failure = RuntimeError("initializer regression sentinel")
     first_name = GROUPS[0][0]
 
-    def maker(name: str, index: int) -> Callable[[Context, Any, ServiceEnvironment], Awaitable[Any]]:
+    def maker(
+        name: str, index: int
+    ) -> Callable[[Context, Any, ServiceEnvironment], Awaitable[Any]]:
         async def create(_ctx: Context, _config: Any, _environment: ServiceEnvironment) -> Any:
             assert index == 0, "a later group started after failure"
             entered.add(name)

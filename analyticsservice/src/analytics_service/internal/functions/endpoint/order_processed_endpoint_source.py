@@ -1,6 +1,5 @@
 """User-owned function implementation. The generator never overwrites this file."""
 
-
 import json
 from datetime import datetime
 
@@ -108,7 +107,8 @@ class OrderProcessedEndpointSourceDependencies:
 
 async def make_order_processed_endpoint_source(
     ctx: Context,
-    _config: KafkaEndpointConfig, environment: ServiceEnvironment,
+    _config: KafkaEndpointConfig,
+    environment: ServiceEnvironment,
     dependencies: OrderProcessedEndpointSourceDependencies | None,
 ) -> OrderProcessedEndpointSource:
     del ctx, environment

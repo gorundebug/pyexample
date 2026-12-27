@@ -18,6 +18,9 @@ def test_validates_business_result_and_rejects_wrong_value() -> None:
         assert work is ctx
         await function.consume_message(work, stream, state, accepted, errors)
         with pytest.raises(ValueError):
-            await function.consume_message(work, stream, state, AnalyticsResult("high-value", 31, "join"), errors)
+            await function.consume_message(
+                work, stream, state, AnalyticsResult("high-value", 31, "join"), errors
+            )
         await function.end_request(work, stream, None, state)
+
     asyncio.run(run())

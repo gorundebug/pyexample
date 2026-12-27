@@ -23,31 +23,68 @@ class ServiceEndpoints:
 
         cfg = service.config
         if not isinstance(cfg, Config):
-            raise TypeError(
-                "Analytics Service requires analytics_service.internal.config.Config"
-            )
+            raise TypeError("Analytics Service requires analytics_service.internal.config.Config")
         self.consumers = []
-        consume_order_processed_consumer = kafka_source.make_aiokafka_endpoint_consumer(service._service_streams.consume_order_processed, service.functions.consume_order_processed)
+        consume_order_processed_consumer = kafka_source.make_aiokafka_endpoint_consumer(
+            service._service_streams.consume_order_processed,
+            service.functions.consume_order_processed,
+        )
         self.consumers.append(consume_order_processed_consumer)
-        analytics_schedule_consumer = cron_source.APSchedulerEndpointConsumer(service._service_streams.analytics_schedule, service.functions.analytics_schedule)
+        analytics_schedule_consumer = cron_source.APSchedulerEndpointConsumer(
+            service._service_streams.analytics_schedule, service.functions.analytics_schedule
+        )
         self.consumers.append(analytics_schedule_consumer)
-        analytics_orders_consumer = custom_source.TypedCustomEndpointConsumer(service._service_streams.analytics_orders, service.functions.analytics_orders, service.functions.analytics_orders)
+        analytics_orders_consumer = custom_source.TypedCustomEndpointConsumer(
+            service._service_streams.analytics_orders,
+            service.functions.analytics_orders,
+            service.functions.analytics_orders,
+        )
         self.consumers.append(analytics_orders_consumer)
-        analytics_payments_consumer = custom_source.TypedCustomEndpointConsumer(service._service_streams.analytics_payments, service.functions.analytics_payments, service.functions.analytics_payments)
+        analytics_payments_consumer = custom_source.TypedCustomEndpointConsumer(
+            service._service_streams.analytics_payments,
+            service.functions.analytics_payments,
+            service.functions.analytics_payments,
+        )
         self.consumers.append(analytics_payments_consumer)
-        analytics_shipments_consumer = custom_source.TypedCustomEndpointConsumer(service._service_streams.analytics_shipments, service.functions.analytics_shipments, service.functions.analytics_shipments)
+        analytics_shipments_consumer = custom_source.TypedCustomEndpointConsumer(
+            service._service_streams.analytics_shipments,
+            service.functions.analytics_shipments,
+            service.functions.analytics_shipments,
+        )
         self.consumers.append(analytics_shipments_consumer)
-        cycle_analytics_input_consumer = custom_source.TypedCustomEndpointConsumer(service._service_streams.cycle_analytics_input, service.functions.cycle_analytics_input, service.functions.cycle_analytics_input)
+        cycle_analytics_input_consumer = custom_source.TypedCustomEndpointConsumer(
+            service._service_streams.cycle_analytics_input,
+            service.functions.cycle_analytics_input,
+            service.functions.cycle_analytics_input,
+        )
         self.consumers.append(cycle_analytics_input_consumer)
-        write_cycle_analytics_consumer = custom_sink.make_custom_endpoint_consumer(service._service_streams.write_cycle_analytics, service.functions.write_cycle_analytics)
+        write_cycle_analytics_consumer = custom_sink.make_custom_endpoint_consumer(
+            service._service_streams.write_cycle_analytics, service.functions.write_cycle_analytics
+        )
         self.consumers.append(write_cycle_analytics_consumer)
-        substream_analytics_input_consumer = custom_source.TypedCustomEndpointConsumer(service._service_streams.substream_analytics_input, service.functions.substream_analytics_input, service.functions.substream_analytics_input)
+        substream_analytics_input_consumer = custom_source.TypedCustomEndpointConsumer(
+            service._service_streams.substream_analytics_input,
+            service.functions.substream_analytics_input,
+            service.functions.substream_analytics_input,
+        )
         self.consumers.append(substream_analytics_input_consumer)
-        write_substream_analytics_consumer = custom_sink.make_custom_endpoint_consumer(service._service_streams.write_substream_analytics, service.functions.write_substream_analytics)
+        write_substream_analytics_consumer = custom_sink.make_custom_endpoint_consumer(
+            service._service_streams.write_substream_analytics,
+            service.functions.write_substream_analytics,
+        )
         self.consumers.append(write_substream_analytics_consumer)
-        write_joined_analytics_consumer = custom_sink.make_custom_endpoint_consumer(service._service_streams.write_joined_analytics, service.functions.write_joined_analytics)
+        write_joined_analytics_consumer = custom_sink.make_custom_endpoint_consumer(
+            service._service_streams.write_joined_analytics,
+            service.functions.write_joined_analytics,
+        )
         self.consumers.append(write_joined_analytics_consumer)
-        write_high_value_analytics_consumer = custom_sink.make_custom_endpoint_consumer(service._service_streams.write_high_value_analytics, service.functions.write_high_value_analytics)
+        write_high_value_analytics_consumer = custom_sink.make_custom_endpoint_consumer(
+            service._service_streams.write_high_value_analytics,
+            service.functions.write_high_value_analytics,
+        )
         self.consumers.append(write_high_value_analytics_consumer)
-        write_standard_analytics_consumer = custom_sink.make_custom_endpoint_consumer(service._service_streams.write_standard_analytics, service.functions.write_standard_analytics)
+        write_standard_analytics_consumer = custom_sink.make_custom_endpoint_consumer(
+            service._service_streams.write_standard_analytics,
+            service.functions.write_standard_analytics,
+        )
         self.consumers.append(write_standard_analytics_consumer)

@@ -31,12 +31,27 @@ class ServiceStreams:
 
     def init_streams(self, config: Config, environment: Any, functions: ServiceFunctions) -> None:
         named = config.named
-        self.process_inventory_item = transformation.Input[OrderItem, OrderItemResult, Exception](named.streams.process_inventory_item, environment)
-        self.get_inventory_item_data = transformation.Process[OrderItem, OrderItemResult, InventoryFailure](named.streams.get_inventory_item_data, self.process_inventory_item, functions.get_inventory_item_data)
+        self.process_inventory_item = transformation.Input[OrderItem, OrderItemResult, Exception](
+            named.streams.process_inventory_item, environment
+        )
+        self.get_inventory_item_data = transformation.Process[
+            OrderItem, OrderItemResult, InventoryFailure
+        ](
+            named.streams.get_inventory_item_data,
+            self.process_inventory_item,
+            functions.get_inventory_item_data,
+        )
         self.get_inventory_item_error = self.get_inventory_item_data.error_stream
-        self.map_inventory_item_error = transformation.Map[InventoryFailure, OrderItemResult](named.streams.map_inventory_item_error, self.get_inventory_item_error, functions.map_inventory_item_error)
-        self.merge_inventory_result = transformation.Merge[OrderItemResult](named.streams.merge_inventory_result, self.get_inventory_item_data, self.map_inventory_item_error)
-
+        self.map_inventory_item_error = transformation.Map[InventoryFailure, OrderItemResult](
+            named.streams.map_inventory_item_error,
+            self.get_inventory_item_error,
+            functions.map_inventory_item_error,
+        )
+        self.merge_inventory_result = transformation.Merge[OrderItemResult](
+            named.streams.merge_inventory_result,
+            self.get_inventory_item_data,
+            self.map_inventory_item_error,
+        )
 
     def build(self) -> None:
         self.process_inventory_item.set_source(self.merge_inventory_result)

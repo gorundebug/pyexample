@@ -59,22 +59,47 @@ async def _execute_generated_workflow(
     await custom_workflow_makers_init(context, makers)
     functions = await init_functions(context, config, environment, makers)
     streams = init_streams(config, environment, functions)
-    make_workflow_sink_endpoint_consumer_with_result(streams.call_fan_out_activity_a, options=makers.temporal_submission_options.call_fan_out_activity_a)
-    make_workflow_sink_endpoint_consumer_with_result(streams.call_fan_out_activity_b, options=makers.temporal_submission_options.call_fan_out_activity_b)
-    make_workflow_sink_endpoint_consumer_with_result(streams.call_fan_out_activity_c, options=makers.temporal_submission_options.call_fan_out_activity_c)
-    make_workflow_sink_endpoint_consumer_with_result(streams.submit_activity_job, options=makers.temporal_submission_options.submit_activity_job)
-    make_workflow_sink_endpoint_consumer(streams.submit_fan_out_workflow_job, options=makers.temporal_submission_options.submit_fan_out_workflow_job)
-    make_workflow_sink_endpoint_consumer_with_result(streams.submit_workflow_job, options=makers.temporal_submission_options.submit_workflow_job)
-    make_workflow_sink_endpoint_consumer_with_result(streams.call_sequential_activity_a, options=makers.temporal_submission_options.call_sequential_activity_a)
-    make_workflow_sink_endpoint_consumer_with_result(streams.call_sequential_activity_b, options=makers.temporal_submission_options.call_sequential_activity_b)
+    make_workflow_sink_endpoint_consumer_with_result(
+        streams.call_fan_out_activity_a,
+        options=makers.temporal_submission_options.call_fan_out_activity_a,
+    )
+    make_workflow_sink_endpoint_consumer_with_result(
+        streams.call_fan_out_activity_b,
+        options=makers.temporal_submission_options.call_fan_out_activity_b,
+    )
+    make_workflow_sink_endpoint_consumer_with_result(
+        streams.call_fan_out_activity_c,
+        options=makers.temporal_submission_options.call_fan_out_activity_c,
+    )
+    make_workflow_sink_endpoint_consumer_with_result(
+        streams.submit_activity_job, options=makers.temporal_submission_options.submit_activity_job
+    )
+    make_workflow_sink_endpoint_consumer(
+        streams.submit_fan_out_workflow_job,
+        options=makers.temporal_submission_options.submit_fan_out_workflow_job,
+    )
+    make_workflow_sink_endpoint_consumer_with_result(
+        streams.submit_workflow_job, options=makers.temporal_submission_options.submit_workflow_job
+    )
+    make_workflow_sink_endpoint_consumer_with_result(
+        streams.call_sequential_activity_a,
+        options=makers.temporal_submission_options.call_sequential_activity_a,
+    )
+    make_workflow_sink_endpoint_consumer_with_result(
+        streams.call_sequential_activity_b,
+        options=makers.temporal_submission_options.call_sequential_activity_b,
+    )
 
     async def handler(envelope: EndpointEnvelope) -> EndpointResult:
         if endpoint_id == EndpointIds.TEMPORAL_WORKFLOW_SCHEDULE:
             return await execute_scheduled_workflow_graph_endpoint(
-                ctx=context, environment=environment,
-                stream=streams.temporal_workflow_schedule, envelope=envelope,
+                ctx=context,
+                environment=environment,
+                stream=streams.temporal_workflow_schedule,
+                envelope=envelope,
                 handler=functions.temporal_workflow_schedule,
             )
+
         async def activate(current: EndpointEnvelope) -> None:
             if endpoint_id == -1:
                 raise AssertionError("unreachable generated Temporal endpoint")
@@ -117,6 +142,8 @@ def _input_stream(streams: Any, endpoint_id: int) -> Any:
     if endpoint_id == EndpointIds.WORKFLOW_JOB:
         return streams.consume_workflow_job
     raise ValueError(f"unknown generated Temporal Workflow endpoint {endpoint_id}")
+
+
 @workflow.defn(name="temporal.endpoint.fan_out_workflow_job.workflow.v1")
 class FanOutWorkflowJobTemporalWorkflow:
     @workflow.run
@@ -129,6 +156,8 @@ class FanOutWorkflowJobTemporalWorkflow:
             EndpointIds.FAN_OUT_WORKFLOW_JOB,
             "temporal.endpoint.fan_out_workflow_job.workflow.v1",
         )
+
+
 @workflow.defn(name="temporal.endpoint.temporal_workflow_schedule.workflow.v1")
 class TemporalWorkflowScheduleTemporalWorkflow:
     @workflow.run
@@ -141,6 +170,8 @@ class TemporalWorkflowScheduleTemporalWorkflow:
             EndpointIds.TEMPORAL_WORKFLOW_SCHEDULE,
             "temporal.endpoint.temporal_workflow_schedule.workflow.v1",
         )
+
+
 @workflow.defn(name="temporal.endpoint.workflow_job.workflow.v1")
 class WorkflowJobTemporalWorkflow:
     @workflow.run
@@ -153,6 +184,8 @@ class WorkflowJobTemporalWorkflow:
             EndpointIds.WORKFLOW_JOB,
             "temporal.endpoint.workflow_job.workflow.v1",
         )
+
+
 TEMPORAL_WORKFLOWS: tuple[type[Any], ...] = (
     FanOutWorkflowJobTemporalWorkflow,
     TemporalWorkflowScheduleTemporalWorkflow,

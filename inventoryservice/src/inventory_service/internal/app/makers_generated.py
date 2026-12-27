@@ -57,7 +57,9 @@ def _default_maker(
     function is worse than refusing to build it at all.
     """
 
-    async def build(ctx: Context, config: _MakerConfig, environment: ServiceEnvironment) -> _MakerResult:
+    async def build(
+        ctx: Context, config: _MakerConfig, environment: ServiceEnvironment
+    ) -> _MakerResult:
         if _declares_dependencies(declaration):
             raise RuntimeError(refusal)
         return await maker(ctx, config, environment, None)
@@ -67,33 +69,40 @@ def _default_maker(
 
 @dataclass
 class ServiceMakers:
-    process_inventory_item: Callable[[Context, GrpcEndpointConfig, ServiceEnvironment], Awaitable[ProcessOrderItemSource]] = _default_maker(
+    process_inventory_item: Callable[
+        [Context, GrpcEndpointConfig, ServiceEnvironment], Awaitable[ProcessOrderItemSource]
+    ] = _default_maker(
         ProcessOrderItemSourceDependencies,
         make_process_order_item_source,
         "process_inventory_item uses the generated default, but ProcessOrderItemSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
     )
-    get_inventory_item_data: Callable[[Context, ProcessStreamConfig, ServiceEnvironment], Awaitable[GetInventoryItemData]] = _default_maker(
+    get_inventory_item_data: Callable[
+        [Context, ProcessStreamConfig, ServiceEnvironment], Awaitable[GetInventoryItemData]
+    ] = _default_maker(
         GetInventoryItemDataDependencies,
         make_get_inventory_item_data,
         "get_inventory_item_data uses the generated default, but GetInventoryItemDataDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
     )
-    map_inventory_item_error: Callable[[Context, MapStreamConfig, ServiceEnvironment], Awaitable[GetInventoryItemError]] = _default_maker(
+    map_inventory_item_error: Callable[
+        [Context, MapStreamConfig, ServiceEnvironment], Awaitable[GetInventoryItemError]
+    ] = _default_maker(
         GetInventoryItemErrorDependencies,
         make_get_inventory_item_error,
         "map_inventory_item_error uses the generated default, but GetInventoryItemErrorDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
     )
     # Infrastructure and business makers receive their own configuration.
-    http_application: Callable[[Context, ServiceEnvironment, ServiceConfig], Awaitable[web.Application]] = (
-        lambda _ctx, _environment, _config: _make_http_application()
-    )
-    grpc_server: Callable[[Context, ServiceEnvironment, ServiceConfig, GrpcHandlers], Awaitable[GrpcServer]] = (
-        lambda _ctx, _environment, config, handlers: _make_grpc_server(config, handlers)
-    )
-
+    http_application: Callable[
+        [Context, ServiceEnvironment, ServiceConfig], Awaitable[web.Application]
+    ] = lambda _ctx, _environment, _config: _make_http_application()
+    grpc_server: Callable[
+        [Context, ServiceEnvironment, ServiceConfig, GrpcHandlers], Awaitable[GrpcServer]
+    ] = lambda _ctx, _environment, config, handlers: _make_grpc_server(config, handlers)
 
     _initialized: bool = field(default=False, init=False)
 
-    async def init_makers(self, ctx: Context, custom_init: Callable[[Context], Awaitable[None]]) -> None:
+    async def init_makers(
+        self, ctx: Context, custom_init: Callable[[Context], Awaitable[None]]
+    ) -> None:
         if not self._initialized:
             await custom_init(ctx)
             self._initialized = True
@@ -118,10 +127,11 @@ class ServiceMakers:
 
 async def _make_http_application() -> web.Application:
     return web.Application()
-async def _make_grpc_server(
-    config: ServiceConfig, handlers: GrpcHandlers
-) -> GrpcServer:
+
+
+async def _make_grpc_server(config: ServiceConfig, handlers: GrpcHandlers) -> GrpcServer:
     return GrpcServer(config.grpc_host, config.grpc_port, handlers)
+
 
 class _MakerGroup:
     def __init__(self, parent: Context) -> None:
@@ -135,9 +145,7 @@ class _MakerGroup:
         environment: ServiceEnvironment,
         config: Any,
     ) -> Any:
-        return await self.invoke_call(
-            lambda: maker(self.context, environment, config)
-        )
+        return await self.invoke_call(lambda: maker(self.context, environment, config))
 
     async def invoke_call(self, maker: Callable[[], Awaitable[Any]]) -> Any:
         try:

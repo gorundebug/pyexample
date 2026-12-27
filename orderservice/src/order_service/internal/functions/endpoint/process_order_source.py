@@ -152,7 +152,15 @@ class ProcessOrderSource:
                         "available_qty": result.available_qty,
                         "reserved": result.reserved,
                         "status": result.status,
-                        **({"error": "Insufficient stock" if result.status == "OUT_OF_STOCK" else "Order item processing failed"} if result.error else {}),
+                        **(
+                            {
+                                "error": "Insufficient stock"
+                                if result.status == "OUT_OF_STOCK"
+                                else "Order item processing failed"
+                            }
+                            if result.error
+                            else {}
+                        ),
                     }
                     for result in handler_state.results
                 ]
@@ -215,7 +223,8 @@ class ProcessOrderSourceDependencies:
 
 async def make_process_order_source(
     ctx: Context,
-    _config: HttpEndpointConfig, environment: ServiceEnvironment,
+    _config: HttpEndpointConfig,
+    environment: ServiceEnvironment,
     dependencies: ProcessOrderSourceDependencies | None,
 ) -> ProcessOrderSource:
     del ctx, environment

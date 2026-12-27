@@ -8,7 +8,10 @@ from dataclasses import dataclass
 from typing import Any, Protocol, Self, cast
 
 from pyservicelib_gorundebug.runtime.context.context import Context
-from pyservicelib_gorundebug.runtime.environment import ServiceEnvironment, config_listener_environment
+from pyservicelib_gorundebug.runtime.environment import (
+    ServiceEnvironment,
+    config_listener_environment,
+)
 from pyservicelib_gorundebug.runtime.config.endpoint_types import GrpcEndpointConfig
 from pyservicelib_gorundebug.runtime.config.stream_types import ProcessStreamConfig
 from pyservicelib_gorundebug.runtime.config.stream_types import MapStreamConfig
@@ -23,11 +26,23 @@ from ..functions import (
 
 class FunctionMakers(Protocol):
     @property
-    def process_inventory_item(self) -> Callable[[Context, GrpcEndpointConfig, ServiceEnvironment], Awaitable[ProcessOrderItemSource]]: ...
+    def process_inventory_item(
+        self,
+    ) -> Callable[
+        [Context, GrpcEndpointConfig, ServiceEnvironment], Awaitable[ProcessOrderItemSource]
+    ]: ...
     @property
-    def get_inventory_item_data(self) -> Callable[[Context, ProcessStreamConfig, ServiceEnvironment], Awaitable[GetInventoryItemData]]: ...
+    def get_inventory_item_data(
+        self,
+    ) -> Callable[
+        [Context, ProcessStreamConfig, ServiceEnvironment], Awaitable[GetInventoryItemData]
+    ]: ...
     @property
-    def map_inventory_item_error(self) -> Callable[[Context, MapStreamConfig, ServiceEnvironment], Awaitable[GetInventoryItemError]]: ...
+    def map_inventory_item_error(
+        self,
+    ) -> Callable[
+        [Context, MapStreamConfig, ServiceEnvironment], Awaitable[GetInventoryItemError]
+    ]: ...
 
 
 @dataclass
@@ -37,11 +52,13 @@ class ServiceFunctions:
     map_inventory_item_error: GetInventoryItemError
 
     @classmethod
-    async def init_functions(cls, ctx: Context, config: Config, environment: ServiceEnvironment, makers: FunctionMakers) -> Self:
+    async def init_functions(
+        cls, ctx: Context, config: Config, environment: ServiceEnvironment, makers: FunctionMakers
+    ) -> Self:
         functions: dict[str, Any] = {}
         first_error_0: BaseException | None = None
         maker_context_0 = ctx.child()
-    
+
         async def invoke_0(maker: Callable[[], Awaitable[Any]]) -> Any:
             nonlocal first_error_0
             try:
@@ -51,14 +68,58 @@ class ServiceFunctions:
                     first_error_0 = error
                     maker_context_0.cancel()
                 raise
-    
+
         maker_calls_0: list[tuple[str, Awaitable[Any]]] = [
-            ("process_inventory_item", invoke_0(lambda: makers.process_inventory_item(maker_context_0, config.named.endpoints.process_order_item, config_listener_environment(environment, "endpoint", config.named.endpoints.process_order_item, config.config.generation, stream=config.named.streams.process_inventory_item)))),
-            ("get_inventory_item_data", invoke_0(lambda: makers.get_inventory_item_data(maker_context_0, config.named.streams.get_inventory_item_data, config_listener_environment(environment, "stream", config.named.streams.get_inventory_item_data, config.config.generation)))),
-            ("map_inventory_item_error", invoke_0(lambda: makers.map_inventory_item_error(maker_context_0, config.named.streams.map_inventory_item_error, config_listener_environment(environment, "stream", config.named.streams.map_inventory_item_error, config.config.generation)))),
+            (
+                "process_inventory_item",
+                invoke_0(
+                    lambda: makers.process_inventory_item(
+                        maker_context_0,
+                        config.named.endpoints.process_order_item,
+                        config_listener_environment(
+                            environment,
+                            "endpoint",
+                            config.named.endpoints.process_order_item,
+                            config.config.generation,
+                            stream=config.named.streams.process_inventory_item,
+                        ),
+                    )
+                ),
+            ),
+            (
+                "get_inventory_item_data",
+                invoke_0(
+                    lambda: makers.get_inventory_item_data(
+                        maker_context_0,
+                        config.named.streams.get_inventory_item_data,
+                        config_listener_environment(
+                            environment,
+                            "stream",
+                            config.named.streams.get_inventory_item_data,
+                            config.config.generation,
+                        ),
+                    )
+                ),
+            ),
+            (
+                "map_inventory_item_error",
+                invoke_0(
+                    lambda: makers.map_inventory_item_error(
+                        maker_context_0,
+                        config.named.streams.map_inventory_item_error,
+                        config_listener_environment(
+                            environment,
+                            "stream",
+                            config.named.streams.map_inventory_item_error,
+                            config.config.generation,
+                        ),
+                    )
+                ),
+            ),
         ]
         group_results_0 = await asyncio.gather(
-            *(call for _, call in maker_calls_0), return_exceptions=True,
+            *(call for _, call in maker_calls_0),
+            return_exceptions=True,
         )
         # Successful makers retain their caller-owned lifetime.
         if first_error_0 is not None:
@@ -66,7 +127,13 @@ class ServiceFunctions:
         for (name, _), value in zip(maker_calls_0, group_results_0):
             functions[name] = value
         return cls(
-            process_inventory_item=cast(ProcessOrderItemSource, functions["process_inventory_item"]),
-            get_inventory_item_data=cast(GetInventoryItemData, functions["get_inventory_item_data"]),
-            map_inventory_item_error=cast(GetInventoryItemError, functions["map_inventory_item_error"]),
+            process_inventory_item=cast(
+                ProcessOrderItemSource, functions["process_inventory_item"]
+            ),
+            get_inventory_item_data=cast(
+                GetInventoryItemData, functions["get_inventory_item_data"]
+            ),
+            map_inventory_item_error=cast(
+                GetInventoryItemError, functions["map_inventory_item_error"]
+            ),
         )

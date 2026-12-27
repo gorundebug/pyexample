@@ -10,7 +10,10 @@ from pyservicelib_gorundebug.runtime.environment.environment import (
 )
 from pyservicelib_gorundebug.runtime.environment.flags import flag_enabled
 from pyservicelib_gorundebug.runtime.environment.log.log import LogsEngine, NoopLogsEngine
-from pyservicelib_gorundebug.runtime.environment.metrics.metrics import MetricsEngine, NoopMetricsEngine
+from pyservicelib_gorundebug.runtime.environment.metrics.metrics import (
+    MetricsEngine,
+    NoopMetricsEngine,
+)
 from pyservicelib_gorundebug.runtime.environment.tracing.tracing import TracingEngine
 from pyservicelib_gorundebug.runtime.telemetry.telemetry import (
     create_otlp_logs_engine,
@@ -77,8 +80,12 @@ class Service(GeneratedService):
             environment: ServiceEnvironment,
         ) -> InvokeAnalyticsSubstream:
             return await make_invoke_analytics_substream(
-                ctx, config, environment,
-                InvokeAnalyticsSubstreamDependencies(self.get_analyze_analytics_substream_substream()),
+                ctx,
+                config,
+                environment,
+                InvokeAnalyticsSubstreamDependencies(
+                    self.get_analyze_analytics_substream_substream()
+                ),
             )
 
         self.makers.invoke_analytics_substream = make_function

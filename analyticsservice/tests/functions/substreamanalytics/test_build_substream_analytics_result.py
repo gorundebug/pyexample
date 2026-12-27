@@ -4,7 +4,9 @@ import asyncio
 from unittest.mock import AsyncMock
 from analytics_service.models.analytics_event import AnalyticsEvent
 from analytics_service.models.analytics_result import AnalyticsResult
-from analytics_service.internal.functions.substreamanalytics.build_substream_analytics_result import BuildSubstreamAnalyticsResult
+from analytics_service.internal.functions.substreamanalytics.build_substream_analytics_result import (
+    BuildSubstreamAnalyticsResult,
+)
 
 
 def test_doubles_value_and_preserves_correlation_key() -> None:

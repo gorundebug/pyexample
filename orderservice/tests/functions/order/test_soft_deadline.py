@@ -25,4 +25,5 @@ def test_no_deadline_uses_margin_and_expired_deadline_returns_zero() -> None:
         out = AsyncMock()
         await function.delay_error(None, value, RuntimeError("failed"), out)
         out.out.assert_not_awaited()
+
     asyncio.run(run())

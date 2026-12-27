@@ -1,6 +1,5 @@
 """User-owned function implementation. The generator never overwrites this file."""
 
-
 from pyservicelib_gorundebug.runtime.config.endpoint_types import GrpcEndpointConfig
 from pyservicelib_gorundebug.runtime.context.context import Context
 from pyservicelib_gorundebug.runtime.environment import ServiceEnvironment
@@ -98,7 +97,8 @@ class ProcessOrderItemSourceDependencies:
 
 async def make_process_order_item_source(
     ctx: Context,
-    _config: GrpcEndpointConfig, environment: ServiceEnvironment,
+    _config: GrpcEndpointConfig,
+    environment: ServiceEnvironment,
     dependencies: ProcessOrderItemSourceDependencies | None,
 ) -> ProcessOrderItemSource:
     del ctx, environment

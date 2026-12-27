@@ -1,4 +1,5 @@
 """Generated gRPC server adapter. DO NOT EDIT."""
+
 from dataclasses import dataclass
 from typing import Any, cast
 
@@ -10,6 +11,7 @@ from pyservicelib_gorundebug.runtime.environment.environment import AdmissionLif
 import inventory_service_api.generated.proto.inventoryserviceapi.inventoryserviceapi.generated_pb2_grpc as inventory_service_api_grpc_api
 import inventory_service_api.generated.proto.inventoryserviceapi.processorderitem.processorderitem_pb2 as process_inventory_item_grpc_messages
 
+
 @dataclass(slots=True)
 class GrpcHandlers:
     process_inventory_item: Any = None
@@ -18,7 +20,6 @@ class GrpcHandlers:
 class _InventoryServiceApiServicer(inventory_service_api_grpc_api.InventoryServiceApiServicer):
     def __init__(self, handlers: GrpcHandlers) -> None:
         self._process_inventory_item_handler = handlers.process_inventory_item
-
 
     async def ProcessOrderItem(
         self,

@@ -4,6 +4,7 @@ from pyservicelib_gorundebug.runtime.config.endpoint_types import TemporalEndpoi
 from pyservicelib_gorundebug.runtime.context.context import Context
 from pyservicelib_gorundebug.runtime.environment import ServiceEnvironment
 
+
 class FanoutActivityCEndpointSink:
     """Implement FanoutActivityCEndpointSink."""
 

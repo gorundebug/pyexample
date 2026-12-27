@@ -15,6 +15,7 @@ from pyservicelib_gorundebug.datasource.temporal import SubmissionOptions
 @dataclass(slots=True)
 class TemporalSubmissionOptions:
     """Per-Sink transport policies, also usable inside the Workflow sandbox."""
+
     call_fan_out_activity_a: Callable[[str], SubmissionOptions] | None = None
     call_fan_out_activity_b: Callable[[str], SubmissionOptions] | None = None
     call_fan_out_activity_c: Callable[[str], SubmissionOptions] | None = None

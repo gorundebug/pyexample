@@ -44,6 +44,7 @@ async def make_scheduled_activity_pause(
     """Construct ScheduledActivityPause for the configured service graph."""
     del ctx
     result = ScheduledActivityPause(_config.duration)
+
     def parse(snapshot: ServiceAppConfig) -> int:
         config = snapshot.get_stream_config_by_id(_config.id)
         if config.type != TransformationType.Delay:
@@ -58,7 +59,9 @@ async def make_scheduled_activity_pause(
         return None
 
     def apply(snapshot: ServiceAppConfig) -> None:
-        result.duration_ms = parse(snapshot)  # Unexpected failure propagates as a contract violation.
+        result.duration_ms = parse(
+            snapshot
+        )  # Unexpected failure propagates as a contract violation.
 
     environment.register_config_listener(ConfigListenerFunctions(verify, apply))
     return result

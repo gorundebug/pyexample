@@ -2,7 +2,9 @@
 
 import asyncio
 from analytics_service.models.analytics_event import AnalyticsEvent
-from analytics_service.internal.functions.cycleanalytics.continue_cycle_analytics import ContinueCycleAnalytics
+from analytics_service.internal.functions.cycleanalytics.continue_cycle_analytics import (
+    ContinueCycleAnalytics,
+)
 
 
 def test_cycle_boundary() -> None:

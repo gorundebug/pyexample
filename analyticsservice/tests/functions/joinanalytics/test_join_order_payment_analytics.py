@@ -4,7 +4,9 @@ import asyncio
 from unittest.mock import AsyncMock
 from analytics_service.models.analytics_event import AnalyticsEvent
 from analytics_service.models.analytics_result import AnalyticsResult
-from analytics_service.internal.functions.joinanalytics.join_order_payment_analytics import JoinOrderPaymentAnalytics
+from analytics_service.internal.functions.joinanalytics.join_order_payment_analytics import (
+    JoinOrderPaymentAnalytics,
+)
 
 
 def test_waits_for_both_sides_and_combines_values() -> None:
@@ -18,4 +20,5 @@ def test_waits_for_both_sides_and_combines_values() -> None:
         out.out.assert_not_awaited()
         assert await function.join(None, "order-1", orders, payments, out, None)
         out.out.assert_awaited_once_with(AnalyticsResult("order-1", 30, "join"))
+
     asyncio.run(run())

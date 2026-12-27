@@ -48,14 +48,20 @@ class _SubStreamHandle[T, R]:
 
 @dataclass(slots=True)
 class ServiceSubStreams:
-    analyze_analytics_substream: _SubStreamHandle[AnalyticsEvent, AnalyticsResult] = field(default_factory=lambda: _SubStreamHandle[AnalyticsEvent, AnalyticsResult]())
+    analyze_analytics_substream: _SubStreamHandle[AnalyticsEvent, AnalyticsResult] = field(
+        default_factory=lambda: _SubStreamHandle[AnalyticsEvent, AnalyticsResult]()
+    )
 
     def bind_config(self, config: Config) -> None:
-        self.analyze_analytics_substream.bound_config = config.named.streams.analyze_analytics_substream
+        self.analyze_analytics_substream.bound_config = (
+            config.named.streams.analyze_analytics_substream
+        )
 
 
 class SubStreamAccessors:
     _substreams: ServiceSubStreams
 
-    def get_analyze_analytics_substream_substream(self) -> SubStreamHandle[AnalyticsEvent, AnalyticsResult]:
+    def get_analyze_analytics_substream_substream(
+        self,
+    ) -> SubStreamHandle[AnalyticsEvent, AnalyticsResult]:
         return self._substreams.analyze_analytics_substream

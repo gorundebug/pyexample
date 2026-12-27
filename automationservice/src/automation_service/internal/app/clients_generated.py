@@ -11,7 +11,6 @@ from .makers_generated import _MakerGroup
 
 @dataclass
 class ServiceClients:
-
     def maker_calls(self, group: _MakerGroup, service: Any) -> list[tuple[str, Awaitable[Any]]]:
         named = service.config.named
         calls: list[tuple[str, Awaitable[Any]]] = []

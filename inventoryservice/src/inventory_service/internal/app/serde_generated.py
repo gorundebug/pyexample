@@ -20,7 +20,7 @@ from inventory_service.models.inventory_failure import (
 
 class ServiceSerdes:
     @staticmethod
-    def get_serde( type_name: str) -> Serializer | None:
+    def get_serde(type_name: str) -> Serializer | None:
         if type_name == "InventoryFailure":
             return DataclassJsonSerde("InventoryFailure", InventoryFailure)
         if type_name == "OrderItem":
@@ -29,9 +29,12 @@ class ServiceSerdes:
             return DataclassJsonSerde("OrderItemResult", OrderItemResult)
         return None
 
-
     @staticmethod
     def register(environment: Any) -> None:
-        environment.register_serde("InventoryFailure", DataclassJsonSerde("InventoryFailure", InventoryFailure))
+        environment.register_serde(
+            "InventoryFailure", DataclassJsonSerde("InventoryFailure", InventoryFailure)
+        )
         environment.register_serde("OrderItem", DataclassJsonSerde("OrderItem", OrderItem))
-        environment.register_serde("OrderItemResult", DataclassJsonSerde("OrderItemResult", OrderItemResult))
+        environment.register_serde(
+            "OrderItemResult", DataclassJsonSerde("OrderItemResult", OrderItemResult)
+        )

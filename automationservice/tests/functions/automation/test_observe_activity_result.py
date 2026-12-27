@@ -2,7 +2,9 @@
 
 import asyncio
 from unittest.mock import AsyncMock
-from automation_service.internal.functions.automation.observe_activity_result import ObserveActivityResult
+from automation_service.internal.functions.automation.observe_activity_result import (
+    ObserveActivityResult,
+)
 
 
 def test_emits_the_expected_job_result() -> None:

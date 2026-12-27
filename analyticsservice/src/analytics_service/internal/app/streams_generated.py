@@ -30,7 +30,9 @@ from analytics_service.models.analytics_result import (
 
 @dataclass(slots=True)
 class ServiceStreams:
-    analyze_analytics_substream: transformation.SubStream[AnalyticsEvent, AnalyticsResult] | None = None
+    analyze_analytics_substream: (
+        transformation.SubStream[AnalyticsEvent, AnalyticsResult] | None
+    ) = None
     consume_order_processed: Any = None
     count_order_processed: Any = None
     analytics_schedule: Any = None
@@ -67,44 +69,158 @@ class ServiceStreams:
 
     def init_streams(self, config: Config, environment: Any, functions: ServiceFunctions) -> None:
         named = config.named
-        self.cycle_analytics_link = transformation.Link[AnalyticsEvent](named.streams.cycle_analytics_link, environment)
-        self.consume_order_processed = transformation.Input[OrderProcessed, OrderProcessed, Exception](named.streams.consume_order_processed, environment)
-        self.count_order_processed = transformation.Process[OrderProcessed, OrderProcessed, Exception](named.streams.count_order_processed, self.consume_order_processed, functions.count_order_processed)
-        self.analytics_schedule = transformation.Input[str, object, Exception](named.streams.analytics_schedule, environment)
-        self.analytics_orders = transformation.Input[AnalyticsEvent, object, Exception](named.streams.analytics_orders, environment)
-        self.analytics_payments = transformation.Input[AnalyticsEvent, object, Exception](named.streams.analytics_payments, environment)
-        self.analytics_shipments = transformation.Input[AnalyticsEvent, object, Exception](named.streams.analytics_shipments, environment)
-        self.split_analytics_orders = transformation.Split[AnalyticsEvent](named.streams.split_analytics_orders, self.analytics_orders)
-        self.split_analytics_payments = transformation.Split[AnalyticsEvent](named.streams.split_analytics_payments, self.analytics_payments)
-        self.cycle_analytics_input = transformation.Input[AnalyticsEvent, object, Exception](named.streams.cycle_analytics_input, environment)
-        self.merge_cycle_analytics = transformation.Merge[AnalyticsEvent](named.streams.merge_cycle_analytics, self.cycle_analytics_input, self.cycle_analytics_link)
-        self.advance_cycle_analytics = transformation.Map[AnalyticsEvent, AnalyticsEvent](named.streams.advance_cycle_analytics, self.merge_cycle_analytics, functions.advance_cycle_analytics)
-        self.split_cycle_analytics = transformation.Split[AnalyticsEvent](named.streams.split_cycle_analytics, self.advance_cycle_analytics)
-        self.complete_cycle_analytics = transformation.Filter[AnalyticsEvent](named.streams.complete_cycle_analytics, self.split_cycle_analytics.add_stream(), functions.complete_cycle_analytics)
-        self.continue_cycle_analytics = transformation.Filter[AnalyticsEvent](named.streams.continue_cycle_analytics, self.split_cycle_analytics.add_stream(), functions.continue_cycle_analytics)
-        self.write_cycle_analytics = transformation.Sink[AnalyticsEvent, Exception](named.streams.write_cycle_analytics, self.complete_cycle_analytics)
-        self.substream_analytics_input = transformation.Input[AnalyticsEvent, object, Exception](named.streams.substream_analytics_input, environment)
-        self.invoke_analytics_substream = transformation.Map[AnalyticsEvent, AnalyticsResult](named.streams.invoke_analytics_substream, self.substream_analytics_input, functions.invoke_analytics_substream)
-        self.write_substream_analytics = transformation.Sink[AnalyticsResult, Exception](named.streams.write_substream_analytics, self.invoke_analytics_substream)
-        self.key_orders_for_join = transformation.KeyBy[AnalyticsEvent, str, AnalyticsEvent](named.streams.key_orders_for_join, self.split_analytics_orders.add_stream(), functions.key_orders_for_join)
-        self.key_payments_for_join = transformation.KeyBy[AnalyticsEvent, str, AnalyticsEvent](named.streams.key_payments_for_join, self.split_analytics_payments.add_stream(), functions.key_payments_for_join)
-        self.join_order_payment_analytics = transformation.Join[str, AnalyticsEvent, AnalyticsEvent, AnalyticsResult](named.streams.join_order_payment_analytics, self.key_orders_for_join, self.key_payments_for_join, functions.join_order_payment_analytics)
-        self.write_joined_analytics = transformation.Sink[AnalyticsResult, Exception](named.streams.write_joined_analytics, self.join_order_payment_analytics)
-        self.key_orders_for_multi_join = transformation.KeyBy[AnalyticsEvent, str, AnalyticsEvent](named.streams.key_orders_for_multi_join, self.split_analytics_orders.add_stream(), functions.key_orders_for_multi_join)
-        self.key_payments_for_multi_join = transformation.KeyBy[AnalyticsEvent, str, AnalyticsEvent](named.streams.key_payments_for_multi_join, self.split_analytics_payments.add_stream(), functions.key_payments_for_multi_join)
-        self.key_shipments_for_multi_join = transformation.KeyBy[AnalyticsEvent, str, AnalyticsEvent](named.streams.key_shipments_for_multi_join, self.analytics_shipments, functions.key_shipments_for_multi_join)
-        self.multi_join_analytics_events = transformation.MultiJoin[str, AnalyticsEvent, AnalyticsResult](named.streams.multi_join_analytics_events, self.key_orders_for_multi_join, functions.multi_join_analytics_events)
-        transformation.MultiJoinLink(self.multi_join_analytics_events, self.key_payments_for_multi_join)
-        transformation.MultiJoinLink(self.multi_join_analytics_events, self.key_shipments_for_multi_join)
-        self.route_analytics_result = transformation.Case[AnalyticsResult](named.streams.route_analytics_result, self.multi_join_analytics_events, functions.route_analytics_result)
-        self.high_value_analytics = transformation.When[AnalyticsResult, AnalyticsResult](named.streams.high_value_analytics, self.route_analytics_result)
-        self.standard_analytics = transformation.When[AnalyticsResult, AnalyticsResult](named.streams.standard_analytics, self.route_analytics_result)
-        self.write_high_value_analytics = transformation.Sink[AnalyticsResult, Exception](named.streams.write_high_value_analytics, self.high_value_analytics)
-        self.write_standard_analytics = transformation.Sink[AnalyticsResult, Exception](named.streams.write_standard_analytics, self.standard_analytics)
-        self.analyze_analytics_substream = transformation.SubStream[AnalyticsEvent, AnalyticsResult](named.streams.analyze_analytics_substream, environment)
-        environment._substreams.analyze_analytics_substream.target = self.analyze_analytics_substream
-        self.build_substream_analytics_result = transformation.Map[AnalyticsEvent, AnalyticsResult](named.streams.build_substream_analytics_result, self.analyze_analytics_substream, functions.build_substream_analytics_result)
-
+        self.cycle_analytics_link = transformation.Link[AnalyticsEvent](
+            named.streams.cycle_analytics_link, environment
+        )
+        self.consume_order_processed = transformation.Input[
+            OrderProcessed, OrderProcessed, Exception
+        ](named.streams.consume_order_processed, environment)
+        self.count_order_processed = transformation.Process[
+            OrderProcessed, OrderProcessed, Exception
+        ](
+            named.streams.count_order_processed,
+            self.consume_order_processed,
+            functions.count_order_processed,
+        )
+        self.analytics_schedule = transformation.Input[str, object, Exception](
+            named.streams.analytics_schedule, environment
+        )
+        self.analytics_orders = transformation.Input[AnalyticsEvent, object, Exception](
+            named.streams.analytics_orders, environment
+        )
+        self.analytics_payments = transformation.Input[AnalyticsEvent, object, Exception](
+            named.streams.analytics_payments, environment
+        )
+        self.analytics_shipments = transformation.Input[AnalyticsEvent, object, Exception](
+            named.streams.analytics_shipments, environment
+        )
+        self.split_analytics_orders = transformation.Split[AnalyticsEvent](
+            named.streams.split_analytics_orders, self.analytics_orders
+        )
+        self.split_analytics_payments = transformation.Split[AnalyticsEvent](
+            named.streams.split_analytics_payments, self.analytics_payments
+        )
+        self.cycle_analytics_input = transformation.Input[AnalyticsEvent, object, Exception](
+            named.streams.cycle_analytics_input, environment
+        )
+        self.merge_cycle_analytics = transformation.Merge[AnalyticsEvent](
+            named.streams.merge_cycle_analytics,
+            self.cycle_analytics_input,
+            self.cycle_analytics_link,
+        )
+        self.advance_cycle_analytics = transformation.Map[AnalyticsEvent, AnalyticsEvent](
+            named.streams.advance_cycle_analytics,
+            self.merge_cycle_analytics,
+            functions.advance_cycle_analytics,
+        )
+        self.split_cycle_analytics = transformation.Split[AnalyticsEvent](
+            named.streams.split_cycle_analytics, self.advance_cycle_analytics
+        )
+        self.complete_cycle_analytics = transformation.Filter[AnalyticsEvent](
+            named.streams.complete_cycle_analytics,
+            self.split_cycle_analytics.add_stream(),
+            functions.complete_cycle_analytics,
+        )
+        self.continue_cycle_analytics = transformation.Filter[AnalyticsEvent](
+            named.streams.continue_cycle_analytics,
+            self.split_cycle_analytics.add_stream(),
+            functions.continue_cycle_analytics,
+        )
+        self.write_cycle_analytics = transformation.Sink[AnalyticsEvent, Exception](
+            named.streams.write_cycle_analytics, self.complete_cycle_analytics
+        )
+        self.substream_analytics_input = transformation.Input[AnalyticsEvent, object, Exception](
+            named.streams.substream_analytics_input, environment
+        )
+        self.invoke_analytics_substream = transformation.Map[AnalyticsEvent, AnalyticsResult](
+            named.streams.invoke_analytics_substream,
+            self.substream_analytics_input,
+            functions.invoke_analytics_substream,
+        )
+        self.write_substream_analytics = transformation.Sink[AnalyticsResult, Exception](
+            named.streams.write_substream_analytics, self.invoke_analytics_substream
+        )
+        self.key_orders_for_join = transformation.KeyBy[AnalyticsEvent, str, AnalyticsEvent](
+            named.streams.key_orders_for_join,
+            self.split_analytics_orders.add_stream(),
+            functions.key_orders_for_join,
+        )
+        self.key_payments_for_join = transformation.KeyBy[AnalyticsEvent, str, AnalyticsEvent](
+            named.streams.key_payments_for_join,
+            self.split_analytics_payments.add_stream(),
+            functions.key_payments_for_join,
+        )
+        self.join_order_payment_analytics = transformation.Join[
+            str, AnalyticsEvent, AnalyticsEvent, AnalyticsResult
+        ](
+            named.streams.join_order_payment_analytics,
+            self.key_orders_for_join,
+            self.key_payments_for_join,
+            functions.join_order_payment_analytics,
+        )
+        self.write_joined_analytics = transformation.Sink[AnalyticsResult, Exception](
+            named.streams.write_joined_analytics, self.join_order_payment_analytics
+        )
+        self.key_orders_for_multi_join = transformation.KeyBy[AnalyticsEvent, str, AnalyticsEvent](
+            named.streams.key_orders_for_multi_join,
+            self.split_analytics_orders.add_stream(),
+            functions.key_orders_for_multi_join,
+        )
+        self.key_payments_for_multi_join = transformation.KeyBy[
+            AnalyticsEvent, str, AnalyticsEvent
+        ](
+            named.streams.key_payments_for_multi_join,
+            self.split_analytics_payments.add_stream(),
+            functions.key_payments_for_multi_join,
+        )
+        self.key_shipments_for_multi_join = transformation.KeyBy[
+            AnalyticsEvent, str, AnalyticsEvent
+        ](
+            named.streams.key_shipments_for_multi_join,
+            self.analytics_shipments,
+            functions.key_shipments_for_multi_join,
+        )
+        self.multi_join_analytics_events = transformation.MultiJoin[
+            str, AnalyticsEvent, AnalyticsResult
+        ](
+            named.streams.multi_join_analytics_events,
+            self.key_orders_for_multi_join,
+            functions.multi_join_analytics_events,
+        )
+        transformation.MultiJoinLink(
+            self.multi_join_analytics_events, self.key_payments_for_multi_join
+        )
+        transformation.MultiJoinLink(
+            self.multi_join_analytics_events, self.key_shipments_for_multi_join
+        )
+        self.route_analytics_result = transformation.Case[AnalyticsResult](
+            named.streams.route_analytics_result,
+            self.multi_join_analytics_events,
+            functions.route_analytics_result,
+        )
+        self.high_value_analytics = transformation.When[AnalyticsResult, AnalyticsResult](
+            named.streams.high_value_analytics, self.route_analytics_result
+        )
+        self.standard_analytics = transformation.When[AnalyticsResult, AnalyticsResult](
+            named.streams.standard_analytics, self.route_analytics_result
+        )
+        self.write_high_value_analytics = transformation.Sink[AnalyticsResult, Exception](
+            named.streams.write_high_value_analytics, self.high_value_analytics
+        )
+        self.write_standard_analytics = transformation.Sink[AnalyticsResult, Exception](
+            named.streams.write_standard_analytics, self.standard_analytics
+        )
+        self.analyze_analytics_substream = transformation.SubStream[
+            AnalyticsEvent, AnalyticsResult
+        ](named.streams.analyze_analytics_substream, environment)
+        environment._substreams.analyze_analytics_substream.target = (
+            self.analyze_analytics_substream
+        )
+        self.build_substream_analytics_result = transformation.Map[AnalyticsEvent, AnalyticsResult](
+            named.streams.build_substream_analytics_result,
+            self.analyze_analytics_substream,
+            functions.build_substream_analytics_result,
+        )
 
     def build(self) -> None:
         if self.analyze_analytics_substream is None:

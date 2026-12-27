@@ -14,7 +14,16 @@ from order_service.internal.config import Config
 
 
 GROUPS: list[list[str]] = [
-    ["publish_order_processed", "process_order_item", "process_order", "map_order_item_result_to_order_state", "map_to_order_processed", "map_to_order_state", "process_order_items", "soft_deadline", ],
+    [
+        "publish_order_processed",
+        "process_order_item",
+        "process_order",
+        "map_order_item_result_to_order_state",
+        "map_to_order_processed",
+        "map_to_order_state",
+        "process_order_items",
+        "soft_deadline",
+    ],
 ]
 
 
@@ -34,7 +43,9 @@ async def test_function_groups_start_all_members_before_advancing() -> None:
     barriers = [asyncio.Event() for _ in GROUPS]
     instances: dict[str, object] = {}
 
-    def maker(name: str, index: int) -> Callable[[Context, Any, ServiceEnvironment], Awaitable[Any]]:
+    def maker(
+        name: str, index: int
+    ) -> Callable[[Context, Any, ServiceEnvironment], Awaitable[Any]]:
         async def create(_ctx: Context, _config: Any, _environment: ServiceEnvironment) -> Any:
             if index:
                 assert completed[index - 1] == set(GROUPS[index - 1])
@@ -70,7 +81,9 @@ async def test_failed_group_waits_for_members_and_stops_following_groups() -> No
     failure = RuntimeError("initializer regression sentinel")
     first_name = GROUPS[0][0]
 
-    def maker(name: str, index: int) -> Callable[[Context, Any, ServiceEnvironment], Awaitable[Any]]:
+    def maker(
+        name: str, index: int
+    ) -> Callable[[Context, Any, ServiceEnvironment], Awaitable[Any]]:
         async def create(_ctx: Context, _config: Any, _environment: ServiceEnvironment) -> Any:
             assert index == 0, "a later group started after failure"
             entered.add(name)

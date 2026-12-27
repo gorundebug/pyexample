@@ -3,7 +3,9 @@
 import asyncio
 from unittest.mock import AsyncMock
 from analytics_service.models.analytics_event import AnalyticsEvent
-from analytics_service.internal.functions.cycleanalytics.advance_cycle_analytics import AdvanceCycleAnalytics
+from analytics_service.internal.functions.cycleanalytics.advance_cycle_analytics import (
+    AdvanceCycleAnalytics,
+)
 
 
 def test_increments_without_mutating_input() -> None:

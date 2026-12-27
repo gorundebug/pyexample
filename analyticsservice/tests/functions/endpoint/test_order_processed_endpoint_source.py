@@ -6,7 +6,9 @@ import json
 from datetime import datetime, timezone
 from unittest.mock import Mock
 from model.models.order_processed import OrderProcessed
-from analytics_service.internal.functions.endpoint.order_processed_endpoint_source import OrderProcessedEndpointSource
+from analytics_service.internal.functions.endpoint.order_processed_endpoint_source import (
+    OrderProcessedEndpointSource,
+)
 
 
 def test_decodes_and_commits_only_after_pipeline_result() -> None:
@@ -14,7 +16,16 @@ def test_decodes_and_commits_only_after_pipeline_result() -> None:
         function = OrderProcessedEndpointSource()
         sc, message, result = AsyncMock(), Mock(), Mock()
         now = datetime(2026, 8, 24, tzinfo=timezone.utc)
-        message.value = json.dumps(dict(order_id="order-1", event_id="event-1", status="CONFIRMED", processed_at=now.isoformat(), total_items=2, confirmed_items=2)).encode()
+        message.value = json.dumps(
+            dict(
+                order_id="order-1",
+                event_id="event-1",
+                status="CONFIRMED",
+                processed_at=now.isoformat(),
+                total_items=2,
+                confirmed_items=2,
+            )
+        ).encode()
         state = await function.begin_request(sc)
         await function.consume_message(sc, state, message, result)
         value = OrderProcessed("order-1", "CONFIRMED", now, 2, 2, event_id="event-1")
@@ -27,4 +38,5 @@ def test_decodes_and_commits_only_after_pipeline_result() -> None:
         message.mark_message.assert_called_once_with("processed")
         result.done.assert_called_once_with()
         await function.end_request(sc, None, state)
+
     asyncio.run(run())

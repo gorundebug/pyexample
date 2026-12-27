@@ -12,6 +12,8 @@ from pyservicelib_gorundebug.runtime.common import (
     SubStream,
     SubStreamCollectorFunc,
 )
+
+
 class InvokeAnalyticsSubstream:
     """Invoke the service-local analytics SubStream and emit its returned result."""
 
@@ -38,7 +40,9 @@ class InvokeAnalyticsSubstreamDependencies:
 
     analyze_analytics_substream: SubStream[AnalyticsEvent, AnalyticsResult]
 
-    def __init__(self, analyze_analytics_substream: SubStream[AnalyticsEvent, AnalyticsResult]) -> None:
+    def __init__(
+        self, analyze_analytics_substream: SubStream[AnalyticsEvent, AnalyticsResult]
+    ) -> None:
         self.analyze_analytics_substream = analyze_analytics_substream
 
 

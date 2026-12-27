@@ -20,11 +20,22 @@ class ServiceClients:
         named = service.config.named
         calls: list[tuple[str, Awaitable[Any]]] = []
         for _ in range(named.data_connectors.inventory_service_api.connections_count):
-            calls.append(("inventory_service_api_grpc_channel", group.invoke_call(lambda: service.makers.inventory_service_api_grpc_channel(group.context, service, named.data_connectors.inventory_service_api))))
+            calls.append(
+                (
+                    "inventory_service_api_grpc_channel",
+                    group.invoke_call(
+                        lambda: service.makers.inventory_service_api_grpc_channel(
+                            group.context, service, named.data_connectors.inventory_service_api
+                        )
+                    ),
+                )
+            )
         return calls
 
     def bind(self, infrastructure: dict[str, list[Any]]) -> None:
-        self.inventory_service_api_grpc_channels = cast(list[grpc.aio.Channel], infrastructure["inventory_service_api_grpc_channel"])
+        self.inventory_service_api_grpc_channels = cast(
+            list[grpc.aio.Channel], infrastructure["inventory_service_api_grpc_channel"]
+        )
         self.channels.extend(self.inventory_service_api_grpc_channels)
         pass
 

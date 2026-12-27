@@ -14,7 +14,18 @@ from .makers_generated import _MakerGroup
 
 class ServiceServers:
     def maker_calls(self, group: _MakerGroup, service: Any) -> list[tuple[str, Awaitable[Any]]]:
-        return [("http_application", group.invoke_call(lambda: service.makers.http_application(group.context, service, service.service_config)))]
+        return [
+            (
+                "http_application",
+                group.invoke_call(
+                    lambda: service.makers.http_application(
+                        group.context, service, service.service_config
+                    )
+                ),
+            )
+        ]
 
     def bind(self, infrastructure: dict[str, list[Any]], service: Any) -> None:
-        service.replace_http_application(cast(web.Application, infrastructure["http_application"][0]))
+        service.replace_http_application(
+            cast(web.Application, infrastructure["http_application"][0])
+        )

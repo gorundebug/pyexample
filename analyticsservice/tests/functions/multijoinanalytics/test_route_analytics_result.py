@@ -2,7 +2,9 @@
 
 import pytest
 from analytics_service.models.analytics_result import AnalyticsResult
-from analytics_service.internal.functions.multijoinanalytics.route_analytics_result import RouteAnalyticsResult
+from analytics_service.internal.functions.multijoinanalytics.route_analytics_result import (
+    RouteAnalyticsResult,
+)
 
 
 def test_routes_on_threshold_and_rejects_invalid_branch_count() -> None:

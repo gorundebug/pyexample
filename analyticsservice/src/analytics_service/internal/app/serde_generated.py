@@ -26,7 +26,7 @@ from analytics_service.models.analytics_result import (
 
 class ServiceSerdes:
     @staticmethod
-    def get_serde( type_name: str) -> Serializer | None:
+    def get_serde(type_name: str) -> Serializer | None:
         if type_name == "AnalyticsEvent":
             return DataclassJsonSerde("AnalyticsEvent", AnalyticsEvent)
         if type_name == "AnalyticsResult":
@@ -35,9 +35,14 @@ class ServiceSerdes:
             return DataclassJsonSerde("OrderProcessed", OrderProcessed)
         return None
 
-
     @staticmethod
     def register(environment: Any) -> None:
-        environment.register_serde("AnalyticsEvent", DataclassJsonSerde("AnalyticsEvent", AnalyticsEvent))
-        environment.register_serde("AnalyticsResult", DataclassJsonSerde("AnalyticsResult", AnalyticsResult))
-        environment.register_serde("OrderProcessed", DataclassJsonSerde("OrderProcessed", OrderProcessed))
+        environment.register_serde(
+            "AnalyticsEvent", DataclassJsonSerde("AnalyticsEvent", AnalyticsEvent)
+        )
+        environment.register_serde(
+            "AnalyticsResult", DataclassJsonSerde("AnalyticsResult", AnalyticsResult)
+        )
+        environment.register_serde(
+            "OrderProcessed", DataclassJsonSerde("OrderProcessed", OrderProcessed)
+        )

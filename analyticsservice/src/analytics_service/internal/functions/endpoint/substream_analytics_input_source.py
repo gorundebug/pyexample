@@ -7,6 +7,8 @@ from pyservicelib_gorundebug.runtime.context.context import Context
 from pyservicelib_gorundebug.runtime.environment import ServiceEnvironment
 from pyservicelib_gorundebug.datasource.localsource.custom import ResultContext
 from pyservicelib_gorundebug.runtime.common import Consume, StreamContext
+
+
 class SubstreamAnalyticsInputSource:
     """Produce one deterministic analytics event that invokes the service-local SubStream example."""
 
@@ -42,9 +44,7 @@ class SubstreamAnalyticsInputSource:
         sc: StreamContext[AnalyticsEvent, AnalyticsEvent, Exception],
         handler_state: None,
         value: AnalyticsEvent,
-        result_ctx: ResultContext[
-            None, AnalyticsEvent, AnalyticsEvent, Exception
-        ],
+        result_ctx: ResultContext[None, AnalyticsEvent, AnalyticsEvent, Exception],
     ) -> None:
         del ctx, handler_state
         await sc.collect(value)

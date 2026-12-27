@@ -80,7 +80,9 @@ def _default_maker(
     function is worse than refusing to build it at all.
     """
 
-    async def build(ctx: Context, config: _MakerConfig, environment: ServiceEnvironment) -> _MakerResult:
+    async def build(
+        ctx: Context, config: _MakerConfig, environment: ServiceEnvironment
+    ) -> _MakerResult:
         if _declares_dependencies(declaration):
             raise RuntimeError(refusal)
         return await maker(ctx, config, environment, None)
@@ -90,61 +92,79 @@ def _default_maker(
 
 @dataclass
 class ServiceMakers:
-    publish_order_processed: Callable[[Context, KafkaEndpointConfig, ServiceEnvironment], Awaitable[OrderProcessedEndpointSink]] = _default_maker(
+    publish_order_processed: Callable[
+        [Context, KafkaEndpointConfig, ServiceEnvironment], Awaitable[OrderProcessedEndpointSink]
+    ] = _default_maker(
         OrderProcessedEndpointSinkDependencies,
         make_order_processed_endpoint_sink,
         "publish_order_processed uses the generated default, but OrderProcessedEndpointSinkDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
     )
-    process_order_item: Callable[[Context, GrpcEndpointConfig, ServiceEnvironment], Awaitable[ProcessOrderItemSink]] = _default_maker(
+    process_order_item: Callable[
+        [Context, GrpcEndpointConfig, ServiceEnvironment], Awaitable[ProcessOrderItemSink]
+    ] = _default_maker(
         ProcessOrderItemSinkDependencies,
         make_process_order_item_sink,
         "process_order_item uses the generated default, but ProcessOrderItemSinkDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
     )
-    process_order: Callable[[Context, HttpEndpointConfig, ServiceEnvironment], Awaitable[ProcessOrderSource]] = _default_maker(
+    process_order: Callable[
+        [Context, HttpEndpointConfig, ServiceEnvironment], Awaitable[ProcessOrderSource]
+    ] = _default_maker(
         ProcessOrderSourceDependencies,
         make_process_order_source,
         "process_order uses the generated default, but ProcessOrderSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
     )
-    map_order_item_result_to_order_state: Callable[[Context, MapStreamConfig, ServiceEnvironment], Awaitable[MapOrderItemResultToOrderState]] = _default_maker(
+    map_order_item_result_to_order_state: Callable[
+        [Context, MapStreamConfig, ServiceEnvironment], Awaitable[MapOrderItemResultToOrderState]
+    ] = _default_maker(
         MapOrderItemResultToOrderStateDependencies,
         make_map_order_item_result_to_order_state,
         "map_order_item_result_to_order_state uses the generated default, but MapOrderItemResultToOrderStateDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
     )
-    map_to_order_processed: Callable[[Context, MapStreamConfig, ServiceEnvironment], Awaitable[MapToOrderProcessed]] = _default_maker(
+    map_to_order_processed: Callable[
+        [Context, MapStreamConfig, ServiceEnvironment], Awaitable[MapToOrderProcessed]
+    ] = _default_maker(
         MapToOrderProcessedDependencies,
         make_map_to_order_processed,
         "map_to_order_processed uses the generated default, but MapToOrderProcessedDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
     )
-    map_to_order_state: Callable[[Context, MapStreamConfig, ServiceEnvironment], Awaitable[MapToOrderState]] = _default_maker(
+    map_to_order_state: Callable[
+        [Context, MapStreamConfig, ServiceEnvironment], Awaitable[MapToOrderState]
+    ] = _default_maker(
         MapToOrderStateDependencies,
         make_map_to_order_state,
         "map_to_order_state uses the generated default, but MapToOrderStateDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
     )
-    process_order_items: Callable[[Context, FlatMapStreamConfig, ServiceEnvironment], Awaitable[ProcessOrderItems]] = _default_maker(
+    process_order_items: Callable[
+        [Context, FlatMapStreamConfig, ServiceEnvironment], Awaitable[ProcessOrderItems]
+    ] = _default_maker(
         ProcessOrderItemsDependencies,
         make_process_order_items,
         "process_order_items uses the generated default, but ProcessOrderItemsDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
     )
-    soft_deadline: Callable[[Context, DelayStreamConfig, ServiceEnvironment], Awaitable[SoftDeadline]] = _default_maker(
+    soft_deadline: Callable[
+        [Context, DelayStreamConfig, ServiceEnvironment], Awaitable[SoftDeadline]
+    ] = _default_maker(
         SoftDeadlineDependencies,
         make_soft_deadline,
         "soft_deadline uses the generated default, but SoftDeadlineDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
     )
     # Infrastructure and business makers receive their own configuration.
-    http_application: Callable[[Context, ServiceEnvironment, ServiceConfig], Awaitable[web.Application]] = (
-        lambda _ctx, _environment, _config: _make_http_application()
-    )
-    order_service_api_http_source: Callable[[Context, ServiceExecutionEnvironment, HttpDataConnectorConfig], Awaitable[http_source.AIOHttpDataSource]] = (
-        lambda _ctx, environment, config: _make_http_source(environment, config)
-    )
-    inventory_service_api_grpc_channel: Callable[[Context, ServiceEnvironment, GrpcDataConnectorConfig], Awaitable[grpc.aio.Channel]] = (
-        lambda _ctx, _environment, config: _make_grpc_channel(config)
-    )
-
+    http_application: Callable[
+        [Context, ServiceEnvironment, ServiceConfig], Awaitable[web.Application]
+    ] = lambda _ctx, _environment, _config: _make_http_application()
+    order_service_api_http_source: Callable[
+        [Context, ServiceExecutionEnvironment, HttpDataConnectorConfig],
+        Awaitable[http_source.AIOHttpDataSource],
+    ] = lambda _ctx, environment, config: _make_http_source(environment, config)
+    inventory_service_api_grpc_channel: Callable[
+        [Context, ServiceEnvironment, GrpcDataConnectorConfig], Awaitable[grpc.aio.Channel]
+    ] = lambda _ctx, _environment, config: _make_grpc_channel(config)
 
     _initialized: bool = field(default=False, init=False)
 
-    async def init_makers(self, ctx: Context, custom_init: Callable[[Context], Awaitable[None]]) -> None:
+    async def init_makers(
+        self, ctx: Context, custom_init: Callable[[Context], Awaitable[None]]
+    ) -> None:
         if not self._initialized:
             await custom_init(ctx)
             self._initialized = True
@@ -169,14 +189,17 @@ class ServiceMakers:
 
 async def _make_http_application() -> web.Application:
     return web.Application()
+
+
 async def _make_http_source(
     environment: ServiceExecutionEnvironment, config: HttpDataConnectorConfig
 ) -> http_source.AIOHttpDataSource:
     return http_source.AIOHttpDataSource(config.id, environment)
+
+
 async def _make_grpc_channel(config: GrpcDataConnectorConfig) -> grpc.aio.Channel:
-    return grpc.aio.insecure_channel(
-        _required(config.address, "gRPC connector address")
-    )
+    return grpc.aio.insecure_channel(_required(config.address, "gRPC connector address"))
+
 
 class _MakerGroup:
     def __init__(self, parent: Context) -> None:
@@ -190,9 +213,7 @@ class _MakerGroup:
         environment: ServiceEnvironment,
         config: Any,
     ) -> Any:
-        return await self.invoke_call(
-            lambda: maker(self.context, environment, config)
-        )
+        return await self.invoke_call(lambda: maker(self.context, environment, config))
 
     async def invoke_call(self, maker: Callable[[], Awaitable[Any]]) -> Any:
         try:
@@ -207,6 +228,8 @@ class _MakerGroup:
     def raise_first_error(self) -> None:
         if self._first_error is not None:
             raise self._first_error
+
+
 def _required[T](value: T | None, label: str) -> T:
     if value is None:
         raise ValueError(f"{label} is required")

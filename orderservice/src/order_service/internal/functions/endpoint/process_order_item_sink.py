@@ -1,6 +1,5 @@
 """User-owned function implementation. The generator never overwrites this file."""
 
-
 from dataclasses import dataclass
 
 from pyservicelib_gorundebug.runtime.config.endpoint_types import GrpcEndpointConfig
@@ -108,7 +107,8 @@ class ProcessOrderItemSinkDependencies:
 
 async def make_process_order_item_sink(
     ctx: Context,
-    _config: GrpcEndpointConfig, environment: ServiceEnvironment,
+    _config: GrpcEndpointConfig,
+    environment: ServiceEnvironment,
     dependencies: ProcessOrderItemSinkDependencies | None,
 ) -> ProcessOrderItemSink:
     del ctx, environment

@@ -58,45 +58,148 @@ class ServiceStreams:
 
     def init_streams(self, config: Config, environment: Any, functions: ServiceFunctions) -> None:
         named = config.named
-        self.consume_activity_job = transformation.Input[str, str, Exception](named.streams.consume_activity_job, environment)
-        self.activity_pause = transformation.Delay[str](named.streams.activity_pause, self.consume_activity_job, functions.activity_pause)
-        self.process_activity_job = transformation.Map[str, str](named.streams.process_activity_job, self.activity_pause, functions.process_activity_job)
-        self.consume_fan_out_activity_a = transformation.Input[str, str, Exception](named.streams.consume_fan_out_activity_a, environment)
-        self.process_fan_out_activity_a = transformation.Map[str, str](named.streams.process_fan_out_activity_a, self.consume_fan_out_activity_a, functions.process_fan_out_activity_a)
-        self.consume_fan_out_activity_b = transformation.Input[str, str, Exception](named.streams.consume_fan_out_activity_b, environment)
-        self.process_fan_out_activity_b = transformation.Map[str, str](named.streams.process_fan_out_activity_b, self.consume_fan_out_activity_b, functions.process_fan_out_activity_b)
-        self.consume_fan_out_activity_c = transformation.Input[str, str, Exception](named.streams.consume_fan_out_activity_c, environment)
-        self.process_fan_out_activity_c = transformation.Map[str, str](named.streams.process_fan_out_activity_c, self.consume_fan_out_activity_c, functions.process_fan_out_activity_c)
-        self.consume_fan_out_workflow_job = transformation.Input[str, object, Exception](named.streams.consume_fan_out_workflow_job, environment)
-        self.call_fan_out_activity_a = transformation.SinkWithResult[str, str, Exception](named.streams.call_fan_out_activity_a, self.consume_fan_out_workflow_job)
-        self.split_activity_a_result = transformation.Split[str](named.streams.split_activity_a_result, self.call_fan_out_activity_a)
-        self.call_fan_out_activity_b = transformation.SinkWithResult[str, str, Exception](named.streams.call_fan_out_activity_b, self.split_activity_a_result.add_stream())
-        self.call_fan_out_activity_c = transformation.SinkWithResult[str, str, Exception](named.streams.call_fan_out_activity_c, self.split_activity_a_result.add_stream())
-        self.observe_fan_out_activity_b = transformation.Map[str, str](named.streams.observe_fan_out_activity_b, self.call_fan_out_activity_b, functions.observe_fan_out_activity_b)
-        self.observe_fan_out_activity_c = transformation.Map[str, str](named.streams.observe_fan_out_activity_c, self.call_fan_out_activity_c, functions.observe_fan_out_activity_c)
-        self.temporal_activity_schedule = transformation.Input[str, str, Exception](named.streams.temporal_activity_schedule, environment)
-        self.scheduled_activity_pause = transformation.Delay[str](named.streams.scheduled_activity_pause, self.temporal_activity_schedule, functions.scheduled_activity_pause)
-        self.process_scheduled_activity = transformation.Map[str, str](named.streams.process_scheduled_activity, self.scheduled_activity_pause, functions.process_scheduled_activity)
-        self.temporal_workflow_schedule = transformation.Input[str, str, Exception](named.streams.temporal_workflow_schedule, environment)
-        self.scheduled_workflow_pause = transformation.Delay[str](named.streams.scheduled_workflow_pause, self.temporal_workflow_schedule, functions.scheduled_workflow_pause)
-        self.process_scheduled_workflow = transformation.Map[str, str](named.streams.process_scheduled_workflow, self.scheduled_workflow_pause, functions.process_scheduled_workflow)
-        self.consume_sequential_activity_a = transformation.Input[str, str, Exception](named.streams.consume_sequential_activity_a, environment)
-        self.process_sequential_activity_a = transformation.Map[str, str](named.streams.process_sequential_activity_a, self.consume_sequential_activity_a, functions.process_sequential_activity_a)
-        self.consume_sequential_activity_b = transformation.Input[str, str, Exception](named.streams.consume_sequential_activity_b, environment)
-        self.process_sequential_activity_b = transformation.Map[str, str](named.streams.process_sequential_activity_b, self.consume_sequential_activity_b, functions.process_sequential_activity_b)
-        self.local_schedule = transformation.Input[str, object, Exception](named.streams.local_schedule, environment)
-        self.split_on_demand_jobs = transformation.Split[str](named.streams.split_on_demand_jobs, self.local_schedule)
-        self.submit_activity_job = transformation.SinkWithResult[str, str, Exception](named.streams.submit_activity_job, self.split_on_demand_jobs.add_stream())
-        self.observe_activity_result = transformation.Map[str, str](named.streams.observe_activity_result, self.submit_activity_job, functions.observe_activity_result)
-        self.submit_workflow_job = transformation.SinkWithResult[str, str, Exception](named.streams.submit_workflow_job, self.split_on_demand_jobs.add_stream())
-        self.observe_workflow_result = transformation.Map[str, str](named.streams.observe_workflow_result, self.submit_workflow_job, functions.observe_workflow_result)
-        self.submit_fan_out_workflow_job = transformation.Sink[str, Exception](named.streams.submit_fan_out_workflow_job, self.split_on_demand_jobs.add_stream())
-        self.consume_workflow_job = transformation.Input[str, str, Exception](named.streams.consume_workflow_job, environment)
-        self.workflow_pause = transformation.Delay[str](named.streams.workflow_pause, self.consume_workflow_job, functions.workflow_pause)
-        self.call_sequential_activity_a = transformation.SinkWithResult[str, str, Exception](named.streams.call_sequential_activity_a, self.workflow_pause)
-        self.call_sequential_activity_b = transformation.SinkWithResult[str, str, Exception](named.streams.call_sequential_activity_b, self.call_sequential_activity_a)
-        self.process_workflow_job = transformation.Map[str, str](named.streams.process_workflow_job, self.call_sequential_activity_b, functions.process_workflow_job)
-
+        self.consume_activity_job = transformation.Input[str, str, Exception](
+            named.streams.consume_activity_job, environment
+        )
+        self.activity_pause = transformation.Delay[str](
+            named.streams.activity_pause, self.consume_activity_job, functions.activity_pause
+        )
+        self.process_activity_job = transformation.Map[str, str](
+            named.streams.process_activity_job, self.activity_pause, functions.process_activity_job
+        )
+        self.consume_fan_out_activity_a = transformation.Input[str, str, Exception](
+            named.streams.consume_fan_out_activity_a, environment
+        )
+        self.process_fan_out_activity_a = transformation.Map[str, str](
+            named.streams.process_fan_out_activity_a,
+            self.consume_fan_out_activity_a,
+            functions.process_fan_out_activity_a,
+        )
+        self.consume_fan_out_activity_b = transformation.Input[str, str, Exception](
+            named.streams.consume_fan_out_activity_b, environment
+        )
+        self.process_fan_out_activity_b = transformation.Map[str, str](
+            named.streams.process_fan_out_activity_b,
+            self.consume_fan_out_activity_b,
+            functions.process_fan_out_activity_b,
+        )
+        self.consume_fan_out_activity_c = transformation.Input[str, str, Exception](
+            named.streams.consume_fan_out_activity_c, environment
+        )
+        self.process_fan_out_activity_c = transformation.Map[str, str](
+            named.streams.process_fan_out_activity_c,
+            self.consume_fan_out_activity_c,
+            functions.process_fan_out_activity_c,
+        )
+        self.consume_fan_out_workflow_job = transformation.Input[str, object, Exception](
+            named.streams.consume_fan_out_workflow_job, environment
+        )
+        self.call_fan_out_activity_a = transformation.SinkWithResult[str, str, Exception](
+            named.streams.call_fan_out_activity_a, self.consume_fan_out_workflow_job
+        )
+        self.split_activity_a_result = transformation.Split[str](
+            named.streams.split_activity_a_result, self.call_fan_out_activity_a
+        )
+        self.call_fan_out_activity_b = transformation.SinkWithResult[str, str, Exception](
+            named.streams.call_fan_out_activity_b, self.split_activity_a_result.add_stream()
+        )
+        self.call_fan_out_activity_c = transformation.SinkWithResult[str, str, Exception](
+            named.streams.call_fan_out_activity_c, self.split_activity_a_result.add_stream()
+        )
+        self.observe_fan_out_activity_b = transformation.Map[str, str](
+            named.streams.observe_fan_out_activity_b,
+            self.call_fan_out_activity_b,
+            functions.observe_fan_out_activity_b,
+        )
+        self.observe_fan_out_activity_c = transformation.Map[str, str](
+            named.streams.observe_fan_out_activity_c,
+            self.call_fan_out_activity_c,
+            functions.observe_fan_out_activity_c,
+        )
+        self.temporal_activity_schedule = transformation.Input[str, str, Exception](
+            named.streams.temporal_activity_schedule, environment
+        )
+        self.scheduled_activity_pause = transformation.Delay[str](
+            named.streams.scheduled_activity_pause,
+            self.temporal_activity_schedule,
+            functions.scheduled_activity_pause,
+        )
+        self.process_scheduled_activity = transformation.Map[str, str](
+            named.streams.process_scheduled_activity,
+            self.scheduled_activity_pause,
+            functions.process_scheduled_activity,
+        )
+        self.temporal_workflow_schedule = transformation.Input[str, str, Exception](
+            named.streams.temporal_workflow_schedule, environment
+        )
+        self.scheduled_workflow_pause = transformation.Delay[str](
+            named.streams.scheduled_workflow_pause,
+            self.temporal_workflow_schedule,
+            functions.scheduled_workflow_pause,
+        )
+        self.process_scheduled_workflow = transformation.Map[str, str](
+            named.streams.process_scheduled_workflow,
+            self.scheduled_workflow_pause,
+            functions.process_scheduled_workflow,
+        )
+        self.consume_sequential_activity_a = transformation.Input[str, str, Exception](
+            named.streams.consume_sequential_activity_a, environment
+        )
+        self.process_sequential_activity_a = transformation.Map[str, str](
+            named.streams.process_sequential_activity_a,
+            self.consume_sequential_activity_a,
+            functions.process_sequential_activity_a,
+        )
+        self.consume_sequential_activity_b = transformation.Input[str, str, Exception](
+            named.streams.consume_sequential_activity_b, environment
+        )
+        self.process_sequential_activity_b = transformation.Map[str, str](
+            named.streams.process_sequential_activity_b,
+            self.consume_sequential_activity_b,
+            functions.process_sequential_activity_b,
+        )
+        self.local_schedule = transformation.Input[str, object, Exception](
+            named.streams.local_schedule, environment
+        )
+        self.split_on_demand_jobs = transformation.Split[str](
+            named.streams.split_on_demand_jobs, self.local_schedule
+        )
+        self.submit_activity_job = transformation.SinkWithResult[str, str, Exception](
+            named.streams.submit_activity_job, self.split_on_demand_jobs.add_stream()
+        )
+        self.observe_activity_result = transformation.Map[str, str](
+            named.streams.observe_activity_result,
+            self.submit_activity_job,
+            functions.observe_activity_result,
+        )
+        self.submit_workflow_job = transformation.SinkWithResult[str, str, Exception](
+            named.streams.submit_workflow_job, self.split_on_demand_jobs.add_stream()
+        )
+        self.observe_workflow_result = transformation.Map[str, str](
+            named.streams.observe_workflow_result,
+            self.submit_workflow_job,
+            functions.observe_workflow_result,
+        )
+        self.submit_fan_out_workflow_job = transformation.Sink[str, Exception](
+            named.streams.submit_fan_out_workflow_job, self.split_on_demand_jobs.add_stream()
+        )
+        self.consume_workflow_job = transformation.Input[str, str, Exception](
+            named.streams.consume_workflow_job, environment
+        )
+        self.workflow_pause = transformation.Delay[str](
+            named.streams.workflow_pause, self.consume_workflow_job, functions.workflow_pause
+        )
+        self.call_sequential_activity_a = transformation.SinkWithResult[str, str, Exception](
+            named.streams.call_sequential_activity_a, self.workflow_pause
+        )
+        self.call_sequential_activity_b = transformation.SinkWithResult[str, str, Exception](
+            named.streams.call_sequential_activity_b, self.call_sequential_activity_a
+        )
+        self.process_workflow_job = transformation.Map[str, str](
+            named.streams.process_workflow_job,
+            self.call_sequential_activity_b,
+            functions.process_workflow_job,
+        )
 
     def build(self) -> None:
         self.consume_activity_job.set_source(self.process_activity_job)

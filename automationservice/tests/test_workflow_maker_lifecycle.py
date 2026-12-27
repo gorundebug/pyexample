@@ -110,9 +110,7 @@ async def test_workflow_maker_failure_cancels_child_and_joins_siblings() -> None
         setattr(makers, name, wrap(name))
 
     with pytest.raises(RuntimeError) as raised:
-        await asyncio.wait_for(
-            init_functions(parent, config, _TestService(), makers), timeout=5
-        )
+        await asyncio.wait_for(init_functions(parent, config, _TestService(), makers), timeout=5)
     assert raised.value is failure
     assert started == names
     assert finished == names - {failed_name}

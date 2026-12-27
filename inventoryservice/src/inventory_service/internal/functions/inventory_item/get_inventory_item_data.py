@@ -53,14 +53,14 @@ class GetInventoryItemData:
             await err_out.out(InventoryFailure(value, available))
 
 
-
 class GetInventoryItemDataDependencies:
     """Application-owned dependencies, populated by the registered maker."""
 
 
 async def make_get_inventory_item_data(
     ctx: Context,
-    _config: ProcessStreamConfig, environment: ServiceEnvironment,
+    _config: ProcessStreamConfig,
+    environment: ServiceEnvironment,
     dependencies: GetInventoryItemDataDependencies | None,
 ) -> GetInventoryItemData:
     del ctx, environment
