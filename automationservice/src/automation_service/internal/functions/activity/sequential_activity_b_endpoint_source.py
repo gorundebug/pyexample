@@ -7,7 +7,9 @@ from pyservicelib_gorundebug.runtime.common import StreamContext
 
 
 class SequentialActivityBEndpointSource:
-    """Implement SequentialActivityBEndpointSource."""
+    """Run sequential Activity B on the result of Activity A and return its result.
+    Use the stream ID as the job identity and pass the job through unchanged.
+    """
 
     async def begin_request(
         self, ctx: Context, sc: StreamContext[str, str, Exception]

@@ -1,9 +1,24 @@
-"""User-owned tests for FanoutWorkflowJobEndpointSink."""
+"""Behaviour tests for FanoutWorkflowJobEndpointSink."""
+
+import asyncio
 
 from automation_service.internal.functions.workflow.fanout_workflow_job_endpoint_sink import (
     FanoutWorkflowJobEndpointSink,
 )
 
+from pyservicelib_gorundebug.runtime.context import request_stream_id
 
-def test_fanout_workflow_job_endpoint_sink_contract_surface() -> None:
-    FanoutWorkflowJobEndpointSink()
+
+def test_stream_id_is_the_job_identity() -> None:
+    async def run() -> None:
+        function = FanoutWorkflowJobEndpointSink()
+        await function.begin_request(None)
+        assert function.get_message_id(None, None, "job-1") == ""
+        token = request_stream_id.set("request-1")
+        try:
+            assert function.get_message_id(None, None, "job-1") == "request-1"
+        finally:
+            request_stream_id.reset(token)
+        await function.end_request(None, None, None)
+
+    asyncio.run(run())

@@ -54,18 +54,21 @@ class ServiceEndpoints:
             )
         )
         self.consumers.append(consume_fan_out_activity_c_consumer)
-        call_fan_out_activity_a_consumer = temporal_sink.make_direct_endpoint_consumer_with_result(
+        call_fan_out_activity_a_consumer = temporal_sink.make_endpoint_consumer_with_result(
             service._service_streams.call_fan_out_activity_a,
+            service.functions.call_fan_out_activity_a,
             options=service.makers.temporal_submission_options.call_fan_out_activity_a,
         )
         self.consumers.append(call_fan_out_activity_a_consumer)
-        call_fan_out_activity_b_consumer = temporal_sink.make_direct_endpoint_consumer_with_result(
+        call_fan_out_activity_b_consumer = temporal_sink.make_endpoint_consumer_with_result(
             service._service_streams.call_fan_out_activity_b,
+            service.functions.call_fan_out_activity_b,
             options=service.makers.temporal_submission_options.call_fan_out_activity_b,
         )
         self.consumers.append(call_fan_out_activity_b_consumer)
-        call_fan_out_activity_c_consumer = temporal_sink.make_direct_endpoint_consumer_with_result(
+        call_fan_out_activity_c_consumer = temporal_sink.make_endpoint_consumer_with_result(
             service._service_streams.call_fan_out_activity_c,
+            service.functions.call_fan_out_activity_c,
             options=service.makers.temporal_submission_options.call_fan_out_activity_c,
         )
         self.consumers.append(call_fan_out_activity_c_consumer)
@@ -106,33 +109,34 @@ class ServiceEndpoints:
             service._service_streams.local_schedule, service.functions.local_schedule
         )
         self.consumers.append(local_schedule_consumer)
-        submit_activity_job_consumer = temporal_sink.make_direct_endpoint_consumer_with_result(
+        submit_activity_job_consumer = temporal_sink.make_endpoint_consumer_with_result(
             service._service_streams.submit_activity_job,
+            service.functions.submit_activity_job,
             options=service.makers.temporal_submission_options.submit_activity_job,
         )
         self.consumers.append(submit_activity_job_consumer)
-        submit_fan_out_workflow_job_consumer = temporal_sink.make_direct_endpoint_consumer(
+        submit_fan_out_workflow_job_consumer = temporal_sink.make_endpoint_consumer(
             service._service_streams.submit_fan_out_workflow_job,
+            service.functions.submit_fan_out_workflow_job,
             options=service.makers.temporal_submission_options.submit_fan_out_workflow_job,
         )
         self.consumers.append(submit_fan_out_workflow_job_consumer)
-        submit_workflow_job_consumer = temporal_sink.make_direct_endpoint_consumer_with_result(
+        submit_workflow_job_consumer = temporal_sink.make_endpoint_consumer_with_result(
             service._service_streams.submit_workflow_job,
+            service.functions.submit_workflow_job,
             options=service.makers.temporal_submission_options.submit_workflow_job,
         )
         self.consumers.append(submit_workflow_job_consumer)
-        call_sequential_activity_a_consumer = (
-            temporal_sink.make_direct_endpoint_consumer_with_result(
-                service._service_streams.call_sequential_activity_a,
-                options=service.makers.temporal_submission_options.call_sequential_activity_a,
-            )
+        call_sequential_activity_a_consumer = temporal_sink.make_endpoint_consumer_with_result(
+            service._service_streams.call_sequential_activity_a,
+            service.functions.call_sequential_activity_a,
+            options=service.makers.temporal_submission_options.call_sequential_activity_a,
         )
         self.consumers.append(call_sequential_activity_a_consumer)
-        call_sequential_activity_b_consumer = (
-            temporal_sink.make_direct_endpoint_consumer_with_result(
-                service._service_streams.call_sequential_activity_b,
-                options=service.makers.temporal_submission_options.call_sequential_activity_b,
-            )
+        call_sequential_activity_b_consumer = temporal_sink.make_endpoint_consumer_with_result(
+            service._service_streams.call_sequential_activity_b,
+            service.functions.call_sequential_activity_b,
+            options=service.makers.temporal_submission_options.call_sequential_activity_b,
         )
         self.consumers.append(call_sequential_activity_b_consumer)
         consume_workflow_job_consumer = temporal_source.make_direct_endpoint_consumer_with_handler(

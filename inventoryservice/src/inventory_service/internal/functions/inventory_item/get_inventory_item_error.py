@@ -11,8 +11,11 @@ from model.models.order_item_result import OrderItemResult
 
 
 class GetInventoryItemError:
-    """When inventory processing fails, return an OUT_OF_STOCK result with no available quantity.
-    Preserve the order and item identity and requested quantity, and record the failure."""
+    """When inventory processing fails, return an OUT_OF_STOCK result with the available quantity
+    reported by the inventory check.
+    Preserve the order and item identity, requested quantity and unit price, and add the message
+    that inventory is out of stock.
+    """
 
     async def map(
         self,

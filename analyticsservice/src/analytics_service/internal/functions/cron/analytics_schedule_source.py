@@ -8,7 +8,9 @@ from pyservicelib_gorundebug.runtime.common import StreamContext
 
 
 class AnalyticsScheduleSource:
-    """Create an analytics job message identifying the local scheduled firing."""
+    """Create an analytics job message for the local scheduled firing: the word analytics, the
+    schedule ID and the trigger ID, joined by colons.
+    """
 
     async def begin_request(
         self, ctx: Context, sc: StreamContext[str, str, Exception]

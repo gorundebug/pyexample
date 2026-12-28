@@ -16,8 +16,13 @@ from model.models.order_processed import OrderProcessed
 
 
 class OrderProcessedEndpointSource:
-    """Decode each OrderProcessed event and pass it to the analytics pipeline.
-    Mark the Kafka message processed only after the pipeline has handled it successfully."""
+    """Exchange at-least-once OrderProcessed events keyed by order ID for partitioning. Include a
+    stable event ID so consumers can recognize redelivery of the same result.
+    Producers include the final status, processing time, total and confirmed item counts, and a
+    failure reason for unsuccessful orders.
+    Consumers decode the event and mark its Kafka message processed only after the pipeline
+    handles it successfully.
+    """
 
     def restore_checkpoint(
         self,

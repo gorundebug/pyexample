@@ -3,16 +3,18 @@
 from pyservicelib_gorundebug.runtime.config.stream_types import ProcessStreamConfig
 from pyservicelib_gorundebug.runtime.context.context import Context
 from pyservicelib_gorundebug.runtime.environment import ServiceEnvironment
+from pyservicelib_gorundebug.runtime.environment.metrics.metrics import Int64CounterVec
 from pyservicelib_gorundebug.runtime.common import Collect, Stream
 
 from model.models.order_processed import OrderProcessed
 
 
 class CountOrderProcessed:
-    """Count recent distinct result events and forward every delivery.
+    """Count successful and unsuccessful order result events using the event ID to recognize
+    redelivery, then return every event unchanged for acknowledgement.
 
-    The instance-local FIFO window retains 65536 identities. Eviction, restart
-    or partition reassignment may recount older events.
+    Identities are kept in a local FIFO window of 65536; eviction, restart or partition
+    reassignment may recount older events.
     """
 
     async def process(
@@ -27,16 +29,13 @@ class CountOrderProcessed:
             if len(self._seen) == 65536:
                 del self._seen[next(iter(self._seen))]
             self._seen[value.event_id] = None
-            if value.status == "CONFIRMED":
-                self.successful += 1
-            else:
-                self.unsuccessful += 1
+            result = "successful" if value.status == "CONFIRMED" else "unsuccessful"
+            self._orders_total.with_({"result": result}).inc()
         await out.out(value)
 
-    def __init__(self) -> None:
+    def __init__(self, orders_total: Int64CounterVec) -> None:
+        self._orders_total = orders_total
         self._seen: dict[str, None] = {}
-        self.successful = 0
-        self.unsuccessful = 0
 
 
 class CountOrderProcessedDependencies:
@@ -49,5 +48,9 @@ async def make_count_order_processed(
     environment: ServiceEnvironment,
     dependencies: CountOrderProcessedDependencies | None,
 ) -> CountOrderProcessed:
-    del ctx, environment
-    return CountOrderProcessed()
+    del ctx
+    return CountOrderProcessed(
+        environment.metrics.scope("analytics", {}).counter_vec(
+            "orders_total", "Distinct order result events observed by result (recent ID window)"
+        )
+    )

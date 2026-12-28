@@ -9,7 +9,10 @@ from pyservicelib_gorundebug.runtime import durable_call_heartbeat
 
 
 class TemporalActivityScheduleSource:
-    """Create an Activity job message identifying the durable scheduled firing."""
+    """Record a heartbeat with the value scheduled: followed by the trigger ID, then create a job
+    message for the durable scheduled firing: scheduled-activity, the schedule ID and the
+    trigger ID, joined by colons.
+    """
 
     async def begin_request(
         self, ctx: Context, sc: StreamContext[str, str, Exception]

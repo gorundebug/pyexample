@@ -28,9 +28,11 @@ Apply the ordinary local Delay while processing an on-demand Temporal Activity.
 - [x] Read [`spec/rules.md`](../../rules.md), especially the `Python` section
 - [x] Open `automationservice/src/automation_service/internal/functions/automation/activity_pause.py` and preserve its generated contract
 - [x] Implement every generated async method and remove `NotImplementedError`
-- [ ] Run `make lint`
-- [ ] Run `make test`
-- [x] Implement meaningful assertions in `automationservice/tests/functions/automation/test_activity_pause.py`
+- [x] Run `make lint`
+- [x] Run `make test`
+- [x] Find the existing tests of this function and of the code you change; update those whose behaviour changed and delete those of removed behaviour
+- [x] Implement meaningful assertions in `automationservice/tests/functions/automation/test_activity_pause.py`; create another test file only when no existing one fits
+- [x] If the function works with a database, broker, storage or another service, cover that with an integration test and run `make integration-test`
 - [x] Re-read this checklist
 - [x] Answer the current review units via `make architecture-check ARCHITECTURE_CHECK_ARGS="--review-queue --task automationservice/python/automation/ActivityPause/operator"` and record answers through the checker (task ledger `review-automation.ActivityPause.md`, model ledgers per subject)
 - [x] Append to `spec/progress.md`: `- [x] automationservice/activity_job/task-automation.ActivityPause.md — ActivityPause — Python — done`

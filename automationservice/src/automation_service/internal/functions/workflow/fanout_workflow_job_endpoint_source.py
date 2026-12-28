@@ -7,7 +7,9 @@ from pyservicelib_gorundebug.runtime.common import StreamContext
 
 
 class FanoutWorkflowJobEndpointSource:
-    """Implement FanoutWorkflowJobEndpointSource."""
+    """Start one automation job as a fan-out Temporal Workflow, which returns no result.
+    Use the stream ID as the job identity and pass the job through unchanged.
+    """
 
     async def begin_request(
         self, ctx: Context, sc: StreamContext[str, str, Exception]

@@ -10,7 +10,9 @@ from pyservicelib_gorundebug.runtime.common import Consume, StreamContext
 
 
 class SubstreamAnalyticsInputSource:
-    """Produce one deterministic analytics event that invokes the service-local SubStream example."""
+    """Produce one analytics event with key substream and value 7 for the service-local SubStream
+    example.
+    """
 
     async def start(
         self,

@@ -7,7 +7,7 @@ from pyservicelib_gorundebug.runtime.common import Collect, Stream
 
 
 class ProcessSequentialActivityA:
-    """Return sequential Activity A's typed result to its Temporal sink."""
+    """Return the job prefixed with sequential:a: as the result of Activity A."""
 
     async def map(
         self,

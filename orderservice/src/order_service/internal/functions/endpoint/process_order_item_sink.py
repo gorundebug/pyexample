@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from pyservicelib_gorundebug.runtime.config.endpoint_types import GrpcEndpointConfig
 from pyservicelib_gorundebug.runtime.context.context import Context
 from pyservicelib_gorundebug.runtime.environment import ServiceEnvironment
+from pyservicelib_gorundebug.runtime.environment.log.log import Logger, err_field
 from pyservicelib_gorundebug.datasink.grpc.grpcds import ResultContext, Sender
 from pyservicelib_gorundebug.runtime.common import SinkStreamContext
 
@@ -18,8 +19,14 @@ from model.models.order_item_result import OrderItemResult
 
 class ProcessOrderItemSink:
     """Reserve inventory for one order item using its order ID, item ID, SKU, and quantity.
-    Return the available quantity, reservation outcome, and status. The caller combines this response with the original identity, requested quantity, and unit price.
-    If the inventory call fails, the caller returns a non-reserved PROCESSING_ERROR result with the failure message."""
+    Return the available quantity, reservation outcome, and status. The caller combines this
+    response with the original identity, requested quantity, and unit price.
+    If the inventory call fails, the caller returns a non-reserved PROCESSING_ERROR result with
+    the failure message.
+    """
+
+    def __init__(self, logger: Logger) -> None:
+        self._logger = logger
 
     @dataclass(slots=True)
     class State:
@@ -86,6 +93,7 @@ class ProcessOrderItemSink:
     ) -> None:
         if err is None:
             return
+        self._logger.error("order item request failed", err_field(err))
         await sc.collect(
             OrderItemResult(
                 order_id=handler_state.order_id,
@@ -111,5 +119,5 @@ async def make_process_order_item_sink(
     environment: ServiceEnvironment,
     dependencies: ProcessOrderItemSinkDependencies | None,
 ) -> ProcessOrderItemSink:
-    del ctx, environment
-    return ProcessOrderItemSink()
+    del ctx
+    return ProcessOrderItemSink(environment.log)

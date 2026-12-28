@@ -7,7 +7,9 @@ from pyservicelib_gorundebug.runtime.common import StreamContext
 
 
 class WorkflowJobEndpointSource:
-    """Implement WorkflowJobEndpointSource."""
+    """Run one automation job as an on-demand Temporal Workflow and return its result.
+    Use the stream ID as the job identity and pass the job through unchanged.
+    """
 
     async def begin_request(
         self, ctx: Context, sc: StreamContext[str, str, Exception]

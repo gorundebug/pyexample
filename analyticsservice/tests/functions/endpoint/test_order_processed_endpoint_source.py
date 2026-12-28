@@ -1,6 +1,8 @@
 """Behaviour tests for OrderProcessedEndpointSource."""
 
 import asyncio
+
+import pytest
 from unittest.mock import AsyncMock
 import json
 from datetime import datetime, timezone
@@ -40,3 +42,34 @@ def test_decodes_and_commits_only_after_pipeline_result() -> None:
         await function.end_request(sc, None, state)
 
     asyncio.run(run())
+
+
+@pytest.mark.parametrize("payload", [b"not json", b"{}", None, b""])
+def test_malformed_event_is_not_marked_processed(payload: bytes | None) -> None:
+    sc, message, result = AsyncMock(), Mock(value=payload), Mock()
+    with pytest.raises((ValueError, KeyError)):
+        asyncio.run(OrderProcessedEndpointSource().consume_message(sc, None, message, result))
+    sc.collect.assert_not_awaited()
+    message.mark_message.assert_not_called()
+
+
+def test_event_without_id_is_rejected() -> None:
+    event = dict(
+        order_id="order-1",
+        event_id="",
+        status="CONFIRMED",
+        processed_at="2026-08-24T00:00:00+00:00",
+        total_items=1,
+        confirmed_items=1,
+    )
+    sc, message, result = AsyncMock(), Mock(value=json.dumps(event).encode()), Mock()
+    with pytest.raises(ValueError, match="event ID is required"):
+        asyncio.run(OrderProcessedEndpointSource().consume_message(sc, None, message, result))
+    sc.collect.assert_not_awaited()
+    message.mark_message.assert_not_called()
+
+
+def test_transport_error_reaches_the_error_stream() -> None:
+    sc, failure = AsyncMock(), RuntimeError("broker unavailable")
+    asyncio.run(OrderProcessedEndpointSource().on_error(sc, failure))
+    sc.error_collect.assert_awaited_once_with(failure)

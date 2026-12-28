@@ -1,7 +1,7 @@
 """Behaviour tests for CountOrderProcessed."""
 
 import asyncio
-from unittest.mock import AsyncMock
+from unittest.mock import AsyncMock, Mock, call
 from datetime import datetime, timezone
 from model.models.order_processed import OrderProcessed
 from analytics_service.internal.functions.analytics.count_order_processed import CountOrderProcessed
@@ -9,7 +9,8 @@ from analytics_service.internal.functions.analytics.count_order_processed import
 
 def test_counts_confirmed_and_failed_orders_and_forwards_original_values() -> None:
     async def run() -> None:
-        function = CountOrderProcessed()
+        orders_total = Mock()
+        function = CountOrderProcessed(orders_total)
         out, errors = AsyncMock(), AsyncMock()
         now = datetime(2026, 8, 24, tzinfo=timezone.utc)
         values = [
@@ -20,9 +21,15 @@ def test_counts_confirmed_and_failed_orders_and_forwards_original_values() -> No
         values.append(values[0])
         for value in values:
             await function.process(None, value, out, errors)
-        assert [call.args[0] for call in out.out.await_args_list] == values
-        assert all(call.args[0] is value for call, value in zip(out.out.await_args_list, values))
-        assert (function.successful, function.unsuccessful) == (2, 1)
+        assert [sent.args[0] for sent in out.out.await_args_list] == values
+        assert all(sent.args[0] is value for sent, value in zip(out.out.await_args_list, values))
+        # The redelivered first event is forwarded but not counted again.
+        assert orders_total.with_.call_args_list == [
+            call({"result": "successful"}),
+            call({"result": "unsuccessful"}),
+            call({"result": "successful"}),
+        ]
+        assert orders_total.with_.return_value.inc.call_count == 3
         errors.out.assert_not_awaited()
 
     asyncio.run(run())

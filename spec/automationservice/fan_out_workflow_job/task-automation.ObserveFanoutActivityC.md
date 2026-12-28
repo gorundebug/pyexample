@@ -15,7 +15,7 @@ Paths and commands below are relative to the generated project root.
 
 ## Behaviour
 
-Observe the typed result returned by the Activity C fan-out branch.
+Pass the result of the Activity C fan-out branch through unchanged.
 
 
 
@@ -28,9 +28,11 @@ Observe the typed result returned by the Activity C fan-out branch.
 - [x] Read [`spec/rules.md`](../../rules.md), especially the `Python` section
 - [x] Open `automationservice/src/automation_service/internal/functions/automation/observe_fanout_activity_c.py` and preserve its generated contract
 - [x] Implement every generated async method and remove `NotImplementedError`
-- [ ] Run `make lint`
-- [ ] Run `make test`
-- [x] Implement meaningful assertions in `automationservice/tests/functions/automation/test_observe_fanout_activity_c.py`
+- [x] Run `make lint`
+- [x] Run `make test`
+- [x] Find the existing tests of this function and of the code you change; update those whose behaviour changed and delete those of removed behaviour
+- [x] Implement meaningful assertions in `automationservice/tests/functions/automation/test_observe_fanout_activity_c.py`; create another test file only when no existing one fits
+- [x] If the function works with a database, broker, storage or another service, cover that with an integration test and run `make integration-test`
 - [x] Re-read this checklist
 - [x] Answer the current review units via `make architecture-check ARCHITECTURE_CHECK_ARGS="--review-queue --task automationservice/python/automation/ObserveFanoutActivityC/operator"` and record answers through the checker (task ledger `review-automation.ObserveFanoutActivityC.md`, model ledgers per subject)
 - [x] Append to `spec/progress.md`: `- [x] automationservice/fan_out_workflow_job/task-automation.ObserveFanoutActivityC.md — ObserveFanoutActivityC — Python — done`

@@ -10,7 +10,9 @@ from pyservicelib_gorundebug.runtime.common import Consume, StreamContext
 
 
 class AnalyticsShipmentsSource:
-    """Produce a deterministic shipment analytics event for the canonical multi-way join example."""
+    """Produce two shipment analytics events for the multi-way join example: key high-value with
+    value 30 and key standard with value 3.
+    """
 
     async def start(
         self,

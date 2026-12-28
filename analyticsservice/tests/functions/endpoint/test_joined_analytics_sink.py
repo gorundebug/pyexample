@@ -13,14 +13,21 @@ def test_validates_business_result_and_rejects_wrong_value() -> None:
         function = JoinedAnalyticsSink()
         ctx = Context()
         stream, errors = AsyncMock(), AsyncMock()
-        accepted = AnalyticsResult("high-value", 30, "join")
         work, state = await function.begin_request(ctx, stream)
         assert work is ctx
-        await function.consume_message(work, stream, state, accepted, errors)
-        with pytest.raises(ValueError):
-            await function.consume_message(
-                work, stream, state, AnalyticsResult("high-value", 31, "join"), errors
-            )
+        for accepted in (
+            AnalyticsResult("high-value", 30, "join"),
+            AnalyticsResult("standard", 3, "join"),
+        ):
+            await function.consume_message(work, stream, state, accepted, errors)
+        for rejected in (
+            AnalyticsResult("high-value", 31, "join"),
+            AnalyticsResult("standard", 30, "join"),
+            AnalyticsResult("other", 3, "join"),
+            AnalyticsResult("standard", 3, "multi"),
+        ):
+            with pytest.raises(ValueError):
+                await function.consume_message(work, stream, state, rejected, errors)
         await function.end_request(work, stream, None, state)
 
     asyncio.run(run())

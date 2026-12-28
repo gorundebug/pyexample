@@ -8,7 +8,9 @@ from pyservicelib_gorundebug.runtime import temporal_continue_as_new
 
 
 class ProcessWorkflowJob:
-    """Continue the Workflow as new once, then return its final result."""
+    """Continue the Workflow as new once with the job prefixed with continued: and then return the
+    job without this prefix, prefixed with workflow:processed:
+    """
 
     async def map(
         self,

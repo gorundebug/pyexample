@@ -7,7 +7,7 @@ from pyservicelib_gorundebug.runtime.common import Collect, Stream
 
 
 class ProcessFanoutActivityA:
-    """Return Activity A's typed result before the Workflow Split."""
+    """Return the job prefixed with fanout:a: before the Workflow splits into two branches."""
 
     async def map(
         self,

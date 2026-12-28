@@ -12,7 +12,9 @@ from pyservicelib_gorundebug.runtime.common import Stream
 
 
 class RouteAnalyticsResult:
-    """Route high-value analytics results to the first branch and all others to the second branch."""
+    """Route analytics results with a total of at least 50 to the first branch and all others to
+    the second branch.
+    """
 
     def build_switch(
         self,

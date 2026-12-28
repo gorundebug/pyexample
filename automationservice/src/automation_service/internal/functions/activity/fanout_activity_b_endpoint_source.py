@@ -7,7 +7,9 @@ from pyservicelib_gorundebug.runtime.common import StreamContext
 
 
 class FanoutActivityBEndpointSource:
-    """Implement FanoutActivityBEndpointSource."""
+    """Run Activity B for its fan-out branch and return its result.
+    Use the stream ID as the job identity and pass the job through unchanged.
+    """
 
     async def begin_request(
         self, ctx: Context, sc: StreamContext[str, str, Exception]

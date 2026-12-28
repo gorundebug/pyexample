@@ -7,7 +7,7 @@ from pyservicelib_gorundebug.runtime.common import Collect, Stream
 
 
 class ObserveFanoutActivityC:
-    """Observe the typed result returned by the Activity C fan-out branch."""
+    """Pass the result of the Activity C fan-out branch through unchanged."""
 
     async def map(
         self,

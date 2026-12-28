@@ -10,7 +10,9 @@ from pyservicelib_gorundebug.runtime.common import Consume, StreamContext
 
 
 class CycleAnalyticsInputSource:
-    """Produce one deterministic analytics event that exercises the finite feedback cycle."""
+    """Produce one analytics event with key cycle and value 0 that starts the finite feedback
+    cycle.
+    """
 
     async def start(
         self,

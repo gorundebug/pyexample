@@ -29,6 +29,10 @@ def test_serializes_order_with_stable_kafka_key() -> None:
             failure_reason="",
         )
         message.send.assert_called_once()
+        on_delivery = message.send.call_args.args[0]
+        failure = RuntimeError("broker unavailable")
+        assert on_delivery(0, 1, failure) is failure
+        assert on_delivery(0, 1, None) is None
         await function.end_request(None, None, state)
 
     asyncio.run(run())

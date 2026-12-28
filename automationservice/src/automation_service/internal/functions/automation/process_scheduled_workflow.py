@@ -7,7 +7,7 @@ from pyservicelib_gorundebug.runtime.common import Collect, Stream
 
 
 class ProcessScheduledWorkflow:
-    """Return the visible result of one scheduled Workflow execution."""
+    """Return the scheduled Workflow job prefixed with workflow:processed:"""
 
     async def map(
         self,

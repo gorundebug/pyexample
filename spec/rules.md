@@ -35,6 +35,32 @@ user-owned extension points.
   subjects are still open. Keep the Markdown review records beside the tasks.
   See `make architecture-check ARCHITECTURE_CHECK_ARGS=--help` for task verification.
 
+## Tests
+
+| Kind | What it needs | Command |
+|------|---------------|---------|
+| Fast | nothing outside the process | `make test`, for every task |
+| Integration | a real database, broker, storage or service | `make integration-test`, once for a finished group of tasks |
+| Manual | special hardware, a paid service or a large cluster | its own make target |
+
+- An integration test is marked in its file, so that `make test` leaves it out.
+  The section of each language below says how.
+- Integration tests run from a project target that starts what they need and
+  removes it afterwards. Add the target to the root `Makefile` after the include
+  and attach it to the standard command: `integration-test: my-database-test`.
+- An integration test fails when its database or service is missing. It never
+  skips itself: a skipped test looks like a passed one.
+- Run the tests of such a target through `bash scripts/no-skipped-tests.generated.sh
+  <command>`: it fails when a test was skipped or no test ran. Go needs `-v`.
+- List every manual test and check script in `spec/manual-tests.md`, one line each:
+  ``- `path/to/test` — reason — `make target` ``.
+- When behaviour changes, change its existing test instead of adding a second
+  one beside it. When behaviour is removed, delete its tests.
+- When a test fails, first decide whether the code or the test is wrong. Change
+  the expectation only if the requirement changed.
+- `make architecture-check` reports tests that no command runs and tests that
+  skip themselves. It asks to review the related tests of every changed function.
+
 ## Services
 
 | Service | Language | Directory |
@@ -80,6 +106,8 @@ user-owned extension points.
 - Inputs with a result link must complete their `ResultContext` according to
   the generated handler protocol. Inputs without a result link do not wait for
   graph completion; do not invent a Done call just to release such a request.
+- Integration tests: mark them with `@pytest.mark.integration` and run them with
+  `pytest -m integration`.
 
 
 

@@ -9,7 +9,9 @@ from pyservicelib_gorundebug.runtime.common import Collect, TypedSinkStream
 
 
 class SubstreamAnalyticsResultSink:
-    """Validate and record the result returned by the service-local SubStream example."""
+    """Accept only the SubStream result with key substream and total 14; return an error for any
+    other result.
+    """
 
     async def begin_request(
         self,

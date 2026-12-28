@@ -7,7 +7,9 @@ from pyservicelib_gorundebug.runtime.common import StreamContext
 
 
 class SequentialActivityAEndpointSource:
-    """Implement SequentialActivityAEndpointSource."""
+    """Run sequential Activity A for one Workflow job and return its result.
+    Use the stream ID as the job identity and pass the job through unchanged.
+    """
 
     async def begin_request(
         self, ctx: Context, sc: StreamContext[str, str, Exception]

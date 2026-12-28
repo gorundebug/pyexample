@@ -20,6 +20,7 @@ from pyservicelib_gorundebug.runtime.context.request import request_cancelled
 from pyservicelib_gorundebug.runtime.config.endpoint_types import HttpEndpointConfig
 from pyservicelib_gorundebug.runtime.context.context import Context
 from pyservicelib_gorundebug.runtime.environment import ServiceEnvironment
+from pyservicelib_gorundebug.runtime.environment.log.log import Logger, err_field
 
 from model.models.order_item import OrderItem
 from model.models.order_item_result import OrderItemResult
@@ -36,12 +37,20 @@ class ProcessOrderSourceState:
 
 
 class ProcessOrderSource:
-    """Accept orders with at least one item and positive quantities; reject malformed or invalid requests as client errors.
-    Reuse X-Request-ID when supplied, otherwise generate an order ID. Preserve customer, item, price, and X-Trace data, and apply the configured timeout of five seconds by default.
-    Return one response per order. When all items finish, use CONFIRMED only if every item was reserved; otherwise use PARTIALLY_CONFIRMED. If the deadline wins, return TIMED_OUT with the item results received so far.
-    Calculate the total from processed item prices, falling back to the submitted total when no item result arrived, and include individual item failures in the response."""
+    """Accept orders with at least one item, unique nonempty item IDs and positive quantities;
+    reject malformed or invalid requests as client errors.
+    Redact internal failure details in public item responses.
+    Reuse X-Request-ID when supplied, otherwise generate an order ID. Preserve customer, item,
+    price, and X-Trace data, and limit processing to five seconds.
+    Return one response per order. When all items finish, use CONFIRMED only if every item was
+    reserved; otherwise use PARTIALLY_CONFIRMED. If the deadline wins, return TIMED_OUT with the
+    item results received so far.
+    Calculate the total from processed item prices, falling back to the submitted total when no
+    item result arrived, and include individual item failures in the response.
+    """
 
-    def __init__(self, timeout: timedelta = timedelta(seconds=5)) -> None:
+    def __init__(self, logger: Logger, timeout: timedelta = timedelta(seconds=5)) -> None:
+        self._logger = logger
         self._timeout = timeout
 
     async def begin_request(
@@ -67,7 +76,10 @@ class ProcessOrderSource:
         data: HandlerData,
         result_ctx: ResultContext[ProcessOrderSourceState, Order, OrderState, Exception],
     ) -> None:
-        body = await data.request.json()
+        try:
+            body = await data.request.json()
+        except ValueError as error:
+            raise web.HTTPBadRequest(text="invalid JSON body\n") from error
         if not isinstance(body, dict):
             raise web.HTTPBadRequest(text="JSON body must be an object\n")
 
@@ -82,10 +94,10 @@ class ProcessOrderSource:
         for raw_item in raw_items:
             if not isinstance(raw_item, dict):
                 raise web.HTTPBadRequest(text="each item must be an object\n")
-            quantity = int(_field(raw_item, "quantity"))
+            quantity = _number(raw_item, int, "quantity")
             if quantity <= 0:
                 raise web.HTTPBadRequest(text="all quantities must be positive\n")
-            unit_price = float(_field(raw_item, "unitPrice", "unit_price", default=0.0))
+            unit_price = _number(raw_item, float, "unitPrice", "unit_price", default=0.0)
             item_id = str(_field(raw_item, "itemId", "item_id"))
             if not item_id or item_id in item_ids:
                 raise web.HTTPBadRequest(text="item IDs must be nonempty and unique\n")
@@ -193,6 +205,8 @@ class ProcessOrderSource:
         request_cancelled.reset(handler_state.cancellation_token)
         request_deadline.reset(handler_state.deadline_token)
         if err is not None:
+            if not isinstance(err, web.HTTPBadRequest):
+                self._logger.error("order request failed", err_field(err))
             data.set_response(
                 web.json_response(
                     {"error": "internal server error"},
@@ -217,6 +231,16 @@ def _field(
     raise web.HTTPBadRequest(text=f"missing field: {names[0]}")
 
 
+def _number[N: (int, float)](
+    obj: dict[str, Any], convert: type[N], *names: str, default: object = _MISSING
+) -> N:
+    value = _field(obj, *names, default=default)
+    try:
+        return convert(value)
+    except (TypeError, ValueError, OverflowError) as error:
+        raise web.HTTPBadRequest(text=f"{names[0]} must be a number\n") from error
+
+
 class ProcessOrderSourceDependencies:
     """Application-owned dependencies, populated by the registered maker."""
 
@@ -227,5 +251,5 @@ async def make_process_order_source(
     environment: ServiceEnvironment,
     dependencies: ProcessOrderSourceDependencies | None,
 ) -> ProcessOrderSource:
-    del ctx, environment
-    return ProcessOrderSource(timeout=timedelta(seconds=5))
+    del ctx
+    return ProcessOrderSource(environment.log, timeout=timedelta(seconds=5))

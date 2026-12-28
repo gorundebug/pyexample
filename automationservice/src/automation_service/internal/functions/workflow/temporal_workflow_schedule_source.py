@@ -8,7 +8,9 @@ from pyservicelib_gorundebug.runtime.common import StreamContext
 
 
 class TemporalWorkflowScheduleSource:
-    """Create a Workflow job message identifying the durable scheduled firing."""
+    """Create a job message for the durable scheduled firing: scheduled-workflow, the schedule ID
+    and the trigger ID, joined by colons.
+    """
 
     async def begin_request(
         self, ctx: Context, sc: StreamContext[str, str, Exception]

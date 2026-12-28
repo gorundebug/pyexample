@@ -8,11 +8,15 @@ from analytics_service.models.analytics_result import AnalyticsResult
 from pyservicelib_gorundebug.runtime.config.stream_types import MultiJoinStreamConfig
 from pyservicelib_gorundebug.runtime.context.context import Context
 from pyservicelib_gorundebug.runtime.environment import ServiceEnvironment
+from pyservicelib_gorundebug.runtime.environment.log.log import Logger, err_field
 from pyservicelib_gorundebug.runtime.common import Collect, Stream
 
 
 class MultiJoinAnalyticsEvents:
     """Combine matching order, payment, and shipment analytics events."""
+
+    def __init__(self, logger: Logger) -> None:
+        self._logger = logger
 
     async def multi_join(
         self,
@@ -23,6 +27,7 @@ class MultiJoinAnalyticsEvents:
         error: Exception | None,
     ) -> bool:
         if error is not None:
+            self._logger.error("join of analytics events failed", err_field(error))
             return False
         del stream
         if len(values) != 3 or any(not group for group in values):
@@ -51,5 +56,5 @@ async def make_multi_join_analytics_events(
     dependencies: MultiJoinAnalyticsEventsDependencies | None,
 ) -> MultiJoinAnalyticsEvents:
     """Construct MultiJoinAnalyticsEvents asynchronously while the graph is initialized."""
-    del ctx, environment
-    return MultiJoinAnalyticsEvents()
+    del ctx
+    return MultiJoinAnalyticsEvents(environment.log)

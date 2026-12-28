@@ -8,17 +8,22 @@ from pyservicelib_gorundebug.runtime.config import ServiceAppConfig
 from pyservicelib_gorundebug.runtime.config.stream_types import DelayStreamConfig
 from pyservicelib_gorundebug.runtime.context.context import Context
 from pyservicelib_gorundebug.runtime.environment import ServiceEnvironment, ConfigListenerFunctions
+from pyservicelib_gorundebug.runtime.environment.log.log import Logger, err_field
 from pyservicelib_gorundebug.api.models.transformation_type import TransformationType
 from pyservicelib_gorundebug.runtime.context.request import request_deadline
 from pyservicelib_gorundebug.runtime.common import Collect, Stream
 
 
 class SoftDeadline:
-    """Trigger the timeout branch shortly before the request deadline, leaving the configured duration to assemble a response.
-    When no request deadline exists, use the configured duration itself. Never wait past an existing deadline."""
+    """Trigger the timeout branch shortly before the request deadline, leaving the configured
+    duration to assemble a response.
+    When no request deadline exists, use the configured duration itself. Never wait past an
+    existing deadline.
+    """
 
-    def __init__(self, duration_ms: int):
+    def __init__(self, duration_ms: int, logger: Logger):
         self.duration_ms = duration_ms
+        self._logger = logger
 
     async def duration(self, stream: Stream, value: Order) -> timedelta:
         del value
@@ -38,7 +43,9 @@ class SoftDeadline:
         error: Exception,
         out: Collect[Order],
     ) -> None:
-        del stream, value, error, out
+        # The value is dropped: its delay did not complete.
+        del stream, value, out
+        self._logger.error("soft deadline failed", err_field(error))
 
 
 class SoftDeadlineDependencies:
@@ -52,7 +59,7 @@ async def make_soft_deadline(
     dependencies: SoftDeadlineDependencies | None,
 ) -> SoftDeadline:
     del ctx
-    result = SoftDeadline(_config.duration)
+    result = SoftDeadline(_config.duration, environment.log)
 
     def parse(snapshot: ServiceAppConfig) -> int:
         config = snapshot.get_stream_config_by_id(_config.id)
@@ -63,7 +70,7 @@ async def make_soft_deadline(
     def verify(snapshot: ServiceAppConfig) -> Exception | None:
         try:
             parse(snapshot)
-        except ValueError as error:
+        except (KeyError, ValueError) as error:
             return error
         return None
 

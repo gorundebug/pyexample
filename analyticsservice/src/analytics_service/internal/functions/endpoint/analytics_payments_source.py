@@ -10,7 +10,9 @@ from pyservicelib_gorundebug.runtime.common import Consume, StreamContext
 
 
 class AnalyticsPaymentsSource:
-    """Produce a deterministic payment analytics event for the canonical join examples."""
+    """Produce two payment analytics events for the join examples: key high-value with value 20 and
+    key standard with value 2.
+    """
 
     async def start(
         self,

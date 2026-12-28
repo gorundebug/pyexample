@@ -9,7 +9,9 @@ from pyservicelib_gorundebug.runtime.common import Collect, TypedSinkStream
 
 
 class HighValueAnalyticsSink:
-    """Validate and record analytics results routed to the high-value Case branch."""
+    """Accept only the multi-way join result with key high-value and total 60; return an error for
+    any other result.
+    """
 
     async def begin_request(
         self,

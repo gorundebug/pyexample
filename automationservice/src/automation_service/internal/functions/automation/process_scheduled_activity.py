@@ -8,7 +8,9 @@ from pyservicelib_gorundebug.runtime import durable_call_heartbeat
 
 
 class ProcessScheduledActivity:
-    """Return the visible result of one scheduled Activity execution."""
+    """Record Activity progress with DurableCallHeartbeat, using the value processing: followed by
+    the job. Return the job prefixed with activity:processed:
+    """
 
     async def map(
         self,

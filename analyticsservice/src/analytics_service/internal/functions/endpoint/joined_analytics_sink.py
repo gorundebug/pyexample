@@ -9,7 +9,9 @@ from pyservicelib_gorundebug.runtime.common import Collect, TypedSinkStream
 
 
 class JoinedAnalyticsSink:
-    """Validate and record the result of the two-way analytics join."""
+    """Accept only the two-way join results with key high-value and total 30 or key standard and
+    total 3; return an error for any other result.
+    """
 
     async def begin_request(
         self,

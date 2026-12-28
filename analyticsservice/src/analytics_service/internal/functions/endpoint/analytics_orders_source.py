@@ -10,7 +10,9 @@ from pyservicelib_gorundebug.runtime.common import Consume, StreamContext
 
 
 class AnalyticsOrdersSource:
-    """Produce a deterministic order analytics event for the canonical join examples."""
+    """Produce two order analytics events for the join examples: key high-value with value 10 and
+    key standard with value 1.
+    """
 
     async def start(
         self,

@@ -1,5 +1,7 @@
 """User-owned function implementation. The generator never overwrites this file."""
 
+from datetime import datetime, timezone
+
 from order_service.models.order import Order
 from order_service.models.order_state import OrderState
 
@@ -11,7 +13,10 @@ from pyservicelib_gorundebug.runtime.common import Collect, Stream
 
 class MapToOrderState:
     """Produce a TIMED_OUT order result that preserves the order ID and submitted total.
-    Do not add item results at this stage; results received before the timeout are included in the final response."""
+    Do not add item results at this stage; results received before the timeout are included in
+    the final response.
+    Record the time when this result is produced.
+    """
 
     async def map(
         self,
@@ -25,6 +30,7 @@ class MapToOrderState:
                 order_id=value.id,
                 status="TIMED_OUT",
                 total_amount=value.total_amount,
+                processed_at=datetime.now(timezone.utc),
             )
         )
 

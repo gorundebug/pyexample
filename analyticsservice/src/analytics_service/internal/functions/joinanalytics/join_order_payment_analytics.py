@@ -6,11 +6,15 @@ from analytics_service.models.analytics_result import AnalyticsResult
 from pyservicelib_gorundebug.runtime.config.stream_types import JoinStreamConfig
 from pyservicelib_gorundebug.runtime.context.context import Context
 from pyservicelib_gorundebug.runtime.environment import ServiceEnvironment
+from pyservicelib_gorundebug.runtime.environment.log.log import Logger, err_field
 from pyservicelib_gorundebug.runtime.common import Collect, Stream
 
 
 class JoinOrderPaymentAnalytics:
     """Join matching order and payment analytics events and emit their combined total."""
+
+    def __init__(self, logger: Logger) -> None:
+        self._logger = logger
 
     async def join(
         self,
@@ -22,6 +26,7 @@ class JoinOrderPaymentAnalytics:
         error: Exception | None,
     ) -> bool:
         if error is not None:
+            self._logger.error("join of order and payment failed", err_field(error))
             return False
         del stream
         if not left_values or not right_values:
@@ -47,5 +52,5 @@ async def make_join_order_payment_analytics(
     dependencies: JoinOrderPaymentAnalyticsDependencies | None,
 ) -> JoinOrderPaymentAnalytics:
     """Construct JoinOrderPaymentAnalytics asynchronously while the graph is initialized."""
-    del ctx, environment
-    return JoinOrderPaymentAnalytics()
+    del ctx
+    return JoinOrderPaymentAnalytics(environment.log)

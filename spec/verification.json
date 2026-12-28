@@ -3,8 +3,8 @@
   "tasks": {
     "analyticsservice/python/analytics/CountOrderProcessed/operator": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -22,13 +22,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "e8852e16ab5b85b6f0b5f4ce0b212aa18df53ab523e38fa58686400b22676f95"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "dadba4e90eb3e0531fcc5c1e0a314ae960a7ba124308a1429a295fdec61a19b8"
     },
     "analyticsservice/python/cron/AnalyticsScheduleSource/source": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -46,13 +46,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "783db3f89149e85dce5fd6a0101b24fa6d07a0e0933748bd9773aa3d4517761d"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "4c0d2469db38a487777631a5434b4c6e5afcabd9f57296ee2572dc60c2377841"
     },
     "analyticsservice/python/cycleanalytics/AdvanceCycleAnalytics/operator": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -70,13 +70,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "8f88405551865f3428f7ff878b51cfd4ff1280e268ecf75c09ce648c8a3cf2c4"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "d4a6a5ea3b877b0d2ce38ff19b0d7e364bf4bb519550e04cc2fcfa91e1069294"
     },
     "analyticsservice/python/cycleanalytics/CompleteCycleAnalytics/operator": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -94,13 +94,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "9c6fffffa517518d8e3de9389f555dd6c39977fa0eddd7d3a5e44841a41ba8fa"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "7f0c05081479388c98e7d0953053d639019da5d7c6c58c6fd51929e5542baf7c"
     },
     "analyticsservice/python/cycleanalytics/ContinueCycleAnalytics/operator": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -118,13 +118,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "f28a1d7efb45b09e4e03a03abbe665f9ec1e7a92616712b4b3127fe185f922fc"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "f7bf31a9b6ee04b38841b0eae682cbbde5ff60ab92f32eb86723579a72314c16"
     },
     "analyticsservice/python/endpoint/AnalyticsOrdersSource/source": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -142,13 +142,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "7102b28c41d9c9bdef346ede0b275b5533f0b53fc8f719bf908408aae11848ae"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "3e1a3ef66d5596e0631b838edb282ba844e97515563c02486549c45a6d07a250"
     },
     "analyticsservice/python/endpoint/AnalyticsPaymentsSource/source": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -166,13 +166,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "d73f4b7001f1d15aefc9f59407b1703c6708679afdc3e5b8b1d8c2f4583c5b50"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "4765f367ff8afed1c67392519d82621a4afeab3c58e9b93ad223de37e870e1db"
     },
     "analyticsservice/python/endpoint/AnalyticsShipmentsSource/source": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -190,13 +190,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "f2a9109c1c6ee5b1a543ce479d572a830134cc71829fe6f94611cf350eab1bc9"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "7ee7954122070a9bb89fa9d8c2d3910d941ebd17493682e79101e0e977c060b4"
     },
     "analyticsservice/python/endpoint/CycleAnalyticsInputSource/source": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -214,13 +214,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "7cb068e3e53bc7a65254825e7c877ace493e5f2ecee974219c2a5be4779f52f7"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "28bc6ed66ee0c60c36ef117a9f580ef7fe3a31a6b46c12aceead98e097c22344"
     },
     "analyticsservice/python/endpoint/CycleAnalyticsResultSink/sink": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -238,13 +238,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "5ca005b9e9248e0818530ec17aaa65538b662eb31a4e08461ca91988a8224ea2"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "e5493a4b061e8367f19a2bc7ef4ff29cb7286f376cc823ff241c84d23e0529c9"
     },
     "analyticsservice/python/endpoint/HighValueAnalyticsSink/sink": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -262,13 +262,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "1201675acc8ffc6ba40fbad854fd0f8e355168fffb78d96ee480f121b4919a65"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "b335e0f8cd5aecff10740ffd6fc7ccb731dcca211cc8957f1d1b62a7b261bc7f"
     },
     "analyticsservice/python/endpoint/JoinedAnalyticsSink/sink": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -286,13 +286,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "afbceeb75b2edb47db50d8f7463f2044eea5612b4878c318af0c6656e53c9560"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "2f01b4b06649f4e523faca461f20887527158858d23b01c52ef85c0fecf26b68"
     },
     "analyticsservice/python/endpoint/OrderProcessedEndpointSource/source": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -310,13 +310,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "6839f44602dc22699638c595d8d0aa66e4fb62c6cab1e4cddaca04fa2d6a76de"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "608295c9cd58193a4454fb9f6733b02e75297279d53d0fcac7fa98c871de8fec"
     },
     "analyticsservice/python/endpoint/StandardAnalyticsSink/sink": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -334,13 +334,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "0030b01464f09d219b695517b043482fdc77c52383b24926858a6e40965e08c1"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "8087eb00bdd252b9a00b603f302daa642384dadb7be8cd5432fbe4fb08312661"
     },
     "analyticsservice/python/endpoint/SubstreamAnalyticsInputSource/source": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -358,13 +358,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "9df2c21df95d643bc659b6102782039c14f7bc8cbe42489a9078a8ee841d4563"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "764d98390a784799dd4e4661aaf6a2842764e1d0e33a347ccdf46b8e6fba43a2"
     },
     "analyticsservice/python/endpoint/SubstreamAnalyticsResultSink/sink": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -382,13 +382,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "5ba3b7964da5f81b4a2cd16e52c2320c04c1baa3d95a78c325a12ba0253e5fb1"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "6df02bc9502e871bc1f23f6d9360d751781c3273299bfe6919064d4b57932728"
     },
     "analyticsservice/python/joinanalytics/JoinOrderPaymentAnalytics/operator": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -406,13 +406,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "cd99d49c57aac4f15592ecd083853a3a55218ee343789c7963833e9c20ae4928"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "aeaf2adfc6eb871d6d644e6bf348b7d7209d7739135eb57ec7508775a610bf30"
     },
     "analyticsservice/python/joinanalytics/KeyOrdersForJoin/operator": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -430,13 +430,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "7c98b9b5c7bad2d841321f2dd66e632270ac65a6cecb4c19a8bad5df1dde474a"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "ff7891f5490f1a2b4ca9ba4ce69d398aa7276e24e415fbb0bda9064767ddb509"
     },
     "analyticsservice/python/joinanalytics/KeyPaymentsForJoin/operator": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -454,13 +454,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "5a79856002a1bf72be2fa1aa85e36489cdcdc3cd5d0ceb646ed03c99339a8c2a"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "10cb99f7ef500c09b51443bdb914fc77b5c3dfb5d0fe8acf7609a3f2db397e2b"
     },
     "analyticsservice/python/multijoinanalytics/KeyOrdersForMultiJoin/operator": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -478,13 +478,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "327448cc19d33659b717db8211ac8f5db2c5ae5bd69c300bc5bf98cc2125bd37"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "cb27007a3cae85c55c231682a9bffcd006dc998436fdb63f527668938ba6bb34"
     },
     "analyticsservice/python/multijoinanalytics/KeyPaymentsForMultiJoin/operator": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -502,13 +502,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "c38354afa7efab9fd8a7530c672f2b079500ae0e4ac1f282c52db384595d630a"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "c34181705dcdae8935b264e670819fb849c1b9bd1bb9f9192c6a3e2414155d7e"
     },
     "analyticsservice/python/multijoinanalytics/KeyShipmentsForMultiJoin/operator": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -526,13 +526,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "a9653aa3ab040c7b34710c4304082f93a31fa885b4a497b119a757be79fcd803"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "10aa3cdc8cd911f445b7e2c1d88b64e872c26665096f49d7e77cf9717ab19c63"
     },
     "analyticsservice/python/multijoinanalytics/MultiJoinAnalyticsEvents/operator": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -550,13 +550,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "f3b198ed1358dfbec60a9473b1aee2e6a7319db172fbf96ab3ef916481e15a2c"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "054a565743300b5b6c055e9e6017ae498a45c9b497f9567d73a3d0d056979a62"
     },
     "analyticsservice/python/multijoinanalytics/RouteAnalyticsResult/operator": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -574,13 +574,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "1497e7aab96c2be901132feb86aa0360fa0dcb4f91e467094a8ada698af13f3b"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "777a4c134a9f6e66152db77688fee844e4b9a3612fe4eb7bd6417df63a61b1e5"
     },
     "analyticsservice/python/substreamanalytics/BuildSubstreamAnalyticsResult/operator": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -598,13 +598,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "1e1cc4c055c744ae0587dd85898fefb1a6bb1ad43d8bc1be5142df3083dad195"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "8758e3f4ef6f5fa0de9b0cbb9b0eb35f03238a6e45efee129ee80c4c18385f9c"
     },
     "analyticsservice/python/substreamanalytics/InvokeAnalyticsSubstream/operator": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -622,13 +622,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "a3d16a6ae6e9977e6df986d7366e5d70f2ec2b62aa4e43875ae52c0e277bd860"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "558870cbb181275e38f368c14855435d90aed9ef876c3d9ff8577408cb40bd1b"
     },
     "automationservice/python/activity/ActivityJobEndpointSink/sink": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -646,13 +646,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "5df7223d0f41ae5a9cf50f6f2e3cc6b8f95041ff194f725c42703b4dd8a9c954"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "b3f7413f92b760822d19610429d15e624d28426d8da94ed3780ff469be3331d0"
     },
     "automationservice/python/activity/ActivityJobEndpointSource/source": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -670,13 +670,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "8180ea7fce09fd7af2f3ddf7ff718f414d73a44749a5533b575d4c3aa740391e"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "cd4f11dbe5d9b62fc8950019277a080784725db7b03126b23e80374badec7adc"
     },
     "automationservice/python/activity/FanoutActivityAEndpointSink/sink": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -694,13 +694,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "38c637892dc50a22c92d3adbbe34cbd4325249d466adff8f8ef5ac3b9517b9a9"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "3c920e4bbae5e7092fb1aa0ce5a0db876e9904b07a3e86f194033fa56419c0d7"
     },
     "automationservice/python/activity/FanoutActivityAEndpointSource/source": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -718,13 +718,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "f23f58bc34749222f8e6b731a72452719ac180ba7f0cbf4f17ba097147019bf1"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "2c62c4a61514125da56cbd5d9d9e27fd4172e024924a93cb3e77b1ef58ecdfe7"
     },
     "automationservice/python/activity/FanoutActivityBEndpointSink/sink": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -742,13 +742,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "76ff636eb15f197e52e2cb9918954c4dfa3f5d0d6e24e55295a5975146621bdd"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "ef0f4c957eeb690f651f0755467d382f3cc4b4b100be9aae74bd10f4bc985cb4"
     },
     "automationservice/python/activity/FanoutActivityBEndpointSource/source": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -766,13 +766,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "df7df6c2adbca44e6865cb1f136ab705043e8c59777b0144a5e543739bb996a5"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "d59e65cd31f0554b8a9e19d8337b10b70c9e11d9ccf1550323d9a199f9684be6"
     },
     "automationservice/python/activity/FanoutActivityCEndpointSink/sink": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -790,13 +790,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "dfda4ac010492eccb17616740c990458d8db20728b76a23b1b7e732eeaa1c4de"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "d4ca47fbbc9a0efdd4b55a8c88ec6fe46ffadfc766c76805481795ba16f988ef"
     },
     "automationservice/python/activity/FanoutActivityCEndpointSource/source": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -814,13 +814,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "fb29853a97ba6b24048c0e20b4376c9ea291965f9ae64b1ae570621876094f58"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "c2667605d92c1da8ce05a62610864cb877e260360cfc0d1a6a70eae238c8c288"
     },
     "automationservice/python/activity/SequentialActivityAEndpointSink/sink": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -838,13 +838,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "499269faa1661f303e8bce5fc79fc65b6410b8f67ef76d25ed57e6bd48b4b9a8"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "fb4636f928dbe913c5a73755f8f133ac5d08d8e7a129ddfec52079a5017da011"
     },
     "automationservice/python/activity/SequentialActivityAEndpointSource/source": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -862,13 +862,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "682b993a58a9ac79361f66fa7d4b4638b9c23ec446725b4a6065a0173e7718c8"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "b8a0388d7c29513c21bc6ab74f1b6804eb06c1f2f013e3af3e104bbd1e78b89c"
     },
     "automationservice/python/activity/SequentialActivityBEndpointSink/sink": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -886,13 +886,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "faa16c918418ba58e5b472f5034d3f9ab5f0599eafbd9971cbcfbf159983e5d4"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "3cd55d0bee9ebde5896a7fc317b8da5bd324aad7349fb48ae56a1a65228e6d91"
     },
     "automationservice/python/activity/SequentialActivityBEndpointSource/source": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -910,13 +910,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "68d8d2a5a4d8125daf34a42fada91c3366fdfd3917396498506c10b59354111a"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "6c4c7e9465661120550be7ccaf4e3067f04a3ab29726cb115f13e5d8d956ea72"
     },
     "automationservice/python/activity/TemporalActivityScheduleSource/source": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -934,13 +934,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "2789a8d89dff935365ddf2eec7c9812311cc30df842ff73ab66c4ed0ae2e39ab"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "5aae98baa7e479d3e6158b4e8c6d0ec9ec5dd5885ade95d5916a06973d761ce9"
     },
     "automationservice/python/automation/ActivityPause/operator": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -958,13 +958,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "47b8c44df61ff72b04a2ac52ffe42610dbdb13dbe1ea95e341a54665eda5dc09"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "9c7f5577b2ecffa5b84ca1b6ab8910d2d720e46f7fce74d808fc4afa771ac39d"
     },
     "automationservice/python/automation/ObserveActivityResult/operator": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -982,13 +982,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "c587f6f1d1b28a2d896498d49d9bb08c3f4ed409c2e8683898c70d535abc7246"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "56f576c809a82ede027f1283b41f01567c240602a6b66c54c7540924f0adf0fa"
     },
     "automationservice/python/automation/ObserveFanoutActivityB/operator": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -1006,13 +1006,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "315615b1ff42dcada98b31d824bdf78f8596629f69cf2822079bba3324c18d60"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "ec38a8c0c1deb25c6b81e43e0573af55c992b2f4b6509ad12b3dcf1e4da3e644"
     },
     "automationservice/python/automation/ObserveFanoutActivityC/operator": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -1030,13 +1030,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "e88d9311e47ccb21f193d4ec589e8e848f56fecd7cfdaa85ce3cabb4946b61ff"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "c65f8fc8a30bec445068dff66b49ad00bb7d0f6cadb63c215979d4c8a4acb90b"
     },
     "automationservice/python/automation/ObserveWorkflowResult/operator": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -1054,13 +1054,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "8502235e6d9ce65a2dc397cc6985be5873074a8b1af7a6d68ffc3ea9f6ed9b65"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "57baadd1c1b724f93284284d03670c4364daadf2db0bfa8a280da46a267a8051"
     },
     "automationservice/python/automation/ProcessActivityJob/operator": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -1078,13 +1078,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "46dd5cb2ffee621bc627bd9bb0182d54021855895f8fabc09956b2822e8d6d2f"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "800fa25f78e5c43ad5581520218ffe50d37e1f3cf2c433c6834b6fd38a497251"
     },
     "automationservice/python/automation/ProcessFanoutActivityA/operator": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -1102,13 +1102,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "3e8dc57cdd0f32a5bb94910e20e94b77c1e309f9e7fd2930ab75259fbab5d46b"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "79836fda7e661e89e68f63805e66cd7d59b8cd992a43484f37c97081348933d9"
     },
     "automationservice/python/automation/ProcessFanoutActivityB/operator": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -1126,13 +1126,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "787e02390484809aa53e6432944cc3404c34a65c7fa6b0587c75cee5da657516"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "4980ea76c017dcb0903d96a314c8e5ade899fd426011f539216af6d992b840d7"
     },
     "automationservice/python/automation/ProcessFanoutActivityC/operator": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -1150,13 +1150,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "de441c0d0109f5955a408434e71968794e2741cf2051c75c766217bedd208b26"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "fc7f3885b827130a0053c7ec9301c08f59c15bc41af0b2233442baaae01af66d"
     },
     "automationservice/python/automation/ProcessScheduledActivity/operator": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -1174,13 +1174,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "26bc0e3e762038a5eba0f2e48f63c2a3698fda6d9cbcb6bf1b6973a7f6528515"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "9679c76f3480dcd9fe1e58b4be27d3e9a5420fcb9a3331842d15eff45900bdd0"
     },
     "automationservice/python/automation/ProcessScheduledWorkflow/operator": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -1198,13 +1198,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "8fad27fc8b06e2c389c8869566e2e405a538b70341a53172a05e984b69f6cd4a"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "820b6e1ac90234327b254e8e65bdeeba410830a47ca6f4fc5aa36f80f8812500"
     },
     "automationservice/python/automation/ProcessSequentialActivityA/operator": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -1222,13 +1222,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "3c7a6df1f12707e81275b03d28af0a85be127a9505bd5d6ecc750c1fcb99d445"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "7aa8227a144c97f90442c3cddf017dcb6e229d9ef26b5d003e42d0f8847a4fc7"
     },
     "automationservice/python/automation/ProcessSequentialActivityB/operator": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -1246,13 +1246,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "672200aed78f3e97f080d856ae774a5125ba529cbe3662d200d8a82de4db11de"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "d3b9f7c63aaa106f6046f6a80182931f0061ca9dae4edf2d51b802429804fed5"
     },
     "automationservice/python/automation/ProcessWorkflowJob/operator": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -1270,13 +1270,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "719b7e0e18d7f08794eb52fa285ef0b64d39711e63712dd69649fe7637dca96c"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "b9c82bdef3cb0c07e52c677c859bf0ee524c6d6f89749b315f9a6d3c2288f4f9"
     },
     "automationservice/python/automation/ScheduledActivityPause/operator": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -1294,13 +1294,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "40ef8d225d851c0d04b00c2cdf94cea000f18126082a421cf9b2ae59c18dcda1"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "3fca247c148bb4dcd8d07ffd32ebaa3617362682d7106a74c4764f8aff200034"
     },
     "automationservice/python/automation/ScheduledWorkflowPause/operator": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -1318,13 +1318,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "43a49bc5043e6f617643f305b8f7355fab66ccfa8c78e31d1c3623a3b615e23b"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "cf24623a37456a6af3783d8231842fef25321379ecb13183b0b011156ebf814e"
     },
     "automationservice/python/automation/WorkflowPause/operator": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -1342,13 +1342,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "f39e21efabbf314dd99e37fc1969e364f9eadfdd49d80981cdb5f0a09767f32d"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "4b6dbe7b9dc65c0eaec8ce228d0626f1cb0db9b86daca271e44432264dfcc2cf"
     },
     "automationservice/python/cron/LocalScheduleSource/source": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -1366,13 +1366,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "8876a651309252c648bb06fe4e7cdc44daf22fa0b14dffc27b551c6fe1d3b944"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "edf1c19f788492f8968e6884b7524d14917d6768fdb3d2e8013ebe32d5b96f0a"
     },
     "automationservice/python/workflow/FanoutWorkflowJobEndpointSink/sink": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -1390,13 +1390,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "59f4807bb5487f5be2cbfd68b93ee9ff2042486c5e470acaa06edce3abf4547d"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "7fe2d74949e7dfc96c0ef3ef4e3aef4ccdf62fe8b9bbbc79ffb436a107ab1aa6"
     },
     "automationservice/python/workflow/FanoutWorkflowJobEndpointSource/source": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -1414,13 +1414,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "8b937c1138072951dff999b8b97b8206d4bde3f26e7311e1b6246a95833e9b94"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "a4e804392dfd0a427e9b3f01fd6bbe156d77f65d823db9d7b76b747450119995"
     },
     "automationservice/python/workflow/TemporalWorkflowScheduleSource/source": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -1438,13 +1438,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "09e5f3ecbc93df6f75c9c2beba69008c5ad34f74824c87f3e90516b0d1607340"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "d1e6f21cc2d8f7e78b9f727e14f95f0508fbdc90a28854300f3ce0a613106d3d"
     },
     "automationservice/python/workflow/WorkflowJobEndpointSink/sink": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -1462,13 +1462,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "e30f3a85005a03542066757c5ae88b9569669a058fe77eb2116cc9d8d23046fc"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "f0c1dca70caa9384a35a554528e4c94929bd33f4992daa75b68c67376afd9448"
     },
     "automationservice/python/workflow/WorkflowJobEndpointSource/source": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -1486,13 +1486,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "4eb53d4fe51e8f7303c29539546e141844da6145fc129c6b00dd625374425409"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "d8b63502a58c62702ce6e2dfaee73418d939208a11a763a55e9334aa98fc84c0"
     },
     "inventoryservice/python/endpoint/ProcessOrderItemSource/source": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -1510,13 +1510,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "3340da603596150e3d9bc77c8751b7a054940af786ed7b878ce130d3d79447e5"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "6dcd0b30b4b3f07322d15d110792fefe5fca01de3cbdd645d5248f67683f112c"
     },
     "inventoryservice/python/inventoryItem/GetInventoryItemData/operator": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -1534,13 +1534,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "505d871c7c01239affce555aefdbae19df1d9e6e8d89ac4c4bc728e3ae08fd03"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "6c7cc7f2d6c615ba488796126d2081eb2377b0c5d21bbc81cde6b8b157b92a79"
     },
     "inventoryservice/python/inventoryItem/GetInventoryItemError/operator": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -1558,13 +1558,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "a0fd836ce5f9712aaac42d0313516bedad7b673216bd99247a847cad3bb9e728"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "4760a4bc98ac8963cdedc837f63781870de42df8e6602ddcbfd06b75dae61de0"
     },
     "orderservice/python/endpoint/OrderProcessedEndpointSink/sink": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -1582,13 +1582,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "d30534c7f268905cb1642f6d1c3706dbfd18b64bf5939cc377a7dd75818525df"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "ee30e05241defcf62fd62650d1271093ed9bf01b82407460a0d53465bdc382a4"
     },
     "orderservice/python/endpoint/ProcessOrderItemSink/sink": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -1606,13 +1606,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "ff673101006496196d7df21790771c47033b691c28a249a5790596deae0a9010"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "814eb202cbed161e0aff9c863a6c88681beeeca81f190b67fe9682b3b1f93bdd"
     },
     "orderservice/python/endpoint/ProcessOrderSource/source": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -1630,13 +1630,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "cce07b7975bec25f2690ad966a935e2065c617c1542e2c81824734e3195c9095"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "edf60dd18960bf6a7e5879707394473f188392733704fcdfed7483d2e30b90ef"
     },
     "orderservice/python/order/MapOrderItemResultToOrderState/operator": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -1654,13 +1654,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "5b2b1d3f3ed3b47f023625e088e1fbde44c2450e2e5c6767b8ddb4942be16435"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "e0fbb5d37aa7f4aaa883ea20bcb3e1bb1ca08fc1cd45cc9e01310f71c2d56034"
     },
     "orderservice/python/order/MapToOrderProcessed/operator": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -1678,13 +1678,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "55cc315147a673a9ab8896c4cb0887723030ce13ffb1b9e19522b89dffbb9429"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "6feb59e9a1d4b88c97ed2b5ec6227a83c1dad245917bef934227d4bb8a32e7bc"
     },
     "orderservice/python/order/MapToOrderState/operator": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -1702,13 +1702,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "2666e50497b59494a64db92218886e49e2e9f1f906ca5c81cb8fdd21000728b5"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "e6812d02108240a206c9000a64508dac31a7c186f15973cf59d7d318513460ad"
     },
     "orderservice/python/order/ProcessOrderItems/operator": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -1726,13 +1726,13 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "23aa53bb46fac125df32dfa75787b158e3874e0723f8807e1bc43ad8f352b026"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "cf05b4f8537dd3c94cc5ea6b2738674441f8913e34f0c240b92f322248de6d6d"
     },
     "orderservice/python/order/SoftDeadline/operator": {
       "commands": [
-        "./scripts/python/typecheck.generated.sh",
-        "./scripts/python/test.generated.sh"
+        "make lint",
+        "make test"
       ],
       "results": [
         {
@@ -1750,8 +1750,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "03b79d04511a9e95b9b58c66841210f0fd8ca5b6af0562dacf5d2fee0e408e8f",
-      "taskFingerprint": "57a31bad167dc6d46bfa09c5a98dbe4abecfcfa7114ef0c487b1e1ce8c8b9e03"
+      "sourceFingerprint": "23b6a16ab27891dca8faf8fffd579e7625fca437b2e69b79a1fa3fca70b94c88",
+      "taskFingerprint": "1582e77e250c52af58ddca8bf50a9f3e7d3c3eaf17d7f5cdb1393ca07b387d5c"
     }
   }
 }

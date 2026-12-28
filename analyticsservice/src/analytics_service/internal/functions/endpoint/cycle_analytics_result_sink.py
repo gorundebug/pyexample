@@ -9,7 +9,9 @@ from pyservicelib_gorundebug.runtime.common import Collect, TypedSinkStream
 
 
 class CycleAnalyticsResultSink:
-    """Validate the terminal event emitted after three passes through the feedback cycle."""
+    """Accept only the terminal event of the feedback cycle, with key cycle and value 3; return an
+    error for any other event.
+    """
 
     async def begin_request(
         self,

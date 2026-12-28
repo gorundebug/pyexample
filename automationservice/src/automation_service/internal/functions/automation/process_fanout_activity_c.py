@@ -7,7 +7,7 @@ from pyservicelib_gorundebug.runtime.common import Collect, Stream
 
 
 class ProcessFanoutActivityC:
-    """Return Activity C's typed fan-out result."""
+    """Return the job prefixed with fanout:c: as the result of Activity C."""
 
     async def map(
         self,

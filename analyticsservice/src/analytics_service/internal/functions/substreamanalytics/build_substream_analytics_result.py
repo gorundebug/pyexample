@@ -10,7 +10,9 @@ from pyservicelib_gorundebug.runtime.common import Collect, Stream
 
 
 class BuildSubstreamAnalyticsResult:
-    """Transform one callable SubStream input into its analytics result."""
+    """Return a substream analytics result that keeps the event key and has twice the event value
+    as its total.
+    """
 
     async def map(
         self,

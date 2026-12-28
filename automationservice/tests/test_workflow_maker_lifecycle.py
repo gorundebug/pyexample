@@ -16,11 +16,16 @@ from automation_service.internal.config import Config
 
 from pyservicelib_gorundebug.runtime.context.context import Context
 from pyservicelib_gorundebug.runtime.environment import ServiceEnvironment
+from pyservicelib_gorundebug.runtime.environment.log.log import Logger, NoopLogger
 from pyservicelib_gorundebug.runtime.environment.metrics.metrics import Metrics, NoopMetrics
 
 
 class _TestService(Service):
     _test_metrics = NoopMetrics()
+
+    @property
+    def log(self) -> Logger:
+        return NoopLogger()
 
     @property
     def metrics(self) -> Metrics:

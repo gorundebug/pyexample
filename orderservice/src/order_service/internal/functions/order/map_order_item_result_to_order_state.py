@@ -14,7 +14,9 @@ from model.models.order_item_result import OrderItemResult
 
 class MapOrderItemResultToOrderState:
     """Produce an order result containing one inventory result and preserving its order ID.
-    Mark it CONFIRMED when the item was reserved; otherwise mark it PARTIALLY_CONFIRMED."""
+    Mark it CONFIRMED when the item was reserved; otherwise mark it PARTIALLY_CONFIRMED.
+    Record the time when this result is produced.
+    """
 
     async def map(
         self,

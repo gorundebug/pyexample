@@ -2,6 +2,7 @@
 
 import pytest
 
+from pyservicelib_gorundebug.runtime.environment.log.log import Logger, NoopLogger
 from pyservicelib_gorundebug.runtime.environment.metrics.metrics import Metrics, NoopMetrics
 from pyservicelib_gorundebug.runtime.context.context import Context
 from pyservicelib_gorundebug.runtime.environment import ServiceEnvironment
@@ -17,6 +18,10 @@ class _RecordingService(Service):
         super().__init__()
         self.events: list[str] = []
         self._test_metrics = NoopMetrics()
+
+    @property
+    def log(self) -> Logger:
+        return NoopLogger()
 
     @property
     def metrics(self) -> Metrics:

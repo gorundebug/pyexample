@@ -14,7 +14,8 @@ from model.models.order_item import OrderItem
 
 class ProcessOrderItems:
     """Emit every order item independently for inventory processing.
-    Preserve each item's data and assign the parent order ID."""
+    Preserve each item's data and assign the parent order ID.
+    """
 
     async def flatmap(
         self,
