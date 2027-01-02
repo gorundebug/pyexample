@@ -114,7 +114,7 @@ from pyservicelib_gorundebug.runtime.config.stream_types import (
 
 _DEFAULT_CONFIG: dict[str, Any] = {
     "settings": ProjectSettings(
-        moduleVersion="v0.2.221",
+        moduleVersion="v0.2.222",
         name="Example",
         repoPath="github.com/gorundebug/pyexample",
     ),
